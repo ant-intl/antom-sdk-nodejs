@@ -15,6 +15,13 @@ export type {
   ProductUploadImageResponse, ProductUploadOptions, SpecialApiResponse,
 } from './special.js';
 
+// BEGIN HANDWRITTEN NOTIFICATION EXPORTS
+export type {
+  AlipayCreditNoteResultNotify, CreditNoteNotificationInfo, CreditNoteNotificationInvoiceInfo,
+  CreditNoteNotificationItem,
+} from './notify/creditNote.js';
+// END HANDWRITTEN NOTIFICATION EXPORTS
+
 // BEGIN GENERATED API EXPORTS
 export type {
   AccountBalance, AccountHolderType, AccountLastModified, AccountType, AcquirerInfo, Address,

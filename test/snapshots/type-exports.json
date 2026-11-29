@@ -432,6 +432,11 @@
       "namespace": false
     },
     {
+      "name": "AlipayCreditNoteResultNotify",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
       "name": "AlipayCreditNoteVoidRequest",
       "kind": "interface",
       "namespace": false
@@ -1698,6 +1703,21 @@
     },
     {
       "name": "CreditNoteItem",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "CreditNoteNotificationInfo",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "CreditNoteNotificationInvoiceInfo",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "CreditNoteNotificationItem",
       "kind": "interface",
       "namespace": false
     },
