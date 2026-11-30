@@ -1,128 +1,93 @@
 import type { Amount, Result } from '../generated/share.js';
 
-/** CREDIT_NOTE_RESULT payload types. ACK uses the standard Result contract separately. */
+/** Credit-note lifecycle notification payload. */
 export interface AlipayCreditNoteResultNotify {
-  /** Notification discriminator CREDIT_NOTE_RESULT. Delivery notify_id belongs to the outer envelope, not this payload. */
+  /** Notification type. Known value: CREDIT_NOTE_RESULT. */
   notifyType?: string;
-
-  /** Standard Antom result containing resultCode, resultStatus, and resultMessage. */
+  /** Standard Antom result for this notification. */
   result?: Result;
-
-  /** Merchant credit note creation request ID shared by all events for a credit note. Deduplicate deliveries using outer notify_id. */
+  /** Merchant-assigned creation request ID shared across lifecycle events. Use it for correlation, not delivery deduplication. */
   creditNoteRequestId?: string;
-
   /** Lifecycle event: CREATED, VOIDED, REFUND_SUCCEEDED, or REFUND_FAILED. */
   creditNoteNotificationType?: string;
-
-  /** Customer ID associated with the credit note. */
+  /** Customer associated with the credit note. */
   customerId?: string;
-
-  /** Credit note notification projection. Detail-only merchant metadata is not included. */
+  /** Credit-note state, amounts, refund details, reason, and items. */
   creditNote?: CreditNoteNotificationInfo;
-
-  /** Associated invoice context and cumulative credit note amounts, captured at the event time. */
+  /** Associated invoice summary and point-in-time amounts. */
   invoice?: CreditNoteNotificationInvoiceInfo;
 }
 
-/** Credit note projection for current lifecycle notifications. */
+/** Credit-note information in a lifecycle notification. */
 export interface CreditNoteNotificationInfo {
-  /** Antom credit note identifier. */
+  /** Antom credit note ID. */
   creditNoteId?: string;
-
-  /** Credit note type: PRE_PAYMENT against an OPEN invoice, or POST_PAYMENT against a PAID invoice. */
+  /** PRE_PAYMENT adjusts an OPEN invoice; POST_PAYMENT credits a PAID invoice. */
   type?: string;
-
-  /** Credit note state: ISSUED, PROCESSING, REFUNDED, REFUND_FAILED, or VOIDED. */
+  /** Credit-note status: ISSUED, PROCESSING, REFUNDED, REFUND_FAILED, or VOIDED. */
   status?: string;
-
-  /** Total credit amount in minor currency units. */
+  /** Total credit amount. Amount.value retains quoted minor units. */
   totalAmount?: Amount;
-
-  /** Saved planned original-method refund for refund-bearing POST_PAYMENT; absent/null for note-only POST_PAYMENT and PRE_PAYMENT. This amount does not prove completion. */
+  /** Saved planned original-method refund amount for refund-bearing POST_PAYMENT. Absent/null for note-only POST_PAYMENT and PRE_PAYMENT. Does not prove completion. */
   refundAmount?: Amount | null;
-
-  /** Saved refund progress: REFUND_INITIATED, REFUND_SUCCEEDED, or REFUND_FAILED. Absent/null before progress or for note-only notes; PRE_PAYMENT uses NOT_APPLICABLE where represented. */
+  /** Saved progress: REFUND_INITIATED, REFUND_SUCCEEDED, or REFUND_FAILED. Absent/null before progress and for note-only notes. PRE_PAYMENT uses NOT_APPLICABLE where represented. */
   refundStatus?: string | null;
-
-  /** Saved payment-system refund reference when obtained; absent/null beforehand, for note-only POST_PAYMENT and PRE_PAYMENT. A reference alone does not prove success. */
+  /** Saved payment-system reference when obtained. Absent/null beforehand, for note-only POST_PAYMENT and PRE_PAYMENT. Does not prove refund success. */
   refundId?: string | null;
-
-  /** Original-method refund routing REFUND. Present when provided at creation; otherwise absent/null. */
+  /** Original-method routing REFUND. Present when supplied at creation; absent/null otherwise. */
   refundDestination?: string | null;
-
   /** Structured reason: DUPLICATE, FRAUDULENT, ORDER_CHANGE, PRODUCT_UNSATISFACTORY, PRICE_ADJUSTMENT, or OTHER. */
   reason?: string;
-
-  /** Merchant-authored free-text reason; may contain merchant-controlled PII. */
+  /** Merchant-authored free-text reason. May contain merchant-controlled personal information. */
   reasonDescription?: string;
-
-  /** Merchant-authored customer-visible credit note PDF note; may contain merchant-controlled PII. */
+  /** Customer-visible PDF note. May contain merchant-controlled personal information. */
   memo?: string;
-
-  /** Effective date as ISO 8601 UTC midnight text. */
+  /** Effective date in ISO 8601 UTC midnight text. */
   effectiveDate?: string;
-
-  /** ISO 8601 timestamp when the credit note was issued. */
+  /** Issue timestamp in ISO 8601 text. */
   issuedAt?: string;
-
-  /** ISO 8601 timestamp when refund was confirmed, present when status is REFUNDED. */
+  /** Refund-confirmed timestamp in ISO 8601 text. Present when status is REFUNDED. */
   refundedAt?: string;
-
-  /** ISO 8601 timestamp when voided, present when status is VOIDED. */
+  /** Void timestamp in ISO 8601 text. Present when status is VOIDED. */
   voidedAt?: string;
-
-  /** ISO 8601 creation timestamp shared by all events for a credit note. Order lifecycle events using outer notify_time. */
+  /** Creation timestamp in ISO 8601 text. Not a lifecycle event ordering key. */
   createdAt?: string;
-
-  /** Credit note line items; [] when none, maximum 100. */
+  /** Ordered line-item breakdown, up to 100 items. Empty when there are no items. */
   items?: CreditNoteNotificationItem[];
 }
 
-/** Credit note line item for current lifecycle notifications. */
+/** Line item in a credit-note lifecycle notification. */
 export interface CreditNoteNotificationItem {
-  /** Credit note item business identifier. */
+  /** Item business ID. */
   creditNoteItemId?: string;
-
-  /** Line item type: INVOICE_LINE_ITEM or CUSTOM_LINE_ITEM. */
+  /** Item type: INVOICE_LINE_ITEM or CUSTOM_LINE_ITEM. */
   type?: string;
-
-  /** Referenced invoice item ID, present only for INVOICE_LINE_ITEM. */
+  /** Referenced invoice item. Present only for INVOICE_LINE_ITEM. */
   invoiceItemId?: string;
-
-  /** Line item description; required for CUSTOM_LINE_ITEM. */
+  /** Line-item description. Required for custom line items. */
   description?: string;
-
-  /** Quantity credited, from 1 to 999; present only in quantity mode. */
+  /** Quantity credited, from 1 to 999. Present only in quantity mode. */
   quantity?: number;
-
-  /** Money flow: C credits the customer; D debits the customer. Always populated; service defaults to C at creation. D itemAmount is subtracted from the credit total. */
+  /** Money flow: C credits the customer; D debits the customer and subtracts itemAmount from the total. */
   direction?: string;
-
-  /** Unit amount in quantity mode: system-resolved for INVOICE_LINE_ITEM, merchant-supplied for CUSTOM_LINE_ITEM. */
+  /** Per-unit credit amount. Present only in quantity mode. */
   unitAmount?: Amount;
-
-  /** Line item amount; quantity mode derives unitAmount times quantity. D items subtract this magnitude from the credit total. */
+  /** Line-item magnitude. Equals unitAmount times quantity in quantity mode. */
   itemAmount?: Amount;
 }
 
-/** Invoice context and cumulative credit note amounts at the event time. */
+/** Invoice summary in a credit-note lifecycle notification. */
 export interface CreditNoteNotificationInvoiceInfo {
   /** Invoice adjusted by this credit note. */
   invoiceId?: string;
-
-  /** Invoice lifecycle state at the event: DRAFT, OPEN, PAID, UNCOLLECTIBLE, or VOID. PRE_PAYMENT commonly carries OPEN; POST_PAYMENT carries PAID. */
+  /** Invoice lifecycle: DRAFT, OPEN, PAID, UNCOLLECTIBLE, or VOID. Typically OPEN for PRE_PAYMENT and PAID for POST_PAYMENT. */
   invoiceStatus?: string;
-
-  /** Immutable original invoice total before credit notes. */
+  /** Immutable finalized invoice total before credit-note changes. */
   originalAmount?: Amount;
-
-  /** Cumulative non-voided PRE_PAYMENT credit note amount; quoted zero when none. */
+  /** Cumulative non-voided PRE_PAYMENT credit notes that reduce the invoice total. Value is quoted zero when none exist. */
   prePaymentCreditNotesAmount?: Amount;
-
-  /** Cumulative non-voided POST_PAYMENT credit note amount, including processing and failed refunds until voided; not the successfully refunded amount. Quoted zero when none. */
+  /** Cumulative non-voided POST_PAYMENT credit-note amount, including processing/failed refunds until voided. Not the successfully refunded total; does not alter invoice total. */
   postPaymentCreditNotesAmount?: Amount;
-
-  /** Current invoice total after PRE_PAYMENT reductions; equals totalAmount. POST_PAYMENT refunds do not change it. */
+  /** Invoice total after PRE_PAYMENT reductions. POST_PAYMENT does not change it. Reducing the total to zero triggers PAID. */
   adjustedAmount?: Amount;
 }
-
