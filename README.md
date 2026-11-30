@@ -128,6 +128,30 @@ const valid = verifyNotification({
 
 Never verify a parsed and reserialized body. Reject an invalid signature before processing the event, and implement business-level idempotency for duplicate notifications. PEM keys and bare Base64 PKCS#8 private / X.509 SPKI public keys are supported.
 
+After successful verification of the raw body, use the payload type for your expected business event:
+
+```ts
+import type { AlipayPayResultNotify } from '@antom-tech/node';
+
+if (!valid) throw new Error('Invalid notification signature');
+const payment: AlipayPayResultNotify = JSON.parse(originalBodyText);
+const paymentId = payment.paymentId;
+```
+
+These are compile-time payload types, not validators. They do not check parsed JSON, select event types, or dispatch notifications. Apply your application's payload checks before business processing. Amount values remain strings, ISO dates remain strings, and metering error timestamps are millisecond numbers.
+
+Available business types follow the [Java notification baseline at `12148d26c34d1ba5acd07543fbc135280a7526c3`](https://github.com/alipay/global-open-sdk-java/tree/12148d26c34d1ba5acd07543fbc135280a7526c3/src/main/java/com/alipay/global/api/request/ams/notify):
+
+- Payments: `AlipayPayResultNotify`, `AlipayCaptureResultNotify`.
+- Refunds: `AlipayRefundNotify`, `AlipayDirectRefundNotify`.
+- Subscriptions: `AlipaySubscriptionNotify`, `AlipaySubscriptionPayNotify`, `AlipaySubscriptionCancelNotify`, `AlipayBillingSubscriptionNotify`.
+- Authorization and invoices: `AlipayAuthNotify`, `AlipayInvoiceNotify`.
+- Disputes: `AlipayDisputeNotify`, `AlipayDefenseDocumentNotify`, `AlipayDefenseStrategySuggestionNotify`.
+- Cards: `AlipayCardBillNotify`, `AlipayCardStatusNotify`, `AlipayCardTransactionEventNotify`.
+- Transfers, vaulting, metering, and credit notes: `AlipayABATransferNotify`, `AlipayVaultingNotify`, `AlipayMeterEventNotify`, `AlipayCreditNoteNotify`.
+
+`AlipayNotify` supplies the common base fields; card types stand alone. `AlipaySubscriptionPayNotify` includes payment-result fields. `AlipayCreditNoteNotify` aliases the existing `AlipayCreditNoteResultNotify`. Both Credit Note public names include Java-existing payload `notifyId` and item metadata, preserving numeric item quantity, direction, and current refund semantics.
+
 ## Amounts
 
 ```ts
