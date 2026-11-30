@@ -16,7 +16,7 @@ const { values } = parseArgs({
   },
 });
 assert.ok(['beta', 'latest', 'pre'].includes(values.tag), '--tag must be beta, latest, or pre.');
-assert.ok(['major', 'minor', 'patch'].includes(values.version), '--version must be major, minor, or patch.');
+assert.ok(['major', 'minor', 'patch', 'current'].includes(values.version), '--version must be major, minor, patch, or current.');
 
 const dryRun = values['dry-run'];
 const temporary = mkdtempSync(join(tmpdir(), 'antom-release-'));
@@ -65,13 +65,24 @@ try {
   run('npm', ['--cache', join(temporary, 'npm-cache'), 'test']);
   let bump = values.version;
   const prerelease = values.tag !== 'latest';
-  if (prerelease) {
-    const current = JSON.parse(readFileSync(join(directory, 'package.json'), 'utf8')).version;
-    const channel = /^(?:\d+\.){2}\d+-(beta|pre)\.\d+(?:\+[0-9A-Za-z.-]+)?$/.exec(current)?.[1];
-    bump = channel === values.tag ? 'prerelease' : `pre${bump}`;
+  if (values.version === 'current') {
+    const [manifest, lock] = manifests.map(file => JSON.parse(readFileSync(join(directory, file), 'utf8')));
+    assert.equal(lock.version, manifest.version, 'Lockfile version must match package.json.');
+    assert.equal(lock.packages[''].version, manifest.version, 'Lockfile root version must match package.json.');
+    assert.ok(values.tag === 'latest' ? /^\d+\.\d+\.\d+$/.test(manifest.version)
+      : new RegExp(`^\\d+\\.\\d+\\.\\d+-${values.tag}\\.\\d+$`).test(manifest.version),
+      'The current version must match the selected release channel.');
+    if (!dryRun) assert.equal(gitOutput('diff', '--name-only', '--', ...manifests), '',
+      'Commit the prepared version files before publishing the current version.');
+  } else {
+    if (prerelease) {
+      const current = JSON.parse(readFileSync(join(directory, 'package.json'), 'utf8')).version;
+      const channel = /^(?:\d+\.){2}\d+-(beta|pre)\.\d+(?:\+[0-9A-Za-z.-]+)?$/.exec(current)?.[1];
+      bump = channel === values.tag ? 'prerelease' : `pre${bump}`;
+    }
+    run('npm', ['--cache', join(temporary, 'npm-cache'), 'version', bump,
+      '--no-git-tag-version', '--ignore-scripts', ...(prerelease ? ['--preid', values.tag] : [])]);
   }
-  run('npm', ['--cache', join(temporary, 'npm-cache'), 'version', bump,
-    '--no-git-tag-version', '--ignore-scripts', ...(prerelease ? ['--preid', values.tag] : [])]);
 
   const releaseManifests = manifests.map(file => readFileSync(join(directory, file), 'utf8'));
   const { version } = JSON.parse(releaseManifests[0]);
@@ -87,7 +98,9 @@ try {
       assertReleaseSource(head);
       assert.ok(manifests.every((file, i) => readFileSync(join(directory, file), 'utf8') === releaseManifests[i]),
         'Version manifests changed during the release.');
-      run('git', ['commit', '--only', '-m', `chore(release): ${version}`, '--', ...manifests]);
+      if (values.version !== 'current') {
+        run('git', ['commit', '--only', '-m', `chore(release): ${version}`, '--', ...manifests]);
+      }
       run('git', ['tag', '--', version]);
     } catch (error) {
       throw new Error(`npm published ${version}. The local Git snapshot failed.`, { cause: error });

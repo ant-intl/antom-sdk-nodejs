@@ -93,6 +93,49 @@ test('successive releases in the same prerelease channel increment only the coun
   }
 });
 
+test('current version publishes the committed manifests without a second bump or empty commit', () => {
+  fixture(({ directory, run, git }) => {
+    const head = git('rev-parse', 'HEAD');
+    const result = run(['--version', 'current']);
+    assert.equal(result.status, 0, result.stdout + result.stderr);
+    const captured = JSON.parse(readFileSync(join(directory, 'capture.json')));
+    assert.deepEqual(captured, {
+      args: ['--publish', '--tag', 'latest'], version: '1.2.3', lockVersion: '1.2.3', rootVersion: '1.2.3',
+    });
+    assert.equal(git('rev-parse', 'HEAD'), head);
+    assert.equal(git('rev-parse', 'refs/tags/1.2.3'), head);
+    assert.equal(git('status', '--porcelain'), '');
+  });
+});
+
+test('current version preview does not change manifests or create Git tags', () => {
+  fixture(({ directory, run, git }) => {
+    const result = run(['--version', 'current', '--dry-run']);
+    assert.equal(result.status, 0, result.stdout + result.stderr);
+    const captured = JSON.parse(readFileSync(join(directory, 'capture.json')));
+    assert.equal(captured.version, '1.2.3');
+    assert.deepEqual(captured.args, ['--publish', '--tag', 'latest', '--dry-run']);
+    assert.equal(git('tag', '--list'), '');
+    assert.equal(git('status', '--porcelain'), '');
+  });
+});
+
+test('current version rejects channel mismatches, modified versions and inconsistent lockfiles', () => {
+  fixture(({ directory, run, git }) => {
+    assert.notEqual(run(['--version', 'current', '--tag', 'beta']).status, 0);
+    const manifest = JSON.parse(readFileSync(join(directory, 'package.json')));
+    manifest.version = '1.2.4';
+    writeFileSync(join(directory, 'package.json'), JSON.stringify(manifest));
+    assert.notEqual(run(['--version', 'current']).status, 0);
+    const lock = JSON.parse(readFileSync(join(directory, 'package-lock.json')));
+    lock.version = lock.packages[''].version = manifest.version;
+    writeFileSync(join(directory, 'package-lock.json'), JSON.stringify(lock));
+    assert.notEqual(run(['--version', 'current']).status, 0);
+    assert.throws(() => readFileSync(join(directory, 'capture.json')), { code: 'ENOENT' });
+    assert.equal(git('tag', '--list'), '');
+  });
+});
+
 test('invalid release arguments stop before tests or version changes', () => {
   fixture(({ directory, run }) => {
     const manifest = readFileSync(join(directory, 'package.json'), 'utf8');

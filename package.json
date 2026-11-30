@@ -1,6 +1,6 @@
 {
   "name": "@antom-tech/node",
-  "version": "0.1.2-beta.1",
+  "version": "1.0.0",
   "description": "Antom server-side SDK for Node.js with TypeScript definitions",
   "repository": {
     "type": "git",
