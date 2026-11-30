@@ -62,6 +62,11 @@
       "namespace": false
     },
     {
+      "name": "AlipayABATransferNotify",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
       "name": "AlipayAcceptDisputeRequest",
       "kind": "interface",
       "namespace": false
@@ -98,6 +103,11 @@
     },
     {
       "name": "AlipayAuthConsultResponse",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "AlipayAuthNotify",
       "kind": "interface",
       "namespace": false
     },
@@ -152,6 +162,11 @@
       "namespace": false
     },
     {
+      "name": "AlipayBillingSubscriptionNotify",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
       "name": "AlipayBillingSubscriptionResumeRequest",
       "kind": "interface",
       "namespace": false
@@ -188,6 +203,26 @@
     },
     {
       "name": "AlipayCaptureResponse",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "AlipayCaptureResultNotify",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "AlipayCardBillNotify",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "AlipayCardStatusNotify",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "AlipayCardTransactionEventNotify",
       "kind": "interface",
       "namespace": false
     },
@@ -432,6 +467,11 @@
       "namespace": false
     },
     {
+      "name": "AlipayCreditNoteNotify",
+      "kind": "type-alias",
+      "namespace": false
+    },
+    {
       "name": "AlipayCreditNoteResultNotify",
       "kind": "interface",
       "namespace": false
@@ -503,6 +543,26 @@
     },
     {
       "name": "AlipayCustomerUpdateResponse",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "AlipayDefenseDocumentNotify",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "AlipayDefenseStrategySuggestionNotify",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "AlipayDirectRefundNotify",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "AlipayDisputeNotify",
       "kind": "interface",
       "namespace": false
     },
@@ -887,6 +947,11 @@
       "namespace": false
     },
     {
+      "name": "AlipayInvoiceNotify",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
       "name": "AlipayInvoiceReviseRequest",
       "kind": "interface",
       "namespace": false
@@ -947,6 +1012,11 @@
       "namespace": false
     },
     {
+      "name": "AlipayMeterEventNotify",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
       "name": "AlipayMeterInquireDetailsRequest",
       "kind": "interface",
       "namespace": false
@@ -973,6 +1043,11 @@
     },
     {
       "name": "AlipayMeterUpdateResponse",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "AlipayNotify",
       "kind": "interface",
       "namespace": false
     },
@@ -1013,6 +1088,11 @@
     },
     {
       "name": "AlipayPayResponse",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "AlipayPayResultNotify",
       "kind": "interface",
       "namespace": false
     },
@@ -1187,6 +1267,11 @@
       "namespace": false
     },
     {
+      "name": "AlipayRefundNotify",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
       "name": "AlipayRefundRequest",
       "kind": "interface",
       "namespace": false
@@ -1242,6 +1327,11 @@
       "namespace": false
     },
     {
+      "name": "AlipaySubscriptionCancelNotify",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
       "name": "AlipaySubscriptionCancelRequest",
       "kind": "interface",
       "namespace": false
@@ -1268,6 +1358,16 @@
     },
     {
       "name": "AlipaySubscriptionCreateResponse",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "AlipaySubscriptionNotify",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "AlipaySubscriptionPayNotify",
       "kind": "interface",
       "namespace": false
     },
@@ -1458,6 +1558,11 @@
     },
     {
       "name": "AlipayUpdateRuleResponse",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "AlipayVaultingNotify",
       "kind": "interface",
       "namespace": false
     },
@@ -1787,6 +1892,16 @@
       "namespace": false
     },
     {
+      "name": "DisputeDefenseFile",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "DisputeEvidenceRecommendation",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
       "name": "DownloadDisputeEvidenceModels",
       "kind": "namespace",
       "namespace": true
@@ -1797,12 +1912,27 @@
       "namespace": false
     },
     {
+      "name": "ErrorEvent",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
       "name": "EventMerchantInfo",
       "kind": "interface",
       "namespace": false
     },
     {
+      "name": "EventPayload",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
       "name": "ExternalPaymentMethodDetail",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "FailReason",
       "kind": "interface",
       "namespace": false
     },
@@ -1962,7 +2092,17 @@
       "namespace": true
     },
     {
+      "name": "InvoiceNotificationSubscriptionInfo",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
       "name": "InvoicePayment",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "InvoicePaymentInfo",
       "kind": "interface",
       "namespace": false
     },
@@ -1975,6 +2115,11 @@
       "name": "InvoiceUpdateModels",
       "kind": "namespace",
       "namespace": true
+    },
+    {
+      "name": "IssuerComments",
+      "kind": "interface",
+      "namespace": false
     },
     {
       "name": "Leg",

@@ -1,0 +1,216 @@
+{
+  "javaBaseline": "12148d26c34d1ba5acd07543fbc135280a7526c3",
+  "javaSource": "https://github.com/alipay/global-open-sdk-java/tree/12148d26c34d1ba5acd07543fbc135280a7526c3/src/main/java/com/alipay/global/api/request/ams/notify",
+  "reviewNotes": "Static expected contracts reviewed from the Java inventory and source, not from TypeScript implementation. All notification fields are optional. Shared public contracts retain their existing required fields and literal unions.",
+  "creditNoteException": {
+    "contract": "Official Credit Note v1.8 and the existing Node.js PR contract take precedence over older Java main.",
+    "alias": "AlipayCreditNoteResultNotify",
+    "omittedJavaFields": ["notifyId"],
+    "notes": "Preserve integer item quantity, direction, existing refund semantics, and no credit-note or item metadata."
+  },
+  "sharedTypes": [
+    "AcquirerInfo", "Amount", "CustomizedInfo", "EventMerchantInfo", "PaymentMethodDetail",
+    "PaymentResultInfo", "PeriodRule", "PromotionResult", "PspCustomerInfo", "Quote",
+    "RefundFromMethod", "Result", "SubscriptionInfo", "TransferFromDetail", "TransferToDetail", "PayQueryModels"
+  ],
+  "notifications": {
+    "AlipayNotify": {
+      "extends": null,
+      "fields": { "notifyType": "string", "result": "Result" }
+    },
+    "AlipayABATransferNotify": {
+      "extends": "AlipayNotify",
+      "fields": {
+        "transferRequestId": "string", "transferId": "string", "transferResult": "Result",
+        "transferFinishTime": "string", "transferFromDetail": "TransferFromDetail", "transferToDetail": "TransferToDetail"
+      }
+    },
+    "AlipayAuthNotify": {
+      "extends": "AlipayNotify",
+      "fields": {
+        "authorizationNotifyType": "string", "authClientId": "string", "accessToken": "string",
+        "authState": "string", "authCode": "string", "reason": "string", "userLoginId": "string",
+        "userId": "string", "passThroughInfo": "string"
+      }
+    },
+    "AlipayBillingSubscriptionNotify": {
+      "extends": "AlipayNotify",
+      "fields": {
+        "subscriptionRequestId": "string", "eventTime": "string", "subscriptionId": "string",
+        "invoiceId": "string", "status": "string", "reason": "string", "reasonDescription": "string",
+        "previousStatus": "string", "fixedAmount": "Amount"
+      }
+    },
+    "AlipayCaptureResultNotify": {
+      "extends": "AlipayNotify",
+      "fields": {
+        "captureRequestId": "string", "paymentId": "string", "captureId": "string",
+        "captureAmount": "Amount", "captureTime": "string", "acquirerReferenceNo": "string",
+        "acquirerInfo": "AcquirerInfo", "paymentResultInfo": "PaymentResultInfo", "taxCalculationId": "string"
+      }
+    },
+    "AlipayCardBillNotify": {
+      "extends": null,
+      "fields": {
+        "billNo": "string", "assetId": "string", "maskedCardNo": "string", "orderNo": "string",
+        "cardNickName": "string", "transactionTime": "string", "merchantName": "string",
+        "tradeAmount": "Amount", "inAmount": "Amount", "outAmount": "Amount", "exchangeRate": "string",
+        "billType": "string", "tradeCountry": "string", "billStatus": "string", "billFailReason": "FailReason",
+        "lastUpdate": "string", "metadata": "Record<string, string>"
+      }
+    },
+    "AlipayCardStatusNotify": {
+      "extends": null,
+      "fields": {
+        "requestId": "string", "assetId": "string", "operateType": "string", "cardStatus": "string",
+        "createdTime": "string", "updatedTime": "string", "cardBrand": "string"
+      }
+    },
+    "AlipayCardTransactionEventNotify": {
+      "extends": null,
+      "fields": {
+        "eventId": "string", "lifecycleId": "string", "eventType": "string", "authTime": "string",
+        "authExpireTime": "string", "authType": "string", "authCode": "string", "failureReason": "string",
+        "status": "string", "balanceType": "string", "transactionTime": "string", "billType": "string",
+        "outAmount": "Amount", "inAmount": "Amount", "exchangeCurrencyPair": "string", "exchangeRate": "string",
+        "transactionAmount": "Amount", "assetId": "string", "maskedCardNo": "string", "cardProduct": "string",
+        "merchantInfo": "EventMerchantInfo", "metadata": "Record<string, string>"
+      }
+    },
+    "AlipayCreditNoteNotify": {
+      "extends": "AlipayNotify",
+      "fields": {
+        "creditNoteRequestId": "string", "creditNoteNotificationType": "string", "customerId": "string",
+        "creditNote": "CreditNoteNotificationInfo", "invoice": "CreditNoteNotificationInvoiceInfo"
+      },
+      "absent": ["notifyId", "metadata"]
+    },
+    "AlipayDefenseDocumentNotify": {
+      "extends": "AlipayNotify",
+      "fields": {
+        "disputeId": "string", "notifyTime": "string", "defenseFile": "DisputeDefenseFile",
+        "winRateLevel": "string", "recommendedEvidence": "Record<string, string>", "suggestionsForImprovement": "string"
+      }
+    },
+    "AlipayDefenseStrategySuggestionNotify": {
+      "extends": "AlipayNotify",
+      "fields": {
+        "disputeId": "string", "notifyTime": "string", "winRateLevel": "string",
+        "evidenceList": "DisputeEvidenceRecommendation[]", "cardholderDisputeReason": "string", "defenseStrategyDescription": "string"
+      }
+    },
+    "AlipayDirectRefundNotify": {
+      "extends": "AlipayNotify",
+      "fields": {
+        "refundStatus": "string", "refundId": "string", "paymentId": "string", "refundRequestId": "string",
+        "refundTime": "string", "refundFromMethod": "RefundFromMethod", "refundToAmount": "Amount", "refundFromAmount": "Amount"
+      }
+    },
+    "AlipayDisputeNotify": {
+      "extends": "AlipayNotify",
+      "fields": {
+        "paymentRequestId": "string", "disputeId": "string", "paymentId": "string", "disputeTime": "string",
+        "disputeCancelledTime": "string", "defenseSuppliedTime": "string", "disputeAmount": "Amount",
+        "disputeNotificationType": "string", "disputeReasonMsg": "string", "disputeJudgedTime": "string",
+        "disputeJudgedAmount": "Amount", "disputeJudgedResult": "string", "defenseDueTime": "string",
+        "disputeReasonCode": "string", "disputeSource": "string", "arn": "string", "disputeAcceptReason": "string",
+        "disputeAcceptTime": "string", "disputeType": "string", "defendable": "boolean", "captureId": "string",
+        "autoDefendReason": "string", "acquirerInfo": "AcquirerInfo", "issuerComments": "IssuerComments"
+      }
+    },
+    "AlipayInvoiceNotify": {
+      "extends": "AlipayNotify",
+      "fields": {
+        "invoiceRequestId": "string", "invoiceId": "string", "invoiceStatus": "string", "invoiceAmount": "Amount",
+        "paymentInfo": "InvoicePaymentInfo | null", "subscription": "InvoiceNotificationSubscriptionInfo | null",
+        "customerId": "string", "reason": "string", "reasonDescription": "string"
+      }
+    },
+    "AlipayMeterEventNotify": {
+      "extends": "AlipayNotify",
+      "fields": { "eventName": "string", "errorEvents": "ErrorEvent[]" }
+    },
+    "AlipayPayResultNotify": {
+      "extends": "AlipayNotify",
+      "fields": {
+        "paymentRequestId": "string", "paymentId": "string", "paymentAmount": "Amount", "paymentCreateTime": "string",
+        "paymentTime": "string", "customsDeclarationAmount": "Amount", "grossSettlementAmount": "Amount",
+        "settlementQuote": "Quote", "pspCustomerInfo": "PspCustomerInfo", "acquirerReferenceNo": "string",
+        "paymentResultInfo": "PaymentResultInfo", "acquirerInfo": "AcquirerInfo", "promotionResult": "PromotionResult[]",
+        "paymentMethodType": "string", "customizedInfo": "CustomizedInfo", "paymentQuote": "Quote", "processingAmount": "Amount",
+        "metadata": "string", "subscriptionOrderId": "string", "retryInfo": "PayQueryModels.RetryInfo",
+        "updateRequestId": "string", "authExpiryTime": "string", "taxCalculationId": "string", "authReviewStatus": "string",
+        "authReviewSource": "string", "popRiskDecisionResultInfo": "PayQueryModels.PopRiskDecisionResultInfo"
+      }
+    },
+    "AlipayRefundNotify": {
+      "extends": "AlipayNotify",
+      "fields": {
+        "refundStatus": "string", "refundRequestId": "string", "refundId": "string", "refundAmount": "Amount",
+        "refundTime": "string", "grossSettlementAmount": "Amount", "settlementQuote": "Quote", "customizedInfo": "CustomizedInfo",
+        "arn": "string", "actualRefundAmount": "Amount", "metadata": "string", "authorizationCode": "string"
+      }
+    },
+    "AlipaySubscriptionCancelNotify": {
+      "extends": "AlipayNotify",
+      "fields": {
+        "paymentAmount": "Amount", "paymentCreateTime": "string", "paymentTime": "string", "periodEndTime": "string",
+        "phaseNo": "string", "subscriptionId": "string", "subscriptionOrderId": "string", "subscriptionOrderStatus": "string",
+        "subscriptionRequestId": "string", "subscriptionTransId": "string"
+      }
+    },
+    "AlipaySubscriptionNotify": {
+      "extends": "AlipayNotify",
+      "fields": {
+        "subscriptionRequestId": "string", "subscriptionId": "string", "subscriptionStatus": "string",
+        "subscriptionNotificationType": "string", "subscriptionStartTime": "string", "subscriptionEndTime": "string",
+        "periodRule": "PeriodRule", "allowAccumulate": "boolean", "maxAccumulateAmount": "Amount"
+      }
+    },
+    "AlipaySubscriptionPayNotify": {
+      "extends": "AlipayPayResultNotify",
+      "fields": {
+        "subscriptionRequestId": "string", "subscriptionId": "string", "periodStartTime": "string", "periodEndTime": "string", "phaseNo": "string"
+      }
+    },
+    "AlipayVaultingNotify": {
+      "extends": "AlipayNotify",
+      "fields": {
+        "vaultingRequestId": "string", "paymentMethodDetail": "PaymentMethodDetail", "vaultingCreateTime": "string",
+        "acquirerInfo": "AcquirerInfo", "customizedInfo": "CustomizedInfo", "metadata": "string"
+      }
+    }
+  },
+  "nestedModels": {
+    "InvoicePaymentInfo": { "fields": { "result": "Result", "paymentId": "string", "paymentAmount": "Amount", "paymentTime": "string" } },
+    "FailReason": { "fields": { "errorCode": "string", "errorDesc": "string" } },
+    "IssuerComments": {
+      "fields": { "cardholderComments": "string", "reasonOfInvalidAuthorization": "string", "explanationOfCreditPresented": "string", "judgeReason": "string" }
+    },
+    "DisputeDefenseFile": { "fields": { "fileName": "string", "fileFormat": "string", "fileMd5": "string" } },
+    "DisputeEvidenceRecommendation": { "fields": { "evidenceTag": "string", "obtained": "boolean", "winRateContribution": "string" } },
+    "ErrorEvent": { "fields": { "errorCode": "string", "idempotencyKey": "string", "eventTimestamp": "number", "payload": "EventPayload" } },
+    "EventPayload": { "fields": { "value": "string", "customerId": "string" } },
+    "CreditNoteNotificationInfo": {
+      "fields": {
+        "creditNoteId": "string", "type": "string", "status": "string", "totalAmount": "Amount",
+        "refundAmount": "Amount | null", "refundStatus": "string | null", "refundId": "string | null",
+        "refundDestination": "string | null", "reason": "string", "reasonDescription": "string", "memo": "string",
+        "effectiveDate": "string", "issuedAt": "string", "refundedAt": "string", "voidedAt": "string", "createdAt": "string",
+        "items": "CreditNoteNotificationItem[]"
+      }
+    },
+    "CreditNoteNotificationItem": {
+      "fields": {
+        "creditNoteItemId": "string", "type": "string", "invoiceItemId": "string", "description": "string",
+        "quantity": "number", "direction": "string", "unitAmount": "Amount", "itemAmount": "Amount"
+      }
+    },
+    "CreditNoteNotificationInvoiceInfo": {
+      "fields": {
+        "invoiceId": "string", "invoiceStatus": "string", "originalAmount": "Amount",
+        "prePaymentCreditNotesAmount": "Amount", "postPaymentCreditNotesAmount": "Amount", "adjustedAmount": "Amount"
+      }
+    }
+  }
+}

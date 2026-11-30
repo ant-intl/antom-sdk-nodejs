@@ -16,9 +16,31 @@ export type {
 } from './special.js';
 
 export type {
-  AlipayCreditNoteResultNotify, CreditNoteNotificationInfo, CreditNoteNotificationInvoiceInfo,
+  AlipayCreditNoteNotify, AlipayCreditNoteResultNotify, CreditNoteNotificationInfo, CreditNoteNotificationInvoiceInfo,
   CreditNoteNotificationItem,
 } from './notify/creditNote.js';
+
+export type { AlipayNotify } from './notify/base.js';
+export type { AlipayPayResultNotify, AlipayCaptureResultNotify } from './notify/payment.js';
+export type { AlipayRefundNotify, AlipayDirectRefundNotify } from './notify/refund.js';
+export type {
+  AlipaySubscriptionNotify, AlipaySubscriptionPayNotify, AlipaySubscriptionCancelNotify,
+} from './notify/subscription.js';
+export type { AlipayAuthNotify } from './notify/auth.js';
+export type { AlipayBillingSubscriptionNotify } from './notify/billingSubscription.js';
+export type {
+  AlipayInvoiceNotify, InvoicePaymentInfo, InvoiceNotificationSubscriptionInfo,
+} from './notify/invoice.js';
+export type {
+  AlipayDisputeNotify, AlipayDefenseDocumentNotify, AlipayDefenseStrategySuggestionNotify,
+  IssuerComments, DisputeDefenseFile, DisputeEvidenceRecommendation,
+} from './notify/dispute.js';
+export type {
+  AlipayCardBillNotify, AlipayCardStatusNotify, AlipayCardTransactionEventNotify, FailReason,
+} from './notify/card.js';
+export type { AlipayABATransferNotify } from './notify/transfer.js';
+export type { AlipayVaultingNotify } from './notify/vaulting.js';
+export type { AlipayMeterEventNotify, ErrorEvent, EventPayload } from './notify/meter.js';
 
 // BEGIN GENERATED API EXPORTS
 export type {
