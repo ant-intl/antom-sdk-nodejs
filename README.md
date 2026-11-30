@@ -212,7 +212,15 @@ npm run release
 
 The default command runs the tests, increments the patch version in `package.json` and `package-lock.json`, builds the SDK, and installs its tarball in a temporary consumer project to verify runtime and type contracts. It then publishes that exact archive with the `latest` tag and public access. The publishing process retains terminal access for authentication. After npm confirms publication, the script commits the two version files and creates a local Git tag named with the exact version, such as `0.1.1` or `0.1.1-beta.0`.
 
-Use `--tag <beta|latest|pre>` to choose the npm dist-tag, and `--version <major|minor|patch>` to choose the version increment.
+For a version already reviewed and merged in a version PR, publish that exact committed version without incrementing it again:
+
+```sh
+npm run release -- --version current
+```
+
+For the 1.0.0 stable release, merge the version PR into `main` first, then use this command from the clean, freshly verified `main`. The manifests must agree, the version must match the selected channel, and an existing local version tag stops publication. All original tests and package checks still run.
+
+Use `--tag <beta|latest|pre>` to choose the npm dist-tag, and `--version <major|minor|patch|current>` to choose the version increment.
 
 ```sh
 npm run release -- --tag beta --version minor
