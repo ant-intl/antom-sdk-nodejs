@@ -9,6 +9,8 @@ export interface AlipayCreditNoteResultNotify {
   notifyType?: string;
   /** Standard Antom result for this notification. */
   result?: Result;
+  /** Antom notification delivery ID. Retries reuse the same ID. */
+  notifyId?: string;
   /** Merchant-assigned creation request ID shared across lifecycle events. Use it for correlation, not delivery deduplication. */
   creditNoteRequestId?: string;
   /** Lifecycle event: CREATED, VOIDED, REFUND_SUCCEEDED, or REFUND_FAILED. */
@@ -77,6 +79,8 @@ export interface CreditNoteNotificationItem {
   unitAmount?: Amount;
   /** Line-item magnitude. Equals unitAmount times quantity in quantity mode. */
   itemAmount?: Amount;
+  /** Custom metadata for the credit note item. */
+  metadata?: Record<string, string>;
 }
 
 /** Invoice summary in a credit-note lifecycle notification. */

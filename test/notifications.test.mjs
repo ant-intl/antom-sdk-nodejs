@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
-// Reviewed Java baseline and Credit Note v1.8 exception; never infer expectations from SDK types.
+// Reviewed Java baseline and retained Credit Note conventions; never infer expectations from SDK types.
 const contracts = JSON.parse(readFileSync(new URL('./resources/notification-contracts.json', import.meta.url), 'utf8'));
 const models = { ...contracts.notifications, ...contracts.nestedModels };
 const imports = [...new Set([
@@ -44,7 +44,8 @@ test('reviewed notification inventory covers the pinned Java baseline and Credit
     assert.equal(contracts.notifications[name].extends, null);
   }
   assert.equal(contracts.creditNoteException.alias, 'AlipayCreditNoteResultNotify');
-  assert.deepEqual(contracts.creditNoteException.omittedJavaFields, ['notifyId']);
+  assert.equal(contracts.notifications.AlipayCreditNoteNotify.fields.notifyId, 'string');
+  assert.equal(contracts.nestedModels.CreditNoteNotificationItem.fields.metadata, 'Record<string, string>');
 });
 
 // Compile payloads for all 20 concrete Java public names, plus the base and retained Credit Note name.
@@ -120,12 +121,15 @@ const payloads = `
     ...base, eventName: 'usage', errorEvents: [{ errorCode: 'REJECTED', idempotencyKey: 'event', eventTimestamp: 1795996800000, payload: { value: '100', customerId: 'customer' } }],
   };
   const credit: AlipayCreditNoteNotify = {
-    ...base, creditNoteRequestId: 'credit-request', creditNoteNotificationType: 'FUTURE_EVENT',
+    ...base, notifyId: 'delivery', creditNoteRequestId: 'credit-request', creditNoteNotificationType: 'FUTURE_EVENT',
     creditNote: { status: 'FUTURE_STATUS', refundAmount: null, refundStatus: null, refundId: null, refundDestination: null,
-      items: [{ creditNoteItemId: 'item', quantity: 2, direction: 'C', unitAmount: amount, itemAmount: amount }] },
+      items: [{ creditNoteItemId: 'item', quantity: 2, direction: 'C', unitAmount: amount, itemAmount: amount, metadata: { order: '1' } }] },
     invoice: { originalAmount: amount, prePaymentCreditNotesAmount: amount, postPaymentCreditNotesAmount: amount, adjustedAmount: amount },
   };
   const retainedCredit: AlipayCreditNoteResultNotify = credit;
+  const retainedCreditFields: AlipayCreditNoteResultNotify = {
+    ...retainedCredit, notifyId: 'delivery', creditNote: { items: [{ metadata: { order: '1' } }] },
+  };
   type CreditAlias = Expect<Equal<AlipayCreditNoteNotify, AlipayCreditNoteResultNotify>>;
   type InvoiceSubscriptionEnd = Expect<Equal<InvoiceNotificationSubscriptionInfo['subscriptionEndTime'], string | null | undefined>>;
   type SharedSubscriptionEnd = Expect<Equal<SubscriptionInfo['subscriptionEndTime'], string | undefined>>;
@@ -168,12 +172,10 @@ const payloads = `
   const cardStatusWithResult: AlipayCardStatusNotify = { result };
   // @ts-expect-error Card transactions do not inherit AlipayNotify.
   const transactionWithNotifyType: AlipayCardTransactionEventNotify = { notifyType: 'CARD' };
-  // @ts-expect-error Credit Note v1.8 omits Java's old payload notifyId.
-  const staleNotifyId: AlipayCreditNoteNotify = { notifyId: 'delivery' };
-  // @ts-expect-error Credit Note v1.8 does not add metadata to the note.
-  const staleCreditMetadata: AlipayCreditNoteNotify = { creditNote: { metadata: '{}' } };
-  // @ts-expect-error Credit Note v1.8 does not add metadata to items.
-  const staleItemMetadata: AlipayCreditNoteNotify = { creditNote: { items: [{ metadata: '{}' }] } };
+  // @ts-expect-error Credit Note notification IDs are strings.
+  const numericNotifyId: AlipayCreditNoteNotify = { notifyId: 1 };
+  // @ts-expect-error Credit Note item metadata values must be strings.
+  const numericItemMetadata: AlipayCreditNoteResultNotify = { creditNote: { items: [{ metadata: { count: 1 } }] } };
   // @ts-expect-error ISO dates remain strings.
   const dateObject: AlipayInvoiceNotify = { paymentInfo: { paymentTime: new Date() } };
 `;

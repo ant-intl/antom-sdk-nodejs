@@ -150,7 +150,7 @@ Available business types follow the [Java notification baseline at `12148d26c34d
 - Cards: `AlipayCardBillNotify`, `AlipayCardStatusNotify`, `AlipayCardTransactionEventNotify`.
 - Transfers, vaulting, metering, and credit notes: `AlipayABATransferNotify`, `AlipayVaultingNotify`, `AlipayMeterEventNotify`, `AlipayCreditNoteNotify`.
 
-`AlipayNotify` supplies the common base fields; card types stand alone. `AlipaySubscriptionPayNotify` includes payment-result fields. `AlipayCreditNoteNotify` aliases the existing `AlipayCreditNoteResultNotify`: its Credit Note v1.8 contract takes precedence over older Java fields, preserving numeric item quantity and omitting payload `notifyId` and metadata.
+`AlipayNotify` supplies the common base fields; card types stand alone. `AlipaySubscriptionPayNotify` includes payment-result fields. `AlipayCreditNoteNotify` aliases the existing `AlipayCreditNoteResultNotify`. Both Credit Note public names include Java-existing payload `notifyId` and item metadata, preserving numeric item quantity, direction, and current refund semantics.
 
 ## Amounts
 

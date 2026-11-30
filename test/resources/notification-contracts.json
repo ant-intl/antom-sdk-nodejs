@@ -3,10 +3,9 @@
   "javaSource": "https://github.com/alipay/global-open-sdk-java/tree/12148d26c34d1ba5acd07543fbc135280a7526c3/src/main/java/com/alipay/global/api/request/ams/notify",
   "reviewNotes": "Static expected contracts reviewed from the Java inventory and source, not from TypeScript implementation. All notification fields are optional. Shared public contracts retain their existing required fields and literal unions.",
   "creditNoteException": {
-    "contract": "Official Credit Note v1.8 and the existing Node.js PR contract take precedence over older Java main.",
+    "contract": "Include Java-existing Credit Note fields while retaining the existing Node.js numeric quantity and current refund semantics.",
     "alias": "AlipayCreditNoteResultNotify",
-    "omittedJavaFields": ["notifyId"],
-    "notes": "Preserve integer item quantity, direction, existing refund semantics, and no credit-note or item metadata."
+    "notes": "Include Java-existing notifyId and item metadata. Preserve integer item quantity, direction, and existing refund semantics."
   },
   "sharedTypes": [
     "AcquirerInfo", "Amount", "CustomizedInfo", "EventMerchantInfo", "PaymentMethodDetail",
@@ -80,10 +79,10 @@
     "AlipayCreditNoteNotify": {
       "extends": "AlipayNotify",
       "fields": {
+        "notifyId": "string",
         "creditNoteRequestId": "string", "creditNoteNotificationType": "string", "customerId": "string",
         "creditNote": "CreditNoteNotificationInfo", "invoice": "CreditNoteNotificationInvoiceInfo"
-      },
-      "absent": ["notifyId", "metadata"]
+      }
     },
     "AlipayDefenseDocumentNotify": {
       "extends": "AlipayNotify",
@@ -203,7 +202,8 @@
     "CreditNoteNotificationItem": {
       "fields": {
         "creditNoteItemId": "string", "type": "string", "invoiceItemId": "string", "description": "string",
-        "quantity": "number", "direction": "string", "unitAmount": "Amount", "itemAmount": "Amount"
+        "quantity": "number", "direction": "string", "unitAmount": "Amount", "itemAmount": "Amount",
+        "metadata": "Record<string, string>"
       }
     },
     "CreditNoteNotificationInvoiceInfo": {
