@@ -247,6 +247,7 @@ export interface CardLimitDetail {
     "perCardLimitMax"?: string;
     "perTransactionLimit": Amount;
     "perTransactionLimitMax"?: string;
+    "perTransactionLimitUpliftPercent"?: number;
 }
 
 /* Generated from the Antom OpenAPI schema. */
@@ -257,6 +258,7 @@ export interface CardLimitInfo {
     "monthlyLimitMax"?: string;
     "perCardLimitMax"?: string;
     "perTransactionLimitMax"?: string;
+    "perTransactionLimitUpliftPercent"?: number;
 }
 
 /** Wire-format CardPaymentMethodDetail; property names match the API JSON. */
