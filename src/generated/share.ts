@@ -58,37 +58,57 @@ export interface Address {
 }
 
 /* Generated from the Antom OpenAPI schema. */
-/** Wire-format AgenticAgentInfo; property names match the API JSON. */
-export interface AgenticAgentInfo {
-    "agentId": string;
-    "agentJwk"?: string;
-    "agentName"?: string;
-    "agentUrl"?: string;
-}
-
-/* Generated from the Antom OpenAPI schema. */
 /** Wire-format AgenticDeclineThreshold; property names match the API JSON. */
 export interface AgenticDeclineThreshold {
     "currency"?: string;
     "value"?: string;
 }
 
+/** Wire-format AgenticGoods; property names match the API JSON. */
+export interface AgenticGoods {
+    "goodsCategory"?: string;
+    "goodsName"?: string;
+    "goodsQuantity"?: string;
+    "goodsUnitAmount"?: Amount;
+    "goodsUrl"?: string;
+    "referenceGoodsId"?: string;
+}
+
+/* Generated from the Antom OpenAPI schema. */
+/** Wire-format AgenticIntentMerchant; property names match the API JSON. */
+export interface AgenticIntentMerchant {
+    "merchantMCC"?: string;
+    "merchantName"?: string;
+    "merchantUrl"?: string;
+    "referenceMerchantId"?: string;
+}
+
 /** Wire-format AgenticMandate; property names match the API JSON. */
 export interface AgenticMandate {
     "intent"?: AgenticMandateIntent;
     "mandateId"?: string;
-    "order"?: Order;
+    "order"?: AgenticSessionOrder;
 }
 
 /** Wire-format AgenticMandateIntent; property names match the API JSON. */
 export interface AgenticMandateIntent {
-    "allowedMerchant"?: Array<Merchant>;
+    "allowedMerchant"?: Array<AgenticIntentMerchant>;
     "consumerPrompt"?: string;
     "declineThreshold"?: AgenticDeclineThreshold;
     "effectiveFromTime"?: string;
     "effectiveUntilTime"?: string;
     "intentDesc"?: string;
-    "preferredMerchant"?: Merchant;
+    "preferredMerchant"?: AgenticIntentMerchant;
+}
+
+/* Generated from the Antom OpenAPI schema. */
+/** Wire-format AgenticOrderMerchant; property names match the API JSON. */
+export interface AgenticOrderMerchant {
+    "merchantMCC"?: string;
+    "merchantName"?: string;
+    "merchantRegion"?: string;
+    "merchantUrl"?: string;
+    "referenceMerchantId"?: string;
 }
 
 /* Generated from the Antom OpenAPI schema. */
@@ -97,6 +117,33 @@ export interface AgenticPaymentMethod {
     "paymentMethodId"?: string;
     "paymentMethodType": string;
     "selectedCardBrand"?: string;
+}
+
+/* Generated from the Antom OpenAPI schema. */
+/** Wire-format AgenticSessionAgentInfo; property names match the API JSON. */
+export interface AgenticSessionAgentInfo {
+    "agentId"?: string;
+    "agentName"?: string;
+    "agentUrl"?: string;
+}
+
+/* Generated from the Antom OpenAPI schema. */
+/** Wire-format AgenticSessionEnv; property names match the API JSON. */
+export interface AgenticSessionEnv {
+    "clientIp"?: string;
+    "deviceBrand"?: string;
+    "deviceId"?: string;
+    "osType"?: string;
+    "terminalType"?: string;
+}
+
+/** Wire-format AgenticSessionOrder; property names match the API JSON. */
+export interface AgenticSessionOrder {
+    "checkoutJwt"?: string;
+    "goods"?: Array<AgenticGoods>;
+    "merchant"?: AgenticOrderMerchant;
+    "paymentAmount"?: Amount;
+    "referenceOrderId"?: string;
 }
 
 /* Generated from the Antom OpenAPI schema. */

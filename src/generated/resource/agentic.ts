@@ -2,52 +2,56 @@
 import { defineOperation } from '../../types.js';
 import type { OperationExecutor } from '../../types.js';
 import { bindOperation } from '../../resources.js';
-import type { AgenticAgentInfo, AgenticMandate, AgenticPaymentMethod, Env, Order, Result } from '../share.js';
+import type { AgenticMandate, AgenticPaymentMethod, AgenticSessionAgentInfo, AgenticSessionEnv, Result } from '../share.js';
+import type * as CreateAuthenticationSessionModels from '../model/createauthenticationsession.js';
+import type * as CreateBindingSessionModels from '../model/createbindingsession.js';
 import type * as InquireAccountInfoModels from '../model/inquireaccountinfo.js';
 import type * as InquirePaymentTokenModels from '../model/inquirepaymenttoken.js';
 
 /** Wire-format AlipayCreateAuthenticationSessionRequest; property names match the API JSON. */
 export interface AlipayCreateAuthenticationSessionRequest {
-    "agent": AgenticAgentInfo;
+    "agent": CreateAuthenticationSessionModels.AgenticAuthenticationAgentInfo;
+    "authenticationNotificationUrl"?: string;
     "authenticationRequestId": string;
     "bindOnAuthorize"?: boolean;
-    "countryCode"?: string;
-    "env": Env;
+    "env": AgenticSessionEnv;
     "mandate": AgenticMandate;
     "paymentMethod": AgenticPaymentMethod;
     "purchaseType": string;
     "redirectUrl"?: string;
     "userLoginId": string;
+    "userRegion"?: string;
 }
 
 /** Wire-format AlipayCreateBindingSessionRequest; property names match the API JSON. */
 export interface AlipayCreateBindingSessionRequest {
-    "agent": AgenticAgentInfo;
+    "agent": AgenticSessionAgentInfo;
     "authorizeOnBind": boolean;
+    "bindingNotificationUrl"?: string;
     "bindingRequestId": string;
-    "countryCode"?: string;
-    "env": Env;
+    "env": AgenticSessionEnv;
     "mandate"?: AgenticMandate;
-    "paymentMethod": AgenticPaymentMethod;
+    "paymentMethod": CreateBindingSessionModels.AgenticBindingPaymentMethod;
     "purchaseType"?: string;
     "redirectUrl"?: string;
     "userLoginId": string;
+    "userRegion"?: string;
 }
 
 /** Wire-format AlipayInquireAccountInfoRequest; property names match the API JSON. */
 export interface AlipayInquireAccountInfoRequest {
-    "agent": AgenticAgentInfo;
-    "env": Env;
+    "agent": InquireAccountInfoModels.AgenticAccountAgentInfo;
+    "env": InquireAccountInfoModels.AgenticAccountEnv;
     "requestId": string;
     "userLoginId": string;
 }
 
 /** Wire-format AlipayInquirePaymentTokenRequest; property names match the API JSON. */
 export interface AlipayInquirePaymentTokenRequest {
-    "agent": AgenticAgentInfo;
+    "agent": AgenticSessionAgentInfo;
     "mandateId": string;
     "metadata"?: string;
-    "order"?: Order;
+    "order"?: InquirePaymentTokenModels.AgenticTokenOrder;
     "paymentMethod": AgenticPaymentMethod;
     "paymentTokenRequestId": string;
     "userLoginId": string;
@@ -67,7 +71,6 @@ export interface AlipayCreateBindingSessionResponse {
     "bindingSessionExpiryTime"?: string;
     "normalUrl"?: string;
     "result": Result;
-    "sdHash"?: string;
 }
 
 /** Wire-format AlipayInquireAccountInfoResponse; property names match the API JSON. */

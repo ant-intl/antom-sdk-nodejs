@@ -32,12 +32,17 @@
       "namespace": false
     },
     {
-      "name": "AgenticAgentInfo",
+      "name": "AgenticDeclineThreshold",
       "kind": "interface",
       "namespace": false
     },
     {
-      "name": "AgenticDeclineThreshold",
+      "name": "AgenticGoods",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "AgenticIntentMerchant",
       "kind": "interface",
       "namespace": false
     },
@@ -52,7 +57,27 @@
       "namespace": false
     },
     {
+      "name": "AgenticOrderMerchant",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
       "name": "AgenticPaymentMethod",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "AgenticSessionAgentInfo",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "AgenticSessionEnv",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "AgenticSessionOrder",
       "kind": "interface",
       "namespace": false
     },
@@ -1792,6 +1817,16 @@
       "namespace": false
     },
     {
+      "name": "CreateAuthenticationSessionModels",
+      "kind": "namespace",
+      "namespace": true
+    },
+    {
+      "name": "CreateBindingSessionModels",
+      "kind": "namespace",
+      "namespace": true
+    },
+    {
       "name": "CreditGrant",
       "kind": "interface",
       "namespace": false
@@ -2804,6 +2839,16 @@
       "namespace": false
     },
     {
+      "path": "CreateAuthenticationSessionModels.AgenticAuthenticationAgentInfo",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "path": "CreateBindingSessionModels.AgenticBindingPaymentMethod",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
       "path": "CreditNoteCreateModels.CreditNoteCreateItem",
       "kind": "interface",
       "namespace": false
@@ -2826,6 +2871,16 @@
     {
       "path": "DownloadDisputeEvidenceModels.DisputeEvidenceType",
       "kind": "type-alias",
+      "namespace": false
+    },
+    {
+      "path": "InquireAccountInfoModels.AgenticAccountAgentInfo",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "path": "InquireAccountInfoModels.AgenticAccountEnv",
+      "kind": "interface",
       "namespace": false
     },
     {
@@ -2900,6 +2955,11 @@
     },
     {
       "path": "InquirePaymentTokenModels.AgenticPaymentToken",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "path": "InquirePaymentTokenModels.AgenticTokenOrder",
       "kind": "interface",
       "namespace": false
     },
