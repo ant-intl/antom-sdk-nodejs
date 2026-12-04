@@ -33,7 +33,9 @@ export interface AlipayBillingSubscriptionCancelRequest {
     "cancellationDetails"?: BillingSubscriptionCancelModels.BillingSubscriptionCancelCancellationDetails;
     "cancellationReason"?: string;
     "cancellationType"?: string;
+    "isFullRefund"?: string;
     "prorationBehavior"?: string;
+    "refundAmount"?: Amount;
     "subscriptionId": string;
 }
 
@@ -776,9 +778,10 @@ export interface AlipayTaxUpdateSettingsRequest {
 export interface AlipayBillingSubscriptionCancelResponse {
     "cancelAtPeriodEnd": boolean;
     "canceledAt": string;
-    "creditNoteAmount"?: number;
+    "creditNoteAmount"?: string;
     "creditNoteCurrency"?: string;
     "creditNoteId"?: string;
+    "creditNoteIds"?: Array<string>;
     "result": ResultInfo;
     "status": string;
     "subscriptionId": string;
