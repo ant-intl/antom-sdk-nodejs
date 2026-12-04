@@ -699,6 +699,7 @@ export interface Merchant {
     "merchantDisplayName"?: string;
     "merchantMCC"?: string;
     "merchantName"?: string;
+    "merchantRegion"?: string;
     "merchantRegisterDate"?: string;
     "merchantType"?: MerchantType;
     "merchantUrl"?: string;

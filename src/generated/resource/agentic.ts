@@ -2,37 +2,108 @@
 import { defineOperation } from '../../types.js';
 import type { OperationExecutor } from '../../types.js';
 import { bindOperation } from '../../resources.js';
-import type { AgenticAgentInfo, AgenticMandate, AgenticPaymentMethod, Env, Order, Result } from '../share.js';
+import type { AgenticAgentInfo, AgenticMandate, AgenticMandateIntent, AgenticPaymentMethod, Env, Goods, Merchant, Order, Result } from '../share.js';
 import type * as InquireAccountInfoModels from '../model/inquireaccountinfo.js';
 import type * as InquirePaymentTokenModels from '../model/inquirepaymenttoken.js';
 
 /** Wire-format AlipayCreateAuthenticationSessionRequest; property names match the API JSON. */
 export interface AlipayCreateAuthenticationSessionRequest {
     "agent": AgenticAgentInfo;
+    "authenticationNotificationUrl"?: string;
     "authenticationRequestId": string;
     "bindOnAuthorize"?: boolean;
-    "countryCode"?: string;
     "env": Env;
-    "mandate": AgenticMandate;
+    "mandate": AgenticAuthenticationMandateInput;
     "paymentMethod": AgenticPaymentMethod;
     "purchaseType": string;
     "redirectUrl"?: string;
     "userLoginId": string;
+    "userRegion"?: string;
 }
+
+/** Derived input views for this Agentic operation; shared wire types retain their constraints.
+ * The legacy union branch preserves assignments of existing typed SDK objects.
+ * Conditional business requirements still belong to the service contract.
+ */
+export interface AgenticAuthenticationMerchantInput extends Omit<Merchant, 'referenceMerchantId'> {
+    referenceMerchantId?: Merchant['referenceMerchantId'];
+}
+
+export interface AgenticAuthenticationGoodsInput extends Omit<Goods, 'referenceGoodsId' | 'goodsName'> {
+    referenceGoodsId?: Goods['referenceGoodsId'];
+    goodsName?: Goods['goodsName'];
+}
+
+export interface AgenticAuthenticationOrderBase extends Omit<Order, 'orderAmount' | 'referenceOrderId' | 'merchant' | 'goods' | 'paymentAmount'> {
+    orderAmount?: Order['orderAmount'];
+    referenceOrderId?: Order['referenceOrderId'];
+    paymentAmount: NonNullable<Order['paymentAmount']>;
+    merchant?: AgenticAuthenticationMerchantInput;
+    goods?: AgenticAuthenticationGoodsInput[];
+}
+
+export type AgenticAuthenticationOrderInput = Order | AgenticAuthenticationOrderBase;
+
+export interface AgenticAuthenticationIntentInput extends Omit<AgenticMandateIntent, 'preferredMerchant' | 'allowedMerchant'> {
+    preferredMerchant?: AgenticAuthenticationMerchantInput;
+    allowedMerchant?: AgenticAuthenticationMerchantInput[];
+}
+
+export interface AgenticAuthenticationMandateView extends Omit<AgenticMandate, 'order' | 'intent'> {
+    order?: AgenticAuthenticationOrderInput;
+    intent?: AgenticAuthenticationIntentInput;
+}
+
+export type AgenticAuthenticationMandateInput = AgenticMandate | AgenticAuthenticationMandateView;
 
 /** Wire-format AlipayCreateBindingSessionRequest; property names match the API JSON. */
 export interface AlipayCreateBindingSessionRequest {
     "agent": AgenticAgentInfo;
     "authorizeOnBind": boolean;
+    "bindingNotificationUrl"?: string;
     "bindingRequestId": string;
-    "countryCode"?: string;
     "env": Env;
-    "mandate"?: AgenticMandate;
+    "mandate"?: AgenticBindingMandateInput;
     "paymentMethod": AgenticPaymentMethod;
     "purchaseType"?: string;
     "redirectUrl"?: string;
     "userLoginId": string;
+    "userRegion"?: string;
 }
+
+/** Derived input views for this Agentic operation; shared wire types retain their constraints.
+ * The legacy union branch preserves assignments of existing typed SDK objects.
+ * Conditional business requirements still belong to the service contract.
+ */
+export interface AgenticBindingMerchantInput extends Omit<Merchant, 'referenceMerchantId'> {
+    referenceMerchantId?: Merchant['referenceMerchantId'];
+}
+
+export interface AgenticBindingGoodsInput extends Omit<Goods, 'referenceGoodsId' | 'goodsName'> {
+    referenceGoodsId?: Goods['referenceGoodsId'];
+    goodsName?: Goods['goodsName'];
+}
+
+export interface AgenticBindingOrderBase extends Omit<Order, 'orderAmount' | 'referenceOrderId' | 'merchant' | 'goods'> {
+    orderAmount?: Order['orderAmount'];
+    referenceOrderId?: Order['referenceOrderId'];
+    merchant: AgenticBindingMerchantInput;
+    goods?: AgenticBindingGoodsInput[];
+}
+
+export type AgenticBindingOrderInput = Order | AgenticBindingOrderBase;
+
+export interface AgenticBindingIntentInput extends Omit<AgenticMandateIntent, 'preferredMerchant' | 'allowedMerchant'> {
+    preferredMerchant?: AgenticBindingMerchantInput;
+    allowedMerchant?: AgenticBindingMerchantInput[];
+}
+
+export interface AgenticBindingMandateView extends Omit<AgenticMandate, 'order' | 'intent'> {
+    order?: AgenticBindingOrderInput;
+    intent?: AgenticBindingIntentInput;
+}
+
+export type AgenticBindingMandateInput = AgenticMandate | AgenticBindingMandateView;
 
 /** Wire-format AlipayInquireAccountInfoRequest; property names match the API JSON. */
 export interface AlipayInquireAccountInfoRequest {
@@ -47,11 +118,34 @@ export interface AlipayInquirePaymentTokenRequest {
     "agent": AgenticAgentInfo;
     "mandateId": string;
     "metadata"?: string;
-    "order"?: Order;
+    "order"?: AgenticTokenOrderInput;
     "paymentMethod": AgenticPaymentMethod;
     "paymentTokenRequestId": string;
     "userLoginId": string;
 }
+
+/** Derived input views for this Agentic operation; shared wire types retain their constraints.
+ * The legacy union branch preserves assignments of existing typed SDK objects.
+ * Conditional business requirements still belong to the service contract.
+ */
+export interface AgenticTokenGoodsView extends Omit<Goods, 'referenceGoodsId' | 'goodsName' | 'goodsUnitAmount' | 'goodsQuantity'> {
+    referenceGoodsId?: Goods['referenceGoodsId'];
+    goodsName: Goods['goodsName'];
+    goodsUnitAmount: NonNullable<Goods['goodsUnitAmount']>;
+    goodsQuantity: NonNullable<Goods['goodsQuantity']>;
+}
+
+export type AgenticTokenGoodsInput = Goods | AgenticTokenGoodsView;
+
+export interface AgenticTokenOrderBase extends Omit<Order, 'orderAmount' | 'referenceOrderId' | 'merchant' | 'goods' | 'paymentAmount'> {
+    orderAmount?: Order['orderAmount'];
+    referenceOrderId?: Order['referenceOrderId'];
+    paymentAmount: NonNullable<Order['paymentAmount']>;
+    merchant?: Merchant;
+    goods?: AgenticTokenGoodsInput[];
+}
+
+export type AgenticTokenOrderInput = Order | AgenticTokenOrderBase;
 
 /** Wire-format AlipayCreateAuthenticationSessionResponse; property names match the API JSON. */
 export interface AlipayCreateAuthenticationSessionResponse {
@@ -67,7 +161,6 @@ export interface AlipayCreateBindingSessionResponse {
     "bindingSessionExpiryTime"?: string;
     "normalUrl"?: string;
     "result": Result;
-    "sdHash"?: string;
 }
 
 /** Wire-format AlipayInquireAccountInfoResponse; property names match the API JSON. */

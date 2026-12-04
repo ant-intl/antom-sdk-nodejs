@@ -37,6 +37,76 @@
       "namespace": false
     },
     {
+      "name": "AgenticAuthenticationGoodsInput",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "AgenticAuthenticationIntentInput",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "AgenticAuthenticationMandateInput",
+      "kind": "type-alias",
+      "namespace": false
+    },
+    {
+      "name": "AgenticAuthenticationMandateView",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "AgenticAuthenticationMerchantInput",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "AgenticAuthenticationOrderBase",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "AgenticAuthenticationOrderInput",
+      "kind": "type-alias",
+      "namespace": false
+    },
+    {
+      "name": "AgenticBindingGoodsInput",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "AgenticBindingIntentInput",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "AgenticBindingMandateInput",
+      "kind": "type-alias",
+      "namespace": false
+    },
+    {
+      "name": "AgenticBindingMandateView",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "AgenticBindingMerchantInput",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "AgenticBindingOrderBase",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "AgenticBindingOrderInput",
+      "kind": "type-alias",
+      "namespace": false
+    },
+    {
       "name": "AgenticDeclineThreshold",
       "kind": "interface",
       "namespace": false
@@ -54,6 +124,26 @@
     {
       "name": "AgenticPaymentMethod",
       "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "AgenticTokenGoodsInput",
+      "kind": "type-alias",
+      "namespace": false
+    },
+    {
+      "name": "AgenticTokenGoodsView",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "AgenticTokenOrderBase",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "AgenticTokenOrderInput",
+      "kind": "type-alias",
       "namespace": false
     },
     {
