@@ -201,17 +201,17 @@ export interface BrowserInfo {
 /** Wire-format Buyer; property names match the API JSON. */
 export interface Buyer {
     "businessAddress"?: Address;
-    "businessName"?: string;
+    "businessName"?: string | null;
     "buyerEmail"?: string;
     "buyerName"?: UserName;
     "buyerPhoneNo"?: string;
     "buyerPhoneNoContryCode"?: string;
     "buyerRegistrationTime"?: string;
-    "buyerType"?: string;
+    "buyerType"?: string | null;
     "dateOfFirstPaidPurchase"?: string;
     "dateOfLastPaidPurchase"?: string;
     "isAccountVerified"?: boolean;
-    "preferredLocales"?: Array<string>;
+    "preferredLocales"?: Array<string> | null;
     "referenceBuyerId"?: string;
     "successfulOrderAmount"?: Amount;
     "successfulOrderCount"?: number;
@@ -767,7 +767,7 @@ export interface Order {
     "orderType"?: string;
     "paymentAmount"?: Amount;
     "referenceOrderId": string;
-    "sendReceipt"?: boolean;
+    "sendReceipt"?: boolean | null;
     "shipping"?: Shipping;
     "subTotalOrderAmount"?: Amount;
     "taxCalculationId"?: string;
