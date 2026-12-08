@@ -1,0 +1,25 @@
+src/client.ts
+  s_45271d765b5543::t_c989cb4430dc25 4,87
+src/generated/share.ts
+  s_45271d765b5543::t_a7819252316387 763
+src/pay-declaration.ts
+  s_45271d765b5543::t_6917c50cb7c60d 1-12
+test/client.test.mjs
+  s_45271d765b5543::t_a2a82512ab63cc 197-226
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "acd2a52185c7b86344d62655be62b5ffe297e669",
+  "prompts": {},
+  "sessions": {
+    "s_45271d765b5543": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25517-7a99-7213-bbfa-56091a3dba9a",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "什宜 <youhang.you@antgroup.com>"
+    }
+  }
+}
