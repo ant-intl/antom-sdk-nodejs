@@ -760,7 +760,7 @@ export interface Order {
     "goods"?: Array<Goods>;
     "lodging"?: Lodging;
     "merchant"?: Merchant;
-    "needDeclaration"?: boolean;
+    "needDeclaration"?: boolean | null;
     "orderAmount": Amount;
     "orderDescription"?: string;
     "orderDiscountAmount"?: Amount;

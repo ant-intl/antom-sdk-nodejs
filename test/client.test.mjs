@@ -194,3 +194,33 @@ test('rejects circular payloads, invalid deadlines, and invalid signing keys', a
   await assert.rejects(client(async () => {}, { merchantPrivateKey: 'private-invalid-key' }).pay.paymentsPay({}),
     { code: 'INVALID_ARGUMENT' });
 });
+
+
+test('pay declaration uses string booleans before signing without changing other fields or caller input', async () => {
+  for (const value of [true, false, null, undefined]) {
+    const order = Object.freeze({ needDeclaration: value, sendReceipt: false, referenceOrderId: 'original' });
+    const body = Object.freeze({ order });
+    const sdk = client(async (_url, init) => {
+      const sent = JSON.parse(init.body);
+      if (value === undefined) assert.equal(Object.hasOwn(sent.order, 'needDeclaration'), false);
+      else assert.equal(sent.order.needDeclaration, value === null ? null : String(value));
+      assert.equal(sent.order.sendReceipt, false);
+      assert.equal(sent.order.referenceOrderId, 'original');
+      assert.equal(verifySignature({ method: 'POST', path: operationPath, clientId: defaults.clientId,
+        time: init.headers.get('request-time'), body: init.body }, init.headers.get('signature'),
+      merchant.publicKey.export({ type: 'spki', format: 'pem' })), true);
+      return response({ result: { resultStatus: 'S' } });
+    });
+    await sdk.pay.paymentsPay(body);
+    assert.equal(order.needDeclaration, value);
+  }
+});
+
+test('declaration adaptation leaves other operation bodies untouched', async () => {
+  const path = '/ams/api/v1/payments/createPaymentSession';
+  const sdk = client(async (_url, init) => {
+    assert.equal(JSON.parse(init.body).order.needDeclaration, false);
+    return response({ result: { resultStatus: 'S' } }, path);
+  });
+  await sdk.pay.paymentsCreatePaymentSession({ order: { needDeclaration: false } });
+});
