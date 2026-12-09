@@ -709,6 +709,15 @@ export interface AlipayTaxCancelRegistrationRequest {
     "taxRegistrationId": string;
 }
 
+/** Wire-format AlipayTaxCreateTransactionRequest; property names match the API JSON. */
+export interface AlipayTaxCreateTransactionRequest {
+    "paidAmount"?: Amount;
+    "paidTime"?: string;
+    "paymentReference"?: string;
+    "pspName"?: string | null;
+    "taxCalculationId"?: string;
+}
+
 /** Wire-format AlipayTaxInitializeSettingsRequest; property names match the API JSON. */
 export interface AlipayTaxInitializeSettingsRequest {
     "defaultTaxBehavior": string;
@@ -755,6 +764,16 @@ export interface AlipayTaxRegisterRequest {
     "registrationType": string;
     "taxId": string;
     "taxType": string;
+}
+
+/** Wire-format AlipayTaxReverseTransactionRequest; property names match the API JSON. */
+export interface AlipayTaxReverseTransactionRequest {
+    "pspName"?: string | null;
+    "refundReference"?: string;
+    "refundRequestId"?: string;
+    "refundedAmount"?: Amount;
+    "refundedTime"?: string;
+    "taxCalculationId"?: string;
 }
 
 /* Generated from the Antom OpenAPI schema. */
@@ -1558,6 +1577,14 @@ export interface AlipayTaxCancelRegistrationResponse {
     "taxType"?: string;
 }
 
+/** Wire-format AlipayTaxCreateTransactionResponse; property names match the API JSON. */
+export interface AlipayTaxCreateTransactionResponse {
+    "collectionId"?: string;
+    "confirmedTime"?: string;
+    "result"?: Result;
+    "taxCalculationId"?: string;
+}
+
 /** Wire-format AlipayTaxInitializeSettingsResponse; property names match the API JSON. */
 export interface AlipayTaxInitializeSettingsResponse {
     "defaultTaxBehavior"?: string;
@@ -1617,6 +1644,17 @@ export interface AlipayTaxRegisterResponse {
     "taxId"?: string;
     "taxRegistrationId"?: string;
     "taxType"?: string;
+}
+
+/** Wire-format AlipayTaxReverseTransactionResponse; property names match the API JSON. */
+export interface AlipayTaxReverseTransactionResponse {
+    "confirmedTime"?: string;
+    "refundConfirmationId"?: string;
+    "refundRequestId"?: string;
+    "refundedAmount"?: Amount;
+    "refundedTaxAmount"?: Amount;
+    "result"?: Result;
+    "taxCalculationId"?: string;
 }
 
 /** Wire-format AlipayTaxUpdateRegistrationPeriodResponse; property names match the API JSON. */
@@ -1821,6 +1859,9 @@ export const taxCalculate = /*#__PURE__*/ defineOperation<AlipayTaxCalculateRequ
 /** Typed TaxCancelRegistration operation for the signed Antom client. */
 export const taxCancelRegistration = /*#__PURE__*/ defineOperation<AlipayTaxCancelRegistrationRequest, AlipayTaxCancelRegistrationResponse>("/ams/api/v1/tax/cancelRegistration");
 
+/** Typed TaxCreateTransaction operation for the signed Antom client. */
+export const taxCreateTransaction = /*#__PURE__*/ defineOperation<AlipayTaxCreateTransactionRequest, AlipayTaxCreateTransactionResponse>("/ams/api/v1/tax/createTransaction");
+
 /** Typed TaxInitializeSettings operation for the signed Antom client. */
 export const taxInitializeSettings = /*#__PURE__*/ defineOperation<AlipayTaxInitializeSettingsRequest, AlipayTaxInitializeSettingsResponse>("/ams/api/v1/tax/initializeSettings");
 
@@ -1838,6 +1879,9 @@ export const taxInquireTransactionList = /*#__PURE__*/ defineOperation<AlipayTax
 
 /** Typed TaxRegister operation for the signed Antom client. */
 export const taxRegister = /*#__PURE__*/ defineOperation<AlipayTaxRegisterRequest, AlipayTaxRegisterResponse>("/ams/api/v1/tax/register");
+
+/** Typed TaxReverseTransaction operation for the signed Antom client. */
+export const taxReverseTransaction = /*#__PURE__*/ defineOperation<AlipayTaxReverseTransactionRequest, AlipayTaxReverseTransactionResponse>("/ams/api/v1/tax/reverseTransaction");
 
 /** Typed TaxUpdateRegistrationPeriod operation for the signed Antom client. */
 export const taxUpdateRegistrationPeriod = /*#__PURE__*/ defineOperation<AlipayTaxUpdateRegistrationPeriodRequest, AlipayTaxUpdateRegistrationPeriodResponse>("/ams/api/v1/tax/updateRegistrationPeriod");
@@ -1908,12 +1952,14 @@ export function createBillingResource(execute: OperationExecutor) {
         subscriptionUpdate: bindOperation(execute, billingSubscriptionUpdate),
         taxCalculate: bindOperation(execute, taxCalculate),
         taxCancelRegistration: bindOperation(execute, taxCancelRegistration),
+        taxCreateTransaction: bindOperation(execute, taxCreateTransaction),
         taxInitializeSettings: bindOperation(execute, taxInitializeSettings),
         taxInquireCalculation: bindOperation(execute, taxInquireCalculation),
         taxInquireRegistrationList: bindOperation(execute, taxInquireRegistrationList),
         taxInquireSettings: bindOperation(execute, taxInquireSettings),
         taxInquireTransactionList: bindOperation(execute, taxInquireTransactionList),
         taxRegister: bindOperation(execute, taxRegister),
+        taxReverseTransaction: bindOperation(execute, taxReverseTransaction),
         taxUpdateRegistrationPeriod: bindOperation(execute, taxUpdateRegistrationPeriod),
         taxUpdateSettings: bindOperation(execute, taxUpdateSettings)
     });

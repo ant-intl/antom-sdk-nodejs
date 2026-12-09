@@ -116,12 +116,14 @@ import { billingSubscriptionResume } from './billing.js';
 import { billingSubscriptionUpdate } from './billing.js';
 import { taxCalculate } from './billing.js';
 import { taxCancelRegistration } from './billing.js';
+import { taxCreateTransaction } from './billing.js';
 import { taxInitializeSettings } from './billing.js';
 import { taxInquireCalculation } from './billing.js';
 import { taxInquireRegistrationList } from './billing.js';
 import { taxInquireSettings } from './billing.js';
 import { taxInquireTransactionList } from './billing.js';
 import { taxRegister } from './billing.js';
+import { taxReverseTransaction } from './billing.js';
 import { taxUpdateRegistrationPeriod } from './billing.js';
 import { taxUpdateSettings } from './billing.js';
 import { acceptDispute } from './dispute.js';
@@ -262,12 +264,14 @@ export const resourceOperations = /*#__PURE__*/ Object.freeze({
     "billing.subscriptionUpdate": billingSubscriptionUpdate,
     "billing.taxCalculate": taxCalculate,
     "billing.taxCancelRegistration": taxCancelRegistration,
+    "billing.taxCreateTransaction": taxCreateTransaction,
     "billing.taxInitializeSettings": taxInitializeSettings,
     "billing.taxInquireCalculation": taxInquireCalculation,
     "billing.taxInquireRegistrationList": taxInquireRegistrationList,
     "billing.taxInquireSettings": taxInquireSettings,
     "billing.taxInquireTransactionList": taxInquireTransactionList,
     "billing.taxRegister": taxRegister,
+    "billing.taxReverseTransaction": taxReverseTransaction,
     "billing.taxUpdateRegistrationPeriod": taxUpdateRegistrationPeriod,
     "billing.taxUpdateSettings": taxUpdateSettings,
     "dispute.paymentsAcceptDispute": acceptDispute,

@@ -1522,6 +1522,16 @@
       "namespace": false
     },
     {
+      "name": "AlipayTaxCreateTransactionRequest",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "AlipayTaxCreateTransactionResponse",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
       "name": "AlipayTaxInitializeSettingsRequest",
       "kind": "interface",
       "namespace": false
@@ -1578,6 +1588,16 @@
     },
     {
       "name": "AlipayTaxRegisterResponse",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "AlipayTaxReverseTransactionRequest",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "AlipayTaxReverseTransactionResponse",
       "kind": "interface",
       "namespace": false
     },

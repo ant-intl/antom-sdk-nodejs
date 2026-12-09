@@ -325,6 +325,8 @@ export type { AlipayTaxCalculateRequest } from './resource/billing.js';
 export type { AlipayTaxCalculateResponse } from './resource/billing.js';
 export type { AlipayTaxCancelRegistrationRequest } from './resource/billing.js';
 export type { AlipayTaxCancelRegistrationResponse } from './resource/billing.js';
+export type { AlipayTaxCreateTransactionRequest } from './resource/billing.js';
+export type { AlipayTaxCreateTransactionResponse } from './resource/billing.js';
 export type { AlipayTaxInitializeSettingsRequest } from './resource/billing.js';
 export type { AlipayTaxInitializeSettingsResponse } from './resource/billing.js';
 export type { AlipayTaxInquireCalculationRequest } from './resource/billing.js';
@@ -337,6 +339,8 @@ export type { AlipayTaxInquireTransactionListRequest } from './resource/billing.
 export type { AlipayTaxInquireTransactionListResponse } from './resource/billing.js';
 export type { AlipayTaxRegisterRequest } from './resource/billing.js';
 export type { AlipayTaxRegisterResponse } from './resource/billing.js';
+export type { AlipayTaxReverseTransactionRequest } from './resource/billing.js';
+export type { AlipayTaxReverseTransactionResponse } from './resource/billing.js';
 export type { AlipayTaxUpdateRegistrationPeriodRequest } from './resource/billing.js';
 export type { AlipayTaxUpdateRegistrationPeriodResponse } from './resource/billing.js';
 export type { AlipayTaxUpdateSettingsRequest } from './resource/billing.js';
