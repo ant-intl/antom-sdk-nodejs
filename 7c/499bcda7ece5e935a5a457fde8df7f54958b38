@@ -1,0 +1,27 @@
+src/generated/index.ts
+  s_6275d16e6a46a3::t_f9223e11a1a4ce 328-329,342-343
+src/generated/resource/billing.ts
+  s_6275d16e6a46a3::t_6f9d4215a011bf 712-720,769-778,1580-1587,1649-1659,1862-1864,1883-1885,1955,1962
+src/generated/resource/index.ts
+  s_6275d16e6a46a3::t_2416d06bb35420 119,126,267,274
+src/index.ts
+  s_6275d16e6a46a3::t_49bebd99da41fe 181-182,188
+test/snapshots/type-exports.json
+  s_6275d16e6a46a3::t_8267e83dab3176 1524-1533,1594-1603
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7c499bcda7ece5e935a5a457fde8df7f54958b38",
+  "prompts": {},
+  "sessions": {
+    "s_6275d16e6a46a3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25a2b-9892-73a2-819f-d2094c55d539",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "什宜 <youhang.you@antgroup.com>"
+    }
+  }
+}
