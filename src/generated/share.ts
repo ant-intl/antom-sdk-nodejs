@@ -708,6 +708,11 @@ export interface Merchant {
     "store"?: Store;
 }
 
+/** Wire-format MerchantSubscriptionInfo; property names match the API JSON. */
+export interface MerchantSubscriptionInfo {
+    "periodRule"?: PeriodRule;
+}
+
 /* Generated from the Antom OpenAPI schema. */
 /** Wire values accepted by the API. */
 export type MerchantType = 'INDIVIDUAL' | 'ENTERPRISE';

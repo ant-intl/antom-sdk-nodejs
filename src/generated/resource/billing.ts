@@ -375,7 +375,8 @@ export interface AlipayInvoiceCreateRequest {
 export interface AlipayInvoiceCreateViewLinkRequest {
     "invoiceId"?: string;
     "invoiceRequestId"?: string;
-    "linkExpiryDays"?: number;
+    "linkExpiryMinutes"?: number | null;
+    "paymentId"?: string;
 }
 
 /* Generated from the Antom OpenAPI schema. */

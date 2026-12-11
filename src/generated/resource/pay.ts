@@ -2,7 +2,7 @@
 import { defineOperation } from '../../types.js';
 import type { OperationExecutor } from '../../types.js';
 import { bindOperation } from '../../resources.js';
-import type { AcquirerInfo, AgreementInfo, Amount, AutomaticTax, Buyer, CreditPayPlan, CustomizedInfo, Env, FundTransferInfo, FundsType, Goods, Merchant, Order, PaymentFactor, PaymentMethod, PaymentMethodDetail, PaymentMethodScope, PaymentResultInfo, ProductCodeType, PromotionResult, PspCustomerInfo, Quote, RedirectActionForm, ReleaseType, Result, RuleStatus, SettlementStrategy, Shipping, SplitDetail, SubscriptionInfo, TakeType, TransactionStatusType, Transit } from '../share.js';
+import type { AcquirerInfo, AgreementInfo, Amount, AutomaticTax, Buyer, CreditPayPlan, CustomizedInfo, Env, FundTransferInfo, FundsType, Goods, Merchant, MerchantSubscriptionInfo, Order, PaymentFactor, PaymentMethod, PaymentMethodDetail, PaymentMethodScope, PaymentResultInfo, ProductCodeType, PromotionResult, PspCustomerInfo, Quote, RedirectActionForm, ReleaseType, Result, RuleStatus, SettlementStrategy, Shipping, SplitDetail, SubscriptionInfo, TakeType, TransactionStatusType, Transit } from '../share.js';
 import type * as InquireExchangeRateModels from '../model/inquireexchangerate.js';
 import type * as InquireHoldListModels from '../model/inquireholdlist.js';
 import type * as InquirePaymentMethodModels from '../model/inquirepaymentmethod.js';
@@ -165,6 +165,7 @@ export interface AlipayPaymentSessionRequest {
     "locale"?: string;
     "merchantAccountId"?: string;
     "merchantRegion"?: string;
+    "merchantSubscriptionInfo"?: MerchantSubscriptionInfo;
     "metadata"?: string;
     "order": Order;
     "paymentAmount": Amount;
@@ -213,6 +214,7 @@ export interface AlipayPayRequest {
     "merchant"?: Merchant;
     "merchantAccountId"?: string;
     "merchantRegion"?: string;
+    "merchantSubscriptionInfo"?: MerchantSubscriptionInfo;
     "metadata"?: string;
     "order": Order;
     "payToMethod"?: PaymentMethod;
