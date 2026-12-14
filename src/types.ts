@@ -1,5 +1,12 @@
 /** Client configuration and transport contracts shared by generated operations and the signed client. */
 import { AlipaySdkError } from './errors.js';
+import type { AlipayPayRequest } from './generated/resource/pay.js';
+import type { AlipayPayInput } from './pay-input.js';
+
+// Only the generated pay request gets the inline view. Custom request types keep their own contract.
+type PayOperationInput<T> = [T] extends [AlipayPayRequest]
+  ? [AlipayPayRequest] extends [T] ? AlipayPayInput : T
+  : T;
 
 declare const OPERATION_TYPES: unique symbol;
 
@@ -72,7 +79,11 @@ export function assertRequestPath(path: string): void {
  * @param path Absolute API path from the OpenAPI metadata.
  * @returns An immutable descriptor used by the client's private JSON transport.
  */
-export function defineOperation<TRequest, TResponse>(path: string): Operation<TRequest, TResponse> {
+export function defineOperation<TRequest, TResponse>(
+  path: '/ams/api/v1/payments/pay',
+): Operation<PayOperationInput<TRequest>, TResponse>;
+export function defineOperation<TRequest, TResponse>(path: string): Operation<TRequest, TResponse>;
+export function defineOperation(path: string) {
   assertRequestPath(path);
   return Object.freeze({ method: 'POST', path });
 }

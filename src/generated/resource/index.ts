@@ -113,6 +113,8 @@ import { billingSubscriptionCreate } from './billing.js';
 import { billingSubscriptionInquireDetails } from './billing.js';
 import { billingSubscriptionInquireList } from './billing.js';
 import { billingSubscriptionResume } from './billing.js';
+import { subscriptionSettingsInquireRetrySetting } from './billing.js';
+import { subscriptionSettingsUpdateRetrySetting } from './billing.js';
 import { billingSubscriptionUpdate } from './billing.js';
 import { taxCalculate } from './billing.js';
 import { taxCancelRegistration } from './billing.js';
@@ -261,6 +263,8 @@ export const resourceOperations = /*#__PURE__*/ Object.freeze({
     "billing.subscriptionInquireDetails": billingSubscriptionInquireDetails,
     "billing.subscriptionInquireList": billingSubscriptionInquireList,
     "billing.subscriptionResume": billingSubscriptionResume,
+    "billing.subscriptionSettingsInquireRetrySetting": subscriptionSettingsInquireRetrySetting,
+    "billing.subscriptionSettingsUpdateRetrySetting": subscriptionSettingsUpdateRetrySetting,
     "billing.subscriptionUpdate": billingSubscriptionUpdate,
     "billing.taxCalculate": taxCalculate,
     "billing.taxCancelRegistration": taxCancelRegistration,

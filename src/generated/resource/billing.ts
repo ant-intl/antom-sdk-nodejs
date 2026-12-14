@@ -2,7 +2,7 @@
 import { defineOperation } from '../../types.js';
 import type { OperationExecutor } from '../../types.js';
 import { bindOperation } from '../../resources.js';
-import type { Amount, Applicability, AutomaticTax, BillingDiscount, BillingSubscriptionPriceItem, BillingTrialSettings, CreditGrant, CreditNoteItem, InvoicePayment, InvoiceShipping, Meter, Paginator, PaymentMethod, Price, RecurringSettings, Result, ResultInfo, SubscriptionItem, TaxBreakdown, TaxCalculatedCustomerDetails, TaxCalculatedLineItem, TaxCalculatedShipFromDetails, TaxCalculatedShippingCost, TaxHeadOffice, TaxJurisdiction, Tier } from '../share.js';
+import type { Amount, Applicability, AutomaticTax, BillingDiscount, BillingSubscriptionPriceItem, BillingTrialSettings, CreditGrant, CreditNoteItem, InvoicePayment, InvoiceShipping, Meter, Paginator, PaymentMethod, Price, RecurringSettings, Result, ResultInfo, SubscriptionItem, SubscriptionRetryConfig, TaxBreakdown, TaxCalculatedCustomerDetails, TaxCalculatedLineItem, TaxCalculatedShipFromDetails, TaxCalculatedShippingCost, TaxHeadOffice, TaxJurisdiction, Tier } from '../share.js';
 import type * as BillingSubscriptionCancelModels from '../model/billingsubscriptioncancel.js';
 import type * as BillingSubscriptionCreateModels from '../model/billingsubscriptioncreate.js';
 import type * as BillingSubscriptionInquireDetailsModels from '../model/billingsubscriptioninquiredetails.js';
@@ -690,6 +690,14 @@ export interface AlipayReceiptInquireListRequest {
 export interface AlipayReceiptSendRequest {
     "ccEmails"?: Array<string>;
     "receiptId": string;
+}
+
+/** Empty wire object declared by this operation schema. */
+export type AlipaySubscriptionSettingsInquireRetrySettingRequest = Record<string, never>;
+
+/** Wire-format AlipaySubscriptionSettingsUpdateRetrySettingRequest; property names match the API JSON. */
+export interface AlipaySubscriptionSettingsUpdateRetrySettingRequest {
+    "settings"?: SubscriptionRetryConfig;
 }
 
 /** Wire-format AlipayTaxCalculateRequest; property names match the API JSON. */
@@ -1549,6 +1557,20 @@ export interface AlipayReceiptSendResponse {
     "sendStatus"?: string;
 }
 
+/** Wire-format AlipaySubscriptionSettingsInquireRetrySettingResponse; property names match the API JSON. */
+export interface AlipaySubscriptionSettingsInquireRetrySettingResponse {
+    "result"?: Result;
+    "settings"?: SubscriptionRetryConfig;
+    "updateTime"?: string;
+}
+
+/** Wire-format AlipaySubscriptionSettingsUpdateRetrySettingResponse; property names match the API JSON. */
+export interface AlipaySubscriptionSettingsUpdateRetrySettingResponse {
+    "result"?: Result;
+    "settings"?: SubscriptionRetryConfig;
+    "updateTime"?: string;
+}
+
 /** Wire-format AlipayTaxCalculateResponse; property names match the API JSON. */
 export interface AlipayTaxCalculateResponse {
     "customerDetails"?: TaxCalculatedCustomerDetails;
@@ -1854,6 +1876,12 @@ export const receiptInquireList = /*#__PURE__*/ defineOperation<AlipayReceiptInq
 /** Typed ReceiptSend operation for the signed Antom client. */
 export const receiptSend = /*#__PURE__*/ defineOperation<AlipayReceiptSendRequest, AlipayReceiptSendResponse>("/ams/api/v1/billing/receipt/send");
 
+/** Typed SubscriptionSettingsInquireRetrySetting operation for the signed Antom client. */
+export const subscriptionSettingsInquireRetrySetting = /*#__PURE__*/ defineOperation<AlipaySubscriptionSettingsInquireRetrySettingRequest, AlipaySubscriptionSettingsInquireRetrySettingResponse>("/ams/api/v1/billing/subscriptionSettings/inquireRetrySetting");
+
+/** Typed SubscriptionSettingsUpdateRetrySetting operation for the signed Antom client. */
+export const subscriptionSettingsUpdateRetrySetting = /*#__PURE__*/ defineOperation<AlipaySubscriptionSettingsUpdateRetrySettingRequest, AlipaySubscriptionSettingsUpdateRetrySettingResponse>("/ams/api/v1/billing/subscriptionSettings/updateRetrySetting");
+
 /** Typed TaxCalculate operation for the signed Antom client. */
 export const taxCalculate = /*#__PURE__*/ defineOperation<AlipayTaxCalculateRequest, AlipayTaxCalculateResponse>("/ams/api/v1/tax/calculate");
 
@@ -1950,6 +1978,8 @@ export function createBillingResource(execute: OperationExecutor) {
         subscriptionInquireDetails: bindOperation(execute, billingSubscriptionInquireDetails),
         subscriptionInquireList: bindOperation(execute, billingSubscriptionInquireList),
         subscriptionResume: bindOperation(execute, billingSubscriptionResume),
+        subscriptionSettingsInquireRetrySetting: bindOperation(execute, subscriptionSettingsInquireRetrySetting),
+        subscriptionSettingsUpdateRetrySetting: bindOperation(execute, subscriptionSettingsUpdateRetrySetting),
         subscriptionUpdate: bindOperation(execute, billingSubscriptionUpdate),
         taxCalculate: bindOperation(execute, taxCalculate),
         taxCancelRegistration: bindOperation(execute, taxCancelRegistration),

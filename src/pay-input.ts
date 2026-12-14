@@ -1,0 +1,25 @@
+/** Typed input for creating a Billing subscription within the existing pay operation. */
+import type { AlipayPayRequest } from './generated/resource/pay.js';
+
+type InlineSubscription = NonNullable<AlipayPayRequest['subscription']>;
+type SubmittedDiscount = NonNullable<InlineSubscription['discounts']>[number];
+type TaxSelection = NonNullable<InlineSubscription['automaticTax']>;
+
+type InlineSubscriptionInput = Omit<InlineSubscription, 'automaticTax' | 'discounts'> & {
+  automaticTax?: (Omit<TaxSelection, 'enabled'> & { enabled?: boolean | null }) | null;
+  discounts?: Array<{ [K in keyof SubmittedDiscount]?: SubmittedDiscount[K] | null }> | null;
+};
+
+/** Inline creation omits order; an optional amount asserts, rather than overrides, the invoice total. */
+export type AlipayInlineSubscriptionPayRequest = Omit<
+  AlipayPayRequest, 'order' | 'paymentAmount' | 'subscription' | 'subscriptionId' | 'subscriptionInfo'
+> & {
+  subscription: InlineSubscriptionInput;
+  order?: never;
+  paymentAmount?: AlipayPayRequest['paymentAmount'] | null;
+  subscriptionId?: never;
+  subscriptionInfo?: never;
+};
+
+/** Existing payments retain their original request interface and required parameters. */
+export type AlipayPayInput = AlipayPayRequest | AlipayInlineSubscriptionPayRequest;
