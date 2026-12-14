@@ -1,0 +1,19 @@
+src/generated/share.ts
+  s_aa8f062e02412c::t_77f623397e3461 402
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "de992133c88de50917652c1bce1cec67680a3bff",
+  "prompts": {},
+  "sessions": {
+    "s_aa8f062e02412c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2741c-c61d-73e1-a568-df014ce8d0ed",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "什宜 <youhang.you@antgroup.com>"
+    }
+  }
+}
