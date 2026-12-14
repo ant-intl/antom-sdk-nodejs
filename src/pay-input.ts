@@ -10,11 +10,18 @@ type InlineSubscriptionInput = Omit<InlineSubscription, 'automaticTax' | 'discou
   discounts?: Array<{ [K in keyof SubmittedDiscount]?: SubmittedDiscount[K] | null }> | null;
 };
 
+// Inline CARD metadata is a JSON object and can contain primitive flags such as is3DSAuthentication.
+// Keep the shared, existing PaymentMethod interface unchanged for other operations.
+type InlinePaymentMethod = Omit<AlipayPayRequest['paymentMethod'], 'paymentMethodMetaData'> & {
+  paymentMethodMetaData?: Record<string, unknown>;
+};
+
 /** Inline creation omits order; an optional amount asserts, rather than overrides, the invoice total. */
 export type AlipayInlineSubscriptionPayRequest = Omit<
-  AlipayPayRequest, 'order' | 'paymentAmount' | 'subscription' | 'subscriptionId' | 'subscriptionInfo'
+  AlipayPayRequest, 'order' | 'paymentAmount' | 'paymentMethod' | 'subscription' | 'subscriptionId' | 'subscriptionInfo'
 > & {
   subscription: InlineSubscriptionInput;
+  paymentMethod: InlinePaymentMethod;
   order?: never;
   paymentAmount?: AlipayPayRequest['paymentAmount'] | null;
   subscriptionId?: never;

@@ -55,7 +55,7 @@ export interface InlinePaySubscription {
     "description"?: string | null;
     "discounts"?: Array<BillingDiscount> | null;
     "paymentBehavior"?: string | null;
-    "priceItems"?: Array<InlineSubscriptionPriceItem> | null;
+    "priceItems"?: Array<InlineSubscriptionPriceItem>;
     "sendReceipt"?: boolean | null;
     "subscriptionNotifyUrl"?: string | null;
     "taxCalculationId"?: string | null;
