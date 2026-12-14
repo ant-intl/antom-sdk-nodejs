@@ -49,6 +49,7 @@ import { inquireDirectPayment } from './aba.js';
 import { inquireDirectRefund } from './aba.js';
 import { inquireExchange } from './aba.js';
 import { inquiryRate } from './aba.js';
+import { bindPaymentMethod } from './agentic.js';
 import { createAuthenticationSession } from './agentic.js';
 import { createBindingSession } from './agentic.js';
 import { inquireAccountInfo } from './agentic.js';
@@ -199,6 +200,7 @@ export const resourceOperations = /*#__PURE__*/ Object.freeze({
     "aba.fundsInquireDirectRefund": inquireDirectRefund,
     "aba.fundsInquireExchange": inquireExchange,
     "aba.fundsInquireRate": inquiryRate,
+    "agentic.agenticPaymentBindPaymentMethod": bindPaymentMethod,
     "agentic.agenticPaymentCreateAuthenticationSession": createAuthenticationSession,
     "agentic.agenticPaymentCreateBindingSession": createBindingSession,
     "agentic.agenticPaymentInquireAccountInfo": inquireAccountInfo,

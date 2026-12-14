@@ -3,8 +3,21 @@ import { defineOperation } from '../../types.js';
 import type { OperationExecutor } from '../../types.js';
 import { bindOperation } from '../../resources.js';
 import type { AgenticAgentInfo, AgenticMandate, AgenticMandateIntent, AgenticPaymentMethod, Env, Goods, Merchant, Order, Result } from '../share.js';
+import type * as BindPaymentMethodModels from '../model/bindpaymentmethod.js';
 import type * as InquireAccountInfoModels from '../model/inquireaccountinfo.js';
 import type * as InquirePaymentTokenModels from '../model/inquirepaymenttoken.js';
+
+/** Wire-format AlipayBindPaymentMethodRequest; property names match the API JSON. */
+export interface AlipayBindPaymentMethodRequest {
+    "agent"?: AgenticAgentInfo;
+    "bindingNotificationUrl"?: string;
+    "bindingRequestId"?: string;
+    "env"?: Env;
+    "paymentMethod"?: BindPaymentMethodModels.AgenticBindPaymentMethod;
+    "redirectUrl"?: string;
+    "userLoginId"?: string;
+    "userRegion"?: string;
+}
 
 /** Wire-format AlipayCreateAuthenticationSessionRequest; property names match the API JSON. */
 export interface AlipayCreateAuthenticationSessionRequest {
@@ -147,6 +160,14 @@ export interface AgenticTokenOrderBase extends Omit<Order, 'orderAmount' | 'refe
 
 export type AgenticTokenOrderInput = Order | AgenticTokenOrderBase;
 
+/** Wire-format AlipayBindPaymentMethodResponse; property names match the API JSON. */
+export interface AlipayBindPaymentMethodResponse {
+    "bindingSessionData"?: string;
+    "bindingSessionExpiryTime"?: string;
+    "normalUrl"?: string;
+    "result"?: Result;
+}
+
 /** Wire-format AlipayCreateAuthenticationSessionResponse; property names match the API JSON. */
 export interface AlipayCreateAuthenticationSessionResponse {
     "authenticationSessionExpiryTime"?: string;
@@ -175,6 +196,9 @@ export interface AlipayInquirePaymentTokenResponse {
     "result": Result;
 }
 
+/** Typed BindPaymentMethod operation for the signed Antom client. */
+export const bindPaymentMethod = /*#__PURE__*/ defineOperation<AlipayBindPaymentMethodRequest, AlipayBindPaymentMethodResponse>("/ams/api/v1/agenticPayment/bindPaymentMethod");
+
 /** Typed CreateAuthenticationSession operation for the signed Antom client. */
 export const createAuthenticationSession = /*#__PURE__*/ defineOperation<AlipayCreateAuthenticationSessionRequest, AlipayCreateAuthenticationSessionResponse>("/ams/api/v1/agenticPayment/createAuthenticationSession");
 
@@ -190,6 +214,7 @@ export const inquirePaymentToken = /*#__PURE__*/ defineOperation<AlipayInquirePa
 /** Create the immutable agentic resource tree. */
 export function createAgenticResource(execute: OperationExecutor) {
     return Object.freeze({
+        agenticPaymentBindPaymentMethod: bindOperation(execute, bindPaymentMethod),
         agenticPaymentCreateAuthenticationSession: bindOperation(execute, createAuthenticationSession),
         agenticPaymentCreateBindingSession: bindOperation(execute, createBindingSession),
         agenticPaymentInquireAccountInfo: bindOperation(execute, inquireAccountInfo),
