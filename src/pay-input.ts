@@ -22,4 +22,8 @@ export type AlipayInlineSubscriptionPayRequest = Omit<
 };
 
 /** Existing payments retain their original request interface and required parameters. */
-export type AlipayPayInput = AlipayPayRequest | AlipayInlineSubscriptionPayRequest;
+type ExistingPayInput = Omit<AlipayPayRequest, 'subscription'> & {
+  subscription?: InlineSubscription | null;
+};
+
+export type AlipayPayInput = AlipayPayRequest | ExistingPayInput | AlipayInlineSubscriptionPayRequest;
