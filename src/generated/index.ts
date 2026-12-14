@@ -6,6 +6,7 @@ export type * as BillingSubscriptionCreateModels from './model/billingsubscripti
 export type * as BillingSubscriptionInquireDetailsModels from './model/billingsubscriptioninquiredetails.js';
 export type * as BillingSubscriptionInquireListModels from './model/billingsubscriptioninquirelist.js';
 export type * as BillingSubscriptionUpdateModels from './model/billingsubscriptionupdate.js';
+export type * as BindPaymentMethodModels from './model/bindpaymentmethod.js';
 export type * as CouponCreateModels from './model/couponcreate.js';
 export type * as CouponInquireDetailsModels from './model/couponinquiredetails.js';
 export type * as CouponInquireListModels from './model/couponinquirelist.js';
@@ -95,6 +96,8 @@ export type { AlipayBillingSubscriptionResumeRequest } from './resource/billing.
 export type { AlipayBillingSubscriptionResumeResponse } from './resource/billing.js';
 export type { AlipayBillingSubscriptionUpdateRequest } from './resource/billing.js';
 export type { AlipayBillingSubscriptionUpdateResponse } from './resource/billing.js';
+export type { AlipayBindPaymentMethodRequest } from './resource/agentic.js';
+export type { AlipayBindPaymentMethodResponse } from './resource/agentic.js';
 export type { AlipayCancelRuleRequest } from './resource/pay.js';
 export type { AlipayCancelRuleResponse } from './resource/pay.js';
 export type { AlipayCaptureRequest } from './resource/pay.js';

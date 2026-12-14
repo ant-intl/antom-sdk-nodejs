@@ -277,6 +277,16 @@
       "namespace": false
     },
     {
+      "name": "AlipayBindPaymentMethodRequest",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "AlipayBindPaymentMethodResponse",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
       "name": "AlipayCancelRuleRequest",
       "kind": "interface",
       "namespace": false
@@ -1852,6 +1862,11 @@
       "namespace": false
     },
     {
+      "name": "BindPaymentMethodModels",
+      "kind": "namespace",
+      "namespace": true
+    },
+    {
       "name": "BrowserInfo",
       "kind": "interface",
       "namespace": false
@@ -2925,6 +2940,21 @@
     },
     {
       "path": "BillingSubscriptionUpdateModels.PriceItemChange",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "path": "BindPaymentMethodModels.AgenticBindCard",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "path": "BindPaymentMethodModels.AgenticBindPaymentMethod",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "path": "BindPaymentMethodModels.AgenticBindPaymentMethodDetail",
       "kind": "interface",
       "namespace": false
     },
