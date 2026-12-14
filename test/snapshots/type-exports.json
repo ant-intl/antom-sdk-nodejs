@@ -667,6 +667,11 @@
       "namespace": false
     },
     {
+      "name": "AlipayInlineSubscriptionPayRequest",
+      "kind": "type-alias",
+      "namespace": false
+    },
+    {
       "name": "AlipayInquireAccountInfoRequest",
       "kind": "interface",
       "namespace": false
@@ -1162,6 +1167,11 @@
       "namespace": false
     },
     {
+      "name": "AlipayPayInput",
+      "kind": "type-alias",
+      "namespace": false
+    },
+    {
       "name": "AlipayPayQueryRequest",
       "kind": "interface",
       "namespace": false
@@ -1458,6 +1468,26 @@
     },
     {
       "name": "AlipaySubscriptionPayNotify",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "AlipaySubscriptionSettingsInquireRetrySettingRequest",
+      "kind": "type-alias",
+      "namespace": false
+    },
+    {
+      "name": "AlipaySubscriptionSettingsInquireRetrySettingResponse",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "AlipaySubscriptionSettingsUpdateRetrySettingRequest",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "AlipaySubscriptionSettingsUpdateRetrySettingResponse",
       "kind": "interface",
       "namespace": false
     },
@@ -2617,6 +2647,16 @@
       "namespace": false
     },
     {
+      "name": "SubscriptionRetryConfig",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "SubscriptionRetryGroup",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
       "name": "SubscriptionStatus",
       "kind": "type-alias",
       "namespace": false
@@ -3176,6 +3216,41 @@
     {
       "path": "PayModels.ChallengeType",
       "kind": "type-alias",
+      "namespace": false
+    },
+    {
+      "path": "PayModels.InlineCreatedSubscription",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "path": "PayModels.InlineCreatedSubscriptionItem",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "path": "PayModels.InlinePaySubscription",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "path": "PayModels.InlineSubscriptionAddress",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "path": "PayModels.InlineSubscriptionCustomerDetails",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "path": "PayModels.InlineSubscriptionPriceItem",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "path": "PayModels.InlineSubscriptionTrialSettings",
+      "kind": "interface",
       "namespace": false
     },
     {

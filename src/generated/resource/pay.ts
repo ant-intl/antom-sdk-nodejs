@@ -230,6 +230,7 @@ export interface AlipayPayRequest {
     "processingAmount"?: Amount;
     "productCode": ProductCodeType;
     "settlementStrategy": SettlementStrategy;
+    "subscription"?: PayModels.InlinePaySubscription;
     "subscriptionId"?: string;
     "subscriptionInfo"?: SubscriptionInfo;
     "userRegion"?: string;
@@ -553,6 +554,7 @@ export interface AlipayPayResponse {
     "paymentQuote"?: Quote;
     "paymentRequestId"?: string;
     "paymentResultInfo"?: PaymentResultInfo;
+    "paymentStatus"?: string;
     "paymentTime"?: string;
     "processingAmount"?: Amount;
     "promotionResult"?: Array<PromotionResult>;
@@ -562,6 +564,7 @@ export interface AlipayPayResponse {
     "schemeUrl"?: string;
     "settlementQuote"?: Quote;
     "status"?: string;
+    "subscription"?: PayModels.InlineCreatedSubscription;
     "subscriptionId"?: string;
 }
 

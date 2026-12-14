@@ -1152,6 +1152,22 @@ export interface SubscriptionItem {
     "recurringIntervalCount"?: number;
 }
 
+/** Wire-format SubscriptionRetryConfig; property names match the API JSON. */
+export interface SubscriptionRetryConfig {
+    "card"?: SubscriptionRetryGroup;
+    "invoiceFinalStatus"?: string;
+    "nonCard"?: SubscriptionRetryGroup;
+    "reactivationCondition"?: string | null;
+    "subscriptionFinalStatus"?: string;
+}
+
+/* Generated from the Antom OpenAPI schema. */
+/** Wire-format SubscriptionRetryGroup; property names match the API JSON. */
+export interface SubscriptionRetryGroup {
+    "enabled"?: boolean;
+    "intervalsDays"?: Array<number>;
+}
+
 /* Generated from the Antom OpenAPI schema. */
 /** Wire values accepted by the API. */
 export type SubscriptionStatus = 'ACTIVE' | 'CANCELLED' | 'TERMINATED';

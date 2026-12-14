@@ -1,6 +1,7 @@
 /** Public entry point for the Antom Node.js SDK. */
 export { AntomClient, DefaultAntomClient } from './client.js';
 export { AlipaySdkError } from './errors.js';
+export type { AlipayInlineSubscriptionPayRequest, AlipayPayInput } from './pay-input.js';
 export type {
   AntomClientOptions, NotificationVerificationOptions, RequestOptions, SignedMessage,
 } from './types.js';
@@ -63,13 +64,13 @@ export type {
   ProductCodeType, PromotionResult, PromotionType, PspCustomerInfo, Quote, RecurringSettings,
   RedirectActionForm, RefundFromMethod, RefundPreference, ReleaseType, Result, ResultInfo,
   ResultStatusType, RuleStatus, Service, SettlementBankAccount, SettlementStrategy, Shipping,
-  SplitDetail, Statement, Store, SubscriptionInfo, SubscriptionItem, SubscriptionStatus, TakeType,
-  TaxAddress, TaxBreakdown, TaxCalculatedAddress, TaxCalculatedBusinessDetails,
-  TaxCalculatedCustomerDetails, TaxCalculatedExemption, TaxCalculatedExemptionJurisdiction,
-  TaxCalculatedLineItem, TaxCalculatedShipFromDetails, TaxCalculatedShippingCost,
-  TaxCalculatedTaxId, TaxHeadOffice, TaxJurisdiction, TerminalType, ThreeDSResult, Tier,
-  TransactionStatusType, TransferFromDetail, TransferToDetail, Transit, TransitType, Trial,
-  TrialPhase, TrialPlan, UserName, Wallet,
+  SplitDetail, Statement, Store, SubscriptionInfo, SubscriptionItem, SubscriptionRetryConfig,
+  SubscriptionRetryGroup, SubscriptionStatus, TakeType, TaxAddress, TaxBreakdown,
+  TaxCalculatedAddress, TaxCalculatedBusinessDetails, TaxCalculatedCustomerDetails,
+  TaxCalculatedExemption, TaxCalculatedExemptionJurisdiction, TaxCalculatedLineItem,
+  TaxCalculatedShipFromDetails, TaxCalculatedShippingCost, TaxCalculatedTaxId, TaxHeadOffice,
+  TaxJurisdiction, TerminalType, ThreeDSResult, Tier, TransactionStatusType, TransferFromDetail,
+  TransferToDetail, Transit, TransitType, Trial, TrialPhase, TrialPlan, UserName, Wallet,
 } from './generated/share.js';
 export type {
   AgenticAuthenticationGoodsInput, AgenticAuthenticationIntentInput,
@@ -174,11 +175,14 @@ export type {
   AlipaySubscriptionCancelRequest, AlipaySubscriptionCancelResponse,
   AlipaySubscriptionChangeRequest, AlipaySubscriptionChangeResponse,
   AlipaySubscriptionCreateRequest, AlipaySubscriptionCreateResponse,
-  AlipaySubscriptionUpdateRequest, AlipaySubscriptionUpdateResponse,
-  AlipaySubscriptionsInquiryRequest, AlipaySubscriptionsInquiryResponse,
-  AlipaySupplyDefenseDocumentRequest, AlipaySupplyDefenseDocumentResponse,
-  AlipaySupplyEvidenceRequest, AlipaySupplyEvidenceResponse, AlipayTaxCalculateRequest,
-  AlipayTaxCalculateResponse, AlipayTaxCancelRegistrationRequest,
+  AlipaySubscriptionSettingsInquireRetrySettingRequest,
+  AlipaySubscriptionSettingsInquireRetrySettingResponse,
+  AlipaySubscriptionSettingsUpdateRetrySettingRequest,
+  AlipaySubscriptionSettingsUpdateRetrySettingResponse, AlipaySubscriptionUpdateRequest,
+  AlipaySubscriptionUpdateResponse, AlipaySubscriptionsInquiryRequest,
+  AlipaySubscriptionsInquiryResponse, AlipaySupplyDefenseDocumentRequest,
+  AlipaySupplyDefenseDocumentResponse, AlipaySupplyEvidenceRequest, AlipaySupplyEvidenceResponse,
+  AlipayTaxCalculateRequest, AlipayTaxCalculateResponse, AlipayTaxCancelRegistrationRequest,
   AlipayTaxCancelRegistrationResponse, AlipayTaxCreateTransactionRequest,
   AlipayTaxCreateTransactionResponse, AlipayTaxInitializeSettingsRequest,
   AlipayTaxInitializeSettingsResponse, AlipayTaxInquireCalculationRequest,
