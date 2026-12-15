@@ -130,6 +130,7 @@ export interface AlipayInquireCardTransactionLifecycleRequest {
 /* Generated from the Antom OpenAPI schema. */
 /** Wire-format AlipayInquireDirectPaymentRequest; property names match the API JSON. */
 export interface AlipayInquireDirectPaymentRequest {
+    "merchantAccountId"?: string;
     "paymentId": string;
     "paymentRequestId": string;
 }
@@ -137,6 +138,7 @@ export interface AlipayInquireDirectPaymentRequest {
 /* Generated from the Antom OpenAPI schema. */
 /** Wire-format AlipayInquireDirectRefundRequest; property names match the API JSON. */
 export interface AlipayInquireDirectRefundRequest {
+    "merchantAccountId"?: string;
     "refundId": string;
     "refundRequestId": string;
 }

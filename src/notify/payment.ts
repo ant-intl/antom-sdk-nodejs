@@ -18,6 +18,7 @@ export interface AlipayPayResultNotify extends AlipayNotify {
   settlementQuote?: Quote;
   pspCustomerInfo?: PspCustomerInfo;
   acquirerReferenceNo?: string;
+  /** Payment result data. Fingerprint: 64 lowercase hex characters, stable per card and merchant. Returned when result.resultStatus is S and card details exist; otherwise omitted, never null. */
   paymentResultInfo?: PaymentResultInfo;
   acquirerInfo?: AcquirerInfo;
   promotionResult?: PromotionResult[];
