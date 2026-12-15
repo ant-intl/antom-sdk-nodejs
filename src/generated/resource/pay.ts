@@ -311,6 +311,7 @@ export interface AlipayVaultingSessionRequest {
         [key: string]: any | null;
     };
     "paymentMethodType": string;
+    "productScene"?: string;
     "redirectUrl"?: string;
     "vaultingNotificationUrl": string;
     "vaultingRequestId": string;

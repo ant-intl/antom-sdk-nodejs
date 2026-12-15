@@ -17,7 +17,7 @@ export type {{classname}} = {{#allowableValues}}{{#enumVars}}{{{value}}}{{^-last
 /** Wire-format {{classname}}; property names match the API JSON. */
 export interface {{classname}}{{#parent}} extends {{{parent}}}{{/parent}} {
 {{#vars}}
-  {{{vendorExtensions.x-node-wire-name}}}{{^required}}?{{/required}}: {{{vendorExtensions.x-node-type}}};
+  {{{vendorExtensions.x-node-wire-name}}}{{^required}}?{{/required}}: {{#vendorExtensions.x-sdk-nullable-name}}Omit<{{/vendorExtensions.x-sdk-nullable-name}}{{{vendorExtensions.x-node-type}}}{{#vendorExtensions.x-sdk-nullable-name}}, 'firstName' | 'lastName'> & { firstName?: string | null; lastName?: string | null }{{/vendorExtensions.x-sdk-nullable-name}}{{#vendorExtensions.x-sdk-open-enum}} | (string & {}) | null{{/vendorExtensions.x-sdk-open-enum}};
 {{/vars}}
 {{#additionalPropertiesType}}
   [key: string]: {{{additionalPropertiesType}}};

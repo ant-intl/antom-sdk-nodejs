@@ -269,11 +269,14 @@ export interface CardPaymentMethodDetail {
     "bin"?: string;
     "brand"?: CardBrand;
     "businessNo"?: string;
+    /** Card BIN: the first six or eight digits, up to eight characters. */
+    "cardBin"?: string;
     "cardIssuer"?: string;
     "cardNo"?: string;
     "cardPasswordDigest"?: string;
     "cardToken"?: string;
-    "cardholderName"?: UserName;
+    /** Cardholder name. First and last names can be null when only a full name is provided. */
+    "cardholderName"?: Omit<UserName, 'firstName' | 'lastName'> & { firstName?: string | null; lastName?: string | null };
     "countryIssue"?: string;
     "cpf"?: string;
     "cvv"?: string;
@@ -282,8 +285,10 @@ export interface CardPaymentMethodDetail {
     "enableAuthenticationUpgrade"?: string;
     "expiryMonth"?: string;
     "expiryYear"?: string;
+    /** Stable fingerprint for the same card and merchant: 64 lowercase hexadecimal characters. Returned on successful CARD vaulting when card details are available; otherwise omitted, never null. */
     "fingerprint"?: string;
-    "funding"?: 'CREDIT' | 'DEBIT' | 'PREPAID' | 'CHARGE' | 'DEFERRED_DEBIT';
+    /** Card funding type. Unknown funding returns null. Consumers must tolerate null and future strings. */
+    "funding"?: 'CREDIT' | 'DEBIT' | 'PREPAID' | 'CHARGE' | 'DEFERRED_DEBIT' | (string & {}) | null;
     "instUserName"?: UserName;
     "is3DSAuthentication"?: boolean;
     "issuerName"?: string;
@@ -1317,7 +1322,7 @@ export interface Tier {
 
 /* Generated from the Antom OpenAPI schema. */
 /** Wire values accepted by the API. */
-export type TransactionStatusType = 'SUCCESS' | 'FAIL' | 'PROCESSING' | 'CANCELLED' | 'PENDING';
+export type TransactionStatusType = 'SUCCESS' | 'FAIL' | 'PROCESSING' | 'CANCELLED' | 'PENDING' | 'AUTHED_EXPIRED';
 
 /** Wire-format TransferFromDetail; property names match the API JSON. */
 export interface TransferFromDetail {
