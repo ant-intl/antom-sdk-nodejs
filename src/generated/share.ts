@@ -200,6 +200,7 @@ export interface BrowserInfo {
 
 /** Wire-format Buyer; property names match the API JSON. */
 export interface Buyer {
+    "billingCustomerId"?: string;
     "businessAddress"?: Address;
     "businessName"?: string | null;
     "buyerEmail"?: string;
