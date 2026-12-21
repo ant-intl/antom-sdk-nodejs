@@ -1,0 +1,24 @@
+package.json
+  s_ecead30efc7c53::t_421ab9253cad0f 3
+package-lock.json
+  s_ecead30efc7c53::t_db8f7cbfceefb1 3,9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "c18d144a62f3fb56940ccc5fad4d22f4f2ab7bc8",
+  "prompts": {},
+  "sessions": {
+    "s_ecead30efc7c53": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29653-c0cd-74b0-9786-d6f09d4eafd8",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "什宜 <youhang.you@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_421ab9253cad0f": 5
+  }
+}
