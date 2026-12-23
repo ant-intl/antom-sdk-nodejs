@@ -1307,7 +1307,9 @@ export interface AlipayPriceCreateResponse {
     "createdAt"?: string;
     "defaultPrice"?: boolean;
     "includedQuantity"?: number;
-    "metadata"?: string;
+    "metadata"?: {
+        [key: string]: any | null;
+    };
     "meterId"?: string;
     "name"?: string;
     "priceId"?: string;
@@ -1331,7 +1333,9 @@ export interface AlipayPriceInquireDetailsResponse {
     "deactivatedAt"?: string;
     "defaultPrice"?: boolean;
     "includedQuantity"?: number;
-    "metadata"?: string;
+    "metadata"?: {
+        [key: string]: any | null;
+    };
     "meterId"?: string;
     "name"?: string;
     "priceId"?: string;
@@ -1362,7 +1366,9 @@ export interface AlipayPriceUpdateResponse {
     "deactivatedAt"?: string;
     "defaultPrice"?: boolean;
     "includedQuantity"?: number;
-    "metadata"?: string;
+    "metadata"?: {
+        [key: string]: any | null;
+    };
     "meterId"?: string;
     "name"?: string;
     "priceId"?: string;
@@ -1385,7 +1391,9 @@ export interface AlipayProductCreateResponse {
     "deactivatedAt"?: string;
     "description"?: string;
     "images"?: Array<string>;
-    "metadata"?: string;
+    "metadata"?: {
+        [key: string]: any | null;
+    };
     "name"?: string;
     "productId"?: string;
     "productRequestId"?: string;
@@ -1402,7 +1410,9 @@ export interface AlipayProductInquireDetailsResponse {
     "deactivatedAt"?: string;
     "description"?: string;
     "images"?: Array<string>;
-    "metadata"?: string;
+    "metadata"?: {
+        [key: string]: any | null;
+    };
     "name"?: string;
     "prices"?: Array<Price>;
     "productId"?: string;

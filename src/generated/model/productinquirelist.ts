@@ -7,7 +7,9 @@ export interface Product {
     "deactivatedAt"?: string;
     "description"?: string;
     "images"?: Array<string>;
-    "metadata"?: string;
+    "metadata"?: {
+        [key: string]: any | null;
+    };
     "name": string;
     "productId": string;
     "productRequestId"?: string;
