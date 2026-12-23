@@ -205,6 +205,7 @@ export interface AlipayPayRequest {
     "creditPayPlan"?: CreditPayPlan;
     "customizedInfo"?: CustomizedInfo;
     "dualOfflinePayment"?: boolean;
+    "enableInstallmentCollection"?: boolean;
     "env": Env;
     "extendInfo"?: string;
     "fundTransferInfo"?: FundTransferInfo;
