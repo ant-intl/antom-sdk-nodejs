@@ -2457,11 +2457,6 @@
       "namespace": false
     },
     {
-      "name": "PriceInquireListModels",
-      "kind": "namespace",
-      "namespace": true
-    },
-    {
       "name": "ProductCodeType",
       "kind": "type-alias",
       "namespace": false
@@ -2475,11 +2470,6 @@
       "name": "ProductImageUpload",
       "kind": "interface",
       "namespace": false
-    },
-    {
-      "name": "ProductInquireDetailsModels",
-      "kind": "namespace",
-      "namespace": true
     },
     {
       "name": "ProductInquireListModels",
@@ -3405,16 +3395,6 @@
     },
     {
       "path": "PaymentSessionModels.SubscriptionPlan",
-      "kind": "interface",
-      "namespace": false
-    },
-    {
-      "path": "PriceInquireListModels.Price",
-      "kind": "interface",
-      "namespace": false
-    },
-    {
-      "path": "ProductInquireDetailsModels.ProductDefaultPrice",
       "kind": "interface",
       "namespace": false
     },

@@ -927,7 +927,9 @@ export interface Price {
     "deactivatedAt"?: string;
     "defaultPrice"?: boolean;
     "includedQuantity"?: number;
-    "metadata"?: string;
+    "metadata"?: {
+        [key: string]: any | null;
+    };
     "meterId"?: string;
     "name"?: string;
     "priceId": string;

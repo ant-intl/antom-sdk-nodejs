@@ -212,7 +212,7 @@ export type {
   InquireSubscriptionPaymentModels, InquiryRateModels, InquiryStatementListModels,
   InquiryStatementModels, InvoiceCreateModels, InvoiceInquireDetailsModels,
   InvoiceInquireListModels, InvoiceUpdateModels, PayConsultModels, PayModels, PayQueryModels,
-  PaymentSessionModels, PriceInquireListModels, ProductInquireDetailsModels, ProductInquireListModels, PromotionCodeCreateModels,
+  PaymentSessionModels, ProductInquireListModels, PromotionCodeCreateModels,
   PromotionCodeInquireDetailsModels, PromotionCodeInquireListModels, ReceiptInquireDetailsModels,
   ReceiptInquireListModels, RefundModels, RegisterModels, SettleModels, SubmitAttachmentModels,
   SubscriptionCreateModels, SubscriptionUpdateModels, SupplyEvidenceModels, TaxCalculateModels,

@@ -18,7 +18,6 @@ import type * as InvoiceCreateModels from '../model/invoicecreate.js';
 import type * as InvoiceInquireDetailsModels from '../model/invoiceinquiredetails.js';
 import type * as InvoiceInquireListModels from '../model/invoiceinquirelist.js';
 import type * as InvoiceUpdateModels from '../model/invoiceupdate.js';
-import type * as ProductInquireDetailsModels from '../model/productinquiredetails.js';
 import type * as ProductInquireListModels from '../model/productinquirelist.js';
 import type * as PromotionCodeCreateModels from '../model/promotioncodecreate.js';
 import type * as PromotionCodeInquireDetailsModels from '../model/promotioncodeinquiredetails.js';
@@ -1308,7 +1307,9 @@ export interface AlipayPriceCreateResponse {
     "createdAt"?: string;
     "defaultPrice"?: boolean;
     "includedQuantity"?: number;
-    "metadata"?: string;
+    "metadata"?: {
+        [key: string]: any | null;
+    };
     "meterId"?: string;
     "name"?: string;
     "priceId"?: string;
@@ -1332,7 +1333,9 @@ export interface AlipayPriceInquireDetailsResponse {
     "deactivatedAt"?: string;
     "defaultPrice"?: boolean;
     "includedQuantity"?: number;
-    "metadata"?: string;
+    "metadata"?: {
+        [key: string]: any | null;
+    };
     "meterId"?: string;
     "name"?: string;
     "priceId"?: string;
@@ -1363,7 +1366,9 @@ export interface AlipayPriceUpdateResponse {
     "deactivatedAt"?: string;
     "defaultPrice"?: boolean;
     "includedQuantity"?: number;
-    "metadata"?: string;
+    "metadata"?: {
+        [key: string]: any | null;
+    };
     "meterId"?: string;
     "name"?: string;
     "priceId"?: string;
@@ -1409,7 +1414,7 @@ export interface AlipayProductInquireDetailsResponse {
         [key: string]: any | null;
     };
     "name"?: string;
-    "prices"?: Array<ProductInquireDetailsModels.ProductDefaultPrice>;
+    "prices"?: Array<Price>;
     "productId"?: string;
     "productRequestId"?: string;
     "result": Result;
