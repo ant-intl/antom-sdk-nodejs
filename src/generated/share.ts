@@ -286,9 +286,7 @@ export interface CardPaymentMethodDetail {
     "enableAuthenticationUpgrade"?: string;
     "expiryMonth"?: string;
     "expiryYear"?: string;
-    /** Stable fingerprint for the same card and merchant: 64 lowercase hexadecimal characters. Returned on successful CARD vaulting when card details are available; otherwise omitted, never null. */
     "fingerprint"?: string;
-    /** Card funding type. Unknown funding returns null. Consumers must tolerate null and future strings. */
     "funding"?: 'CREDIT' | 'DEBIT' | 'PREPAID' | 'CHARGE' | 'DEFERRED_DEBIT' | (string & {}) | null;
     "instUserName"?: UserName;
     "is3DSAuthentication"?: boolean;
