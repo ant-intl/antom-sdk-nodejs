@@ -22,9 +22,6 @@ export type {
 } from './notify/creditNote.js';
 
 export type { AlipayNotify } from './notify/base.js';
-export type {
-  AlipayMeterAlertTriggeredNotify, MeterAlertTriggered, MeterAlertTriggeredPayload,
-} from './notify/meter-alert-triggered.js';
 export type { AlipayPayResultNotify, AlipayCaptureResultNotify } from './notify/payment.js';
 export type { AlipayRefundNotify, AlipayDirectRefundNotify } from './notify/refund.js';
 export type {
@@ -45,6 +42,9 @@ export type {
 export type { AlipayABATransferNotify } from './notify/transfer.js';
 export type { AlipayVaultingNotify } from './notify/vaulting.js';
 export type { AlipayMeterEventNotify, ErrorEvent, EventPayload } from './notify/meter.js';
+export type {
+  AlipayMeterAlertTriggeredNotify, MeterAlertTriggered, MeterAlertTriggeredPayload,
+} from './notify/meter-alert-triggered.js';
 
 // BEGIN GENERATED API EXPORTS
 export type {

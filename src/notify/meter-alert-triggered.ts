@@ -1,26 +1,32 @@
 import type { AlipayNotify } from './base.js';
 
-/** Notification sent when a meter alert triggers. */
 export interface AlipayMeterAlertTriggeredNotify extends AlipayNotify {
+  /** Business notification type. */
   notifyType: string;
+  /** Details of the meter alert that triggered this notification. */
   alertTriggered: MeterAlertTriggered;
 }
 
-/** Details of the meter alert trigger event. */
 export interface MeterAlertTriggered {
+  /** Identifier of this alert occurrence. */
   triggerEventId: string;
+  /** Identifier of the meter alert. */
   alertId: string;
+  /** Title of the meter alert. */
   title: string;
-  /** JavaScript numbers can lose precision outside the safe integer range. */
+  /** Configured threshold. Integers outside JavaScript's safe integer range may lose precision. */
   threshold: number;
-  /** ISO 8601 timestamp of the trigger event. */
+  /** ISO 8601 time when the alert triggered. */
   triggerTime: string;
+  /** Customer and meter usage associated with this occurrence. */
   payload: MeterAlertTriggeredPayload;
 }
 
-/** Meter data for the trigger event. */
 export interface MeterAlertTriggeredPayload {
+  /** Identifier of the customer whose usage triggered the alert. */
   customerId: string;
+  /** Identifier of the meter tracking usage. */
   meterId: string;
+  /** Metered usage reported with the alert. */
   value: string;
 }
