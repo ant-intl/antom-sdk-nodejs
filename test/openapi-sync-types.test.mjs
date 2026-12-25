@@ -12,10 +12,18 @@ for (const [label, entry] of Object.entries({
     const file = join(root, '.openapi-sync-consumer.mts');
     const content = `
       import type {
-        PaymentMethodMetaData, PaymentPreference, AuthorizationControl,
+        Result, ResultStatusType, MeterCreateAlertModels, PaymentMethodMetaData, PaymentPreference, AuthorizationControl,
         AlipayPaymentSessionRequest, AlipayVaultingPaymentMethodRequest,
         AlipayVaultingSessionRequest, AlipayBillingSubscriptionUpdateResponse,
       } from ${JSON.stringify(entry)};
+      const status: ResultStatusType = 'S';
+      const minimal: Result = { resultCode: 'SUCCESS' };
+      const complete: Result = { ...minimal, resultStatus: status, resultMessage: 'OK' };
+      const meter: MeterCreateAlertModels.Result = { resultStatus: 'OTHER' };
+      // @ts-expect-error The public result still requires a code.
+      const missingCode: Result = {};
+      // @ts-expect-error Only operation-specific results allow arbitrary status strings.
+      const invalidStatus: Result = { ...minimal, resultStatus: 'OTHER' };
       const omitted: PaymentMethodMetaData = {};
       const scheduled: PaymentMethodMetaData = { recurringType: 'SCHEDULED' };
       const unscheduled: PaymentMethodMetaData = { recurringType: 'UNSCHEDULED' };

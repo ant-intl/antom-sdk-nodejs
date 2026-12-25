@@ -1,4 +1,5 @@
-import type { Result, TransferFromDetail, TransferToDetail } from '../generated/share.js';
+import type { Result } from '../result.js';
+import type { TransferFromDetail, TransferToDetail } from '../generated/share.js';
 import type { AlipayNotify } from './base.js';
 
 /** ABA transfer-result notification payload. */
