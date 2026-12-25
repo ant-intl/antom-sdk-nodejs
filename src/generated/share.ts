@@ -1401,3 +1401,20 @@ export interface Wallet {
     "token"?: string;
     "tokenExpiryTime"?: string;
 }
+
+export interface MeterAlert {
+    "alertId"?: string;
+    "alertName"?: string;
+    "alertType"?: string;
+    "createTime"?: string;
+    "customerId"?: string;
+    "customerName"?: string;
+    "customerScope"?: string;
+    "lastTriggerTime"?: string;
+    "meterId"?: string;
+    "meterName"?: string;
+    "recurrence"?: string;
+    "status"?: string;
+    "threshold"?: number;
+    "updateTime"?: string;
+}

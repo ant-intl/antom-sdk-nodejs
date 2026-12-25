@@ -2,9 +2,14 @@
 import { defineOperation } from '../../types.js';
 import type { OperationExecutor } from '../../types.js';
 import { bindOperation } from '../../resources.js';
-import type { Amount, CustomizedInfo, Env, OrderInfo, Paginator, PaymentMethod, PeriodRule, PeriodType, Result, SettlementStrategy, SubscriptionInfo, SubscriptionStatus, Trial } from '../share.js';
+import type { Amount, CustomizedInfo, Env, OrderInfo, Paginator, PaymentMethod, PeriodRule, PeriodType, SettlementStrategy, SubscriptionInfo, SubscriptionStatus, Trial } from '../share.js';
+import type * as InquireSubscriptionModels from '../model/inquiresubscription.js';
+import type * as InquireSubscriptionListModels from '../model/inquiresubscriptionlist.js';
 import type * as InquireSubscriptionPaymentModels from '../model/inquiresubscriptionpayment.js';
+import type * as SubscriptionCancelModels from '../model/subscriptioncancel.js';
+import type * as SubscriptionChangeModels from '../model/subscriptionchange.js';
 import type * as SubscriptionCreateModels from '../model/subscriptioncreate.js';
+import type * as SubscriptionsInquiryModels from '../model/subscriptionsinquiry.js';
 import type * as SubscriptionUpdateModels from '../model/subscriptionupdate.js';
 
 /** Wire-format AlipayInquireSubscriptionListRequest; property names match the API JSON. */
@@ -109,7 +114,7 @@ export interface AlipaySubscriptionUpdateRequest {
 /** Wire-format AlipayInquireSubscriptionListResponse; property names match the API JSON. */
 export interface AlipayInquireSubscriptionListResponse {
     "paginator": Paginator;
-    "result": Result;
+    "result": InquireSubscriptionListModels.Result;
     "subscriptions": Array<SubscriptionInfo>;
 }
 
@@ -117,23 +122,23 @@ export interface AlipayInquireSubscriptionListResponse {
 export interface AlipayInquireSubscriptionPaymentResponse {
     "paginator": Paginator;
     "payments": Array<InquireSubscriptionPaymentModels.SubscriptionTransaction>;
-    "result": Result;
+    "result": InquireSubscriptionPaymentModels.Result;
 }
 
 /** Wire-format AlipayInquireSubscriptionResponse; property names match the API JSON. */
 export interface AlipayInquireSubscriptionResponse {
-    "result": Result;
+    "result": InquireSubscriptionModels.Result;
     "subscription"?: SubscriptionInfo;
 }
 
 /** Wire-format AlipaySubscriptionCancelResponse; property names match the API JSON. */
 export interface AlipaySubscriptionCancelResponse {
-    "result": Result;
+    "result": SubscriptionCancelModels.Result;
 }
 
 /** Wire-format AlipaySubscriptionChangeResponse; property names match the API JSON. */
 export interface AlipaySubscriptionChangeResponse {
-    "result": Result;
+    "result": SubscriptionChangeModels.Result;
 }
 
 /** Wire-format AlipaySubscriptionCreateResponse; property names match the API JSON. */
@@ -141,7 +146,7 @@ export interface AlipaySubscriptionCreateResponse {
     "appIdentifier"?: string;
     "applinkUrl"?: string;
     "normalUrl"?: string;
-    "result": Result;
+    "result": SubscriptionCreateModels.Result;
     "schemeUrl"?: string;
 }
 
@@ -151,7 +156,7 @@ export interface AlipaySubscriptionsInquiryResponse {
     "maxAmountFloor"?: Amount;
     "paymentAmount"?: Amount;
     "periodRule"?: PeriodRule;
-    "result": Result;
+    "result": SubscriptionsInquiryModels.Result;
     "subscriptionEndTime"?: string;
     "subscriptionRequestId"?: string;
     "subscriptionStartTime"?: string;
@@ -160,7 +165,7 @@ export interface AlipaySubscriptionsInquiryResponse {
 
 /** Wire-format AlipaySubscriptionUpdateResponse; property names match the API JSON. */
 export interface AlipaySubscriptionUpdateResponse {
-    "result": Result;
+    "result": SubscriptionUpdateModels.Result;
 }
 
 /** Typed InquireSubscription operation for the signed Antom client. */

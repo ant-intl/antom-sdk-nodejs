@@ -1,5 +1,5 @@
 /* Generated operation-scoped models for refund. */
-import type { Amount, UserName } from '../share.js';
+import type { Amount, ResultStatusType, UserName } from '../share.js';
 
 /** Wire-format RefundDetail; property names match the API JSON. */
 export interface RefundDetail {
@@ -16,4 +16,11 @@ export interface RefundToBankInfo {
     "accountHolderName"?: UserName;
     "accountNo"?: string;
     "bankCode"?: string;
+}
+
+/** Wire-format Result; property names match the API JSON. */
+export interface Result {
+    "resultCode": string;
+    "resultMessage"?: string;
+    "resultStatus"?: ResultStatusType;
 }

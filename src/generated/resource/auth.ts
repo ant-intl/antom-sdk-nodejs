@@ -2,9 +2,10 @@
 import { defineOperation } from '../../types.js';
 import type { OperationExecutor } from '../../types.js';
 import { bindOperation } from '../../resources.js';
-import type { Amount, CustomerBelongsTo, Env, OsType, PspCustomerInfo, Result, TerminalType } from '../share.js';
+import type { Amount, CustomerBelongsTo, Env, OsType, PspCustomerInfo, TerminalType } from '../share.js';
 import type * as AuthApplyTokenModels from '../model/authapplytoken.js';
 import type * as AuthConsultModels from '../model/authconsult.js';
+import type * as AuthRevokeTokenModels from '../model/authrevoketoken.js';
 
 /** Wire-format AlipayAuthApplyTokenRequest; property names match the API JSON. */
 export interface AlipayAuthApplyTokenRequest {
@@ -54,7 +55,7 @@ export interface AlipayAuthApplyTokenResponse {
     "pspCustomerInfo"?: PspCustomerInfo;
     "refreshToken"?: string;
     "refreshTokenExpiryTime"?: string;
-    "result": Result;
+    "result": AuthApplyTokenModels.Result;
     "userLoginId"?: string;
 }
 
@@ -66,14 +67,14 @@ export interface AlipayAuthConsultResponse {
     "authUrl"?: string;
     "extendInfo"?: string;
     "normalUrl"?: string;
-    "result": Result;
+    "result": AuthConsultModels.Result;
     "schemeUrl"?: string;
 }
 
 /** Wire-format AlipayAuthRevokeTokenResponse; property names match the API JSON. */
 export interface AlipayAuthRevokeTokenResponse {
     "extendInfo"?: string;
-    "result": Result;
+    "result": AuthRevokeTokenModels.Result;
 }
 
 /** Typed AuthApplyToken operation for the signed Antom client. */

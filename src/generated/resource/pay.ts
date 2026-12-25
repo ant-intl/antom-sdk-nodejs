@@ -2,17 +2,31 @@
 import { defineOperation } from '../../types.js';
 import type { OperationExecutor } from '../../types.js';
 import { bindOperation } from '../../resources.js';
-import type { AcquirerInfo, AgreementInfo, Amount, AutomaticTax, Buyer, CreditPayPlan, CustomizedInfo, Env, FundTransferInfo, FundsType, Goods, Merchant, MerchantSubscriptionInfo, Order, PaymentFactor, PaymentMethod, PaymentMethodDetail, PaymentMethodScope, PaymentResultInfo, ProductCodeType, PromotionResult, PspCustomerInfo, Quote, RedirectActionForm, ReleaseType, Result, RuleStatus, SettlementStrategy, Shipping, SplitDetail, SubscriptionInfo, TakeType, TransactionStatusType, Transit } from '../share.js';
+import type { AcquirerInfo, AgreementInfo, Amount, AutomaticTax, Buyer, CreditPayPlan, CustomizedInfo, Env, FundTransferInfo, FundsType, Goods, Merchant, MerchantSubscriptionInfo, Order, PaymentFactor, PaymentMethod, PaymentMethodDetail, PaymentMethodScope, PaymentResultInfo, ProductCodeType, PromotionResult, PspCustomerInfo, Quote, RedirectActionForm, ReleaseType, RuleStatus, SettlementStrategy, Shipping, SplitDetail, SubscriptionInfo, TakeType, TransactionStatusType, Transit } from '../share.js';
+import type * as CancelRuleModels from '../model/cancelrule.js';
+import type * as CaptureModels from '../model/capture.js';
+import type * as CreateHoldModels from '../model/createhold.js';
+import type * as CreateMandateModels from '../model/createmandate.js';
+import type * as CreateReleaseModels from '../model/createrelease.js';
+import type * as CreateRuleModels from '../model/createrule.js';
 import type * as InquireExchangeRateModels from '../model/inquireexchangerate.js';
 import type * as InquireHoldListModels from '../model/inquireholdlist.js';
 import type * as InquirePaymentMethodModels from '../model/inquirepaymentmethod.js';
+import type * as InquireReleaseModels from '../model/inquirerelease.js';
 import type * as InquireRuleListModels from '../model/inquirerulelist.js';
+import type * as InquiryRefundModels from '../model/inquiryrefund.js';
 import type * as PayModels from '../model/pay.js';
+import type * as PayCancelModels from '../model/paycancel.js';
 import type * as PayConsultModels from '../model/payconsult.js';
 import type * as PaymentSessionModels from '../model/paymentsession.js';
 import type * as PayQueryModels from '../model/payquery.js';
 import type * as RefundModels from '../model/refund.js';
+import type * as UpdateAmountModels from '../model/updateamount.js';
+import type * as UpdateHoldModels from '../model/updatehold.js';
+import type * as UpdateRuleModels from '../model/updaterule.js';
 import type * as VaultingPaymentMethodModels from '../model/vaultingpaymentmethod.js';
+import type * as VaultingQueryModels from '../model/vaultingquery.js';
+import type * as VaultingSessionModels from '../model/vaultingsession.js';
 import type * as VaultsFetchNonceModels from '../model/vaultsfetchnonce.js';
 import type * as VerifyAndCompletePaymentModels from '../model/verifyandcompletepayment.js';
 
@@ -339,7 +353,7 @@ export interface AlipayCancelRuleResponse {
     "ratio"?: number;
     "releaseTime"?: string;
     "releaseType"?: ReleaseType;
-    "result": Result;
+    "result": CancelRuleModels.Result;
     "retentionTime"?: number;
     "ruleId"?: string;
     "ruleStatus"?: RuleStatus;
@@ -356,7 +370,7 @@ export interface AlipayCaptureResponse {
     "captureRequestId"?: string;
     "captureTime"?: string;
     "paymentId"?: string;
-    "result": Result;
+    "result": CaptureModels.Result;
 }
 
 /** Wire-format AlipayCreateHoldResponse; property names match the API JSON. */
@@ -366,14 +380,14 @@ export interface AlipayCreateHoldResponse {
     "holdRequestId"?: string;
     "holdStatus"?: string;
     "releaseTime"?: string;
-    "result": Result;
+    "result": CreateHoldModels.Result;
 }
 
 /** Wire-format AlipayCreateMandateResponse; property names match the API JSON. */
 export interface AlipayCreateMandateResponse {
     "mandateId"?: string;
     "mandateRequestId"?: string;
-    "result": Result;
+    "result": CreateMandateModels.Result;
     "validFrom"?: string;
     "validUntil"?: string;
 }
@@ -385,7 +399,7 @@ export interface AlipayCreateReleaseResponse {
     "releaseId"?: string;
     "releaseRequestId"?: string;
     "releaseStatus"?: string;
-    "result": Result;
+    "result": CreateReleaseModels.Result;
 }
 
 /** Wire-format AlipayCreateRuleResponse; property names match the API JSON. */
@@ -397,7 +411,7 @@ export interface AlipayCreateRuleResponse {
     "ratio"?: number;
     "releaseTime"?: string;
     "releaseType"?: ReleaseType;
-    "result": Result;
+    "result": CreateRuleModels.Result;
     "retentionTime"?: number;
     "ruleId"?: string;
     "ruleStatus"?: RuleStatus;
@@ -409,20 +423,20 @@ export interface AlipayCreateRuleResponse {
 export interface AlipayInquireExchangeRateResponse {
     "paymentQuotes"?: Array<InquireExchangeRateModels.PaymentQuote>;
     "quotes": Array<Quote>;
-    "result": Result;
+    "result": InquireExchangeRateModels.Result;
 }
 
 /** Wire-format AlipayInquireHoldListResponse; property names match the API JSON. */
 export interface AlipayInquireHoldListResponse {
     "hasMore"?: boolean;
     "holdDetails"?: Array<InquireHoldListModels.ReserveHoldDetail>;
-    "result": Result;
+    "result": InquireHoldListModels.Result;
 }
 
 /** Wire-format AlipayInquirePaymentMethodResponse; property names match the API JSON. */
 export interface AlipayInquirePaymentMethodResponse {
     "paymentMethodDetails"?: Array<InquirePaymentMethodModels.InquirePaymentMethodDetail>;
-    "result"?: Result;
+    "result"?: InquirePaymentMethodModels.Result;
 }
 
 /** Wire-format AlipayInquireReleaseResponse; property names match the API JSON. */
@@ -432,13 +446,13 @@ export interface AlipayInquireReleaseResponse {
     "releaseId"?: string;
     "releaseRequestId"?: string;
     "releaseStatus"?: string;
-    "result": Result;
+    "result": InquireReleaseModels.Result;
 }
 
 /** Wire-format AlipayInquireRuleListResponse; property names match the API JSON. */
 export interface AlipayInquireRuleListResponse {
     "hasMore": boolean;
-    "result": Result;
+    "result": InquireRuleListModels.Result;
     "rules": Array<InquireRuleListModels.ReserveRule>;
 }
 
@@ -458,7 +472,7 @@ export interface AlipayInquiryRefundResponse {
     "refundRequestId"?: string;
     "refundStatus"?: TransactionStatusType;
     "refundTime"?: string;
-    "result": Result;
+    "result": InquiryRefundModels.Result;
     "rrn"?: string;
     "settlementQuote"?: Quote;
     "splitDetails"?: Array<SplitDetail>;
@@ -469,7 +483,7 @@ export interface AlipayPayCancelResponse {
     "cancelTime"?: string;
     "paymentId"?: string;
     "paymentRequestId"?: string;
-    "result": Result;
+    "result": PayCancelModels.Result;
 }
 
 /** Wire-format AlipayPayConsultResponse; property names match the API JSON. */
@@ -477,7 +491,7 @@ export interface AlipayPayConsultResponse {
     "extendInfo"?: string;
     "paymentMethodInfos"?: Array<PayConsultModels.PaymentMethodInfo>;
     "paymentOptions"?: Array<PayConsultModels.PaymentOption>;
-    "result": Result;
+    "result": PayConsultModels.Result;
 }
 
 /** Wire-format AlipayPaymentSessionResponse; property names match the API JSON. */
@@ -487,7 +501,7 @@ export interface AlipayPaymentSessionResponse {
     "paymentSessionData": string;
     "paymentSessionExpiryTime": string;
     "paymentSessionId": string;
-    "result": Result;
+    "result": PaymentSessionModels.Result;
     "subscriptionId"?: string;
     "url"?: string;
 }
@@ -526,7 +540,7 @@ export interface AlipayPayQueryResponse {
     "promotionResults"?: Array<PromotionResult>;
     "pspCustomerInfo"?: PspCustomerInfo;
     "redirectActionForm"?: RedirectActionForm;
-    "result": Result;
+    "result": PayQueryModels.Result;
     "retryInfo"?: PayQueryModels.RetryInfo;
     "settlementQuote"?: Quote;
     "transactions"?: Array<PayQueryModels.Transaction>;
@@ -562,7 +576,7 @@ export interface AlipayPayResponse {
     "promotionResult"?: Array<PromotionResult>;
     "pspCustomerInfo"?: PspCustomerInfo;
     "redirectActionForm"?: RedirectActionForm;
-    "result": Result;
+    "result": PayModels.Result;
     "schemeUrl"?: string;
     "settlementQuote"?: Quote;
     "status"?: string;
@@ -582,7 +596,7 @@ export interface AlipayRefundResponse {
     "refundNonGuaranteeCouponAmount"?: Amount;
     "refundRequestId"?: string;
     "refundTime"?: string;
-    "result": Result;
+    "result": RefundModels.Result;
     "settlementQuote"?: Quote;
 }
 
@@ -590,7 +604,7 @@ export interface AlipayRefundResponse {
 export interface AlipayUpdateAmountResponse {
     "amount"?: Amount;
     "paymentId"?: string;
-    "result": Result;
+    "result": UpdateAmountModels.Result;
     "updateRequestId"?: string;
 }
 
@@ -598,7 +612,7 @@ export interface AlipayUpdateAmountResponse {
 export interface AlipayUpdateHoldResponse {
     "holdId"?: string;
     "releaseTime"?: string;
-    "result": Result;
+    "result": UpdateHoldModels.Result;
 }
 
 /** Wire-format AlipayUpdateRuleResponse; property names match the API JSON. */
@@ -610,7 +624,7 @@ export interface AlipayUpdateRuleResponse {
     "ratio"?: number;
     "releaseTime"?: string;
     "releaseType"?: ReleaseType;
-    "result": Result;
+    "result": UpdateRuleModels.Result;
     "retentionTime"?: number;
     "ruleId"?: string;
     "ruleStatus"?: RuleStatus;
@@ -624,7 +638,7 @@ export interface AlipayVaultingPaymentMethodResponse {
     "applinkUrl"?: string;
     "normalUrl"?: string;
     "paymentMethodDetail"?: PaymentMethodDetail;
-    "result": Result;
+    "result": VaultingPaymentMethodModels.Result;
     "schemeUrl"?: string;
     "vaultingRequestId": string;
 }
@@ -636,7 +650,7 @@ export interface AlipayVaultingQueryResponse {
     "metadata"?: string;
     "normalUrl"?: string;
     "paymentMethodDetail"?: PaymentMethodDetail;
-    "result": Result;
+    "result": VaultingQueryModels.Result;
     "schemeUrl"?: string;
     "vaultingRequestId": string;
     "vaultingResultCode"?: string;
@@ -647,7 +661,7 @@ export interface AlipayVaultingQueryResponse {
 /** Wire-format AlipayVaultingSessionResponse; property names match the API JSON. */
 export interface AlipayVaultingSessionResponse {
     "normalUrl"?: string;
-    "result": Result;
+    "result": VaultingSessionModels.Result;
     "vaultingSessionData": string;
     "vaultingSessionExpiryTime": string;
     "vaultingSessionId": string;
@@ -656,7 +670,7 @@ export interface AlipayVaultingSessionResponse {
 /** Wire-format AlipayVaultsFetchNonceResponse; property names match the API JSON. */
 export interface AlipayVaultsFetchNonceResponse {
     "cardToken": string;
-    "result": Result;
+    "result": VaultsFetchNonceModels.Result;
 }
 
 /** Wire-format AlipayVerifyAndCompletePaymentResponse; property names match the API JSON. */
@@ -666,7 +680,7 @@ export interface AlipayVerifyAndCompletePaymentResponse {
     "paymentCreateTime"?: string;
     "paymentId"?: string;
     "paymentRequestId"?: string;
-    "result"?: Result;
+    "result"?: VerifyAndCompletePaymentModels.Result;
     "verifyRequestId"?: string;
 }
 

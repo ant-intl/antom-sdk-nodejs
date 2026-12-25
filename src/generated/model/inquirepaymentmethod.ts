@@ -1,5 +1,5 @@
 /* Generated operation-scoped models for inquirepaymentmethod. */
-import type { Address, UserName } from '../share.js';
+import type { Address, ResultStatusType, UserName } from '../share.js';
 
 /** Wire-format InquirePaymentMethodCard; property names match the API JSON. */
 export interface InquirePaymentMethodCard {
@@ -19,4 +19,11 @@ export interface InquirePaymentMethodCard {
 export interface InquirePaymentMethodDetail {
     "card"?: InquirePaymentMethodCard;
     "paymentMethodDetailType"?: string;
+}
+
+/** Wire-format Result; property names match the API JSON. */
+export interface Result {
+    "resultCode": string;
+    "resultMessage"?: string;
+    "resultStatus"?: ResultStatusType;
 }

@@ -1,5 +1,5 @@
 /* Generated operation-scoped models for receiptinquirelist. */
-import type { Amount } from '../share.js';
+import type { Amount, ResultStatusType } from '../share.js';
 
 /** Wire-format Receipt; property names match the API JSON. */
 export interface Receipt {
@@ -45,4 +45,11 @@ export interface Receipt {
 /** Wire-format ReceiptPaymentMethod; property names match the API JSON. */
 export interface ReceiptPaymentMethod {
     "paymentMethodType"?: string;
+}
+
+/** Wire-format Result; property names match the API JSON. */
+export interface Result {
+    "resultCode": string;
+    "resultMessage"?: string;
+    "resultStatus"?: ResultStatusType;
 }

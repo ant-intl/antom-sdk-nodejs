@@ -2,9 +2,13 @@
 import { defineOperation } from '../../types.js';
 import type { OperationExecutor } from '../../types.js';
 import { bindOperation } from '../../resources.js';
-import type { AccountBalance, PaymentMethod, Result, SettlementBankAccount, TransferFromDetail, TransferToDetail } from '../share.js';
+import type { AccountBalance, PaymentMethod, SettlementBankAccount, TransferFromDetail, TransferToDetail } from '../share.js';
+import type * as CreatePayoutModels from '../model/createpayout.js';
+import type * as CreateTransferModels from '../model/createtransfer.js';
+import type * as InquireBalanceModels from '../model/inquirebalance.js';
 import type * as RegisterModels from '../model/register.js';
 import type * as SettleModels from '../model/settle.js';
+import type * as SettlementInfoUpdateModels from '../model/settlementinfoupdate.js';
 import type * as SubmitAttachmentModels from '../model/submitattachment.js';
 
 /** Wire-format AlipayCreatePayoutRequest; property names match the API JSON. */
@@ -59,7 +63,7 @@ export interface AlipaySubmitAttachmentRequest {
 
 /** Wire-format AlipayCreatePayoutResponse; property names match the API JSON. */
 export interface AlipayCreatePayoutResponse {
-    "result": Result;
+    "result": CreatePayoutModels.Result;
     "transferFromDetail"?: TransferFromDetail;
     "transferId"?: string;
     "transferRequestId"?: string;
@@ -68,7 +72,7 @@ export interface AlipayCreatePayoutResponse {
 
 /** Wire-format AlipayCreateTransferResponse; property names match the API JSON. */
 export interface AlipayCreateTransferResponse {
-    "result": Result;
+    "result": CreateTransferModels.Result;
     "transferFromDetail"?: TransferFromDetail;
     "transferId"?: string;
     "transferRequestId"?: string;
@@ -78,24 +82,24 @@ export interface AlipayCreateTransferResponse {
 /** Wire-format AlipayInquireBalanceResponse; property names match the API JSON. */
 export interface AlipayInquireBalanceResponse {
     "accountBalances": Array<AccountBalance>;
-    "result": Result;
+    "result": InquireBalanceModels.Result;
 }
 
 /** Wire-format AlipayRegisterResponse; property names match the API JSON. */
 export interface AlipayRegisterResponse {
     "registrationStatus"?: string;
-    "result"?: Result;
+    "result"?: RegisterModels.Result;
 }
 
 /** Wire-format AlipaySettlementInfoUpdateResponse; property names match the API JSON. */
 export interface AlipaySettlementInfoUpdateResponse {
-    "result"?: Result;
+    "result"?: SettlementInfoUpdateModels.Result;
     "updateStatus"?: string;
 }
 
 /** Wire-format AlipaySettleResponse; property names match the API JSON. */
 export interface AlipaySettleResponse {
-    "result"?: Result;
+    "result"?: SettleModels.Result;
     "settlementId": string;
     "settlementRequestId": string;
 }
@@ -104,7 +108,7 @@ export interface AlipaySettleResponse {
 export interface AlipaySubmitAttachmentResponse {
     "attachmentKey"?: string;
     "attachmentType"?: SubmitAttachmentModels.AttachmentType;
-    "result": Result;
+    "result": SubmitAttachmentModels.Result;
     "submitAttachmentRequestId"?: string;
 }
 

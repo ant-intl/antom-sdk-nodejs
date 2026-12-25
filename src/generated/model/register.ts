@@ -1,5 +1,5 @@
 /* Generated operation-scoped models for register. */
-import type { Address, SettlementBankAccount, UserName } from '../share.js';
+import type { Address, ResultStatusType, SettlementBankAccount, UserName } from '../share.js';
 
 /* Generated from the Antom OpenAPI schema. */
 /** Wire values accepted by the API. */
@@ -106,6 +106,13 @@ export interface MerchantInfo {
     "legalEntityType": LegalEntityType;
     "loginId": string;
     "referenceMerchantId": string;
+}
+
+/** Wire-format Result; property names match the API JSON. */
+export interface Result {
+    "resultCode": string;
+    "resultMessage"?: string;
+    "resultStatus"?: ResultStatusType;
 }
 
 /** Wire-format SettlementInfo; property names match the API JSON. */

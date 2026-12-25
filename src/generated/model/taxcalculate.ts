@@ -1,5 +1,12 @@
 /* Generated operation-scoped models for taxcalculate. */
-import type { Amount, TaxAddress } from '../share.js';
+import type { Amount, ResultStatusType, TaxAddress } from '../share.js';
+
+/** Wire-format Result; property names match the API JSON. */
+export interface Result {
+    "resultCode": string;
+    "resultMessage"?: string;
+    "resultStatus"?: ResultStatusType;
+}
 
 /** Wire-format TaxBusinessDetails; property names match the API JSON. */
 export interface TaxBusinessDetails {

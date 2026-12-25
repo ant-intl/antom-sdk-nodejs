@@ -1,5 +1,5 @@
 /* Generated operation-scoped models for paymentsession. */
-import type { Amount, BillingDiscount, BillingTrialSettings, PeriodRule } from '../share.js';
+import type { Amount, BillingDiscount, BillingTrialSettings, PeriodRule, ResultStatusType } from '../share.js';
 
 /** Wire-format AvailablePaymentMethod; property names match the API JSON. */
 export interface AvailablePaymentMethod {
@@ -52,6 +52,13 @@ export interface PaymentMethodTypeItem {
 /** Wire-format PaymentSessionInvoiceCreation; property names match the API JSON. */
 export interface PaymentSessionInvoiceCreation {
     "enabled"?: string;
+}
+
+/** Wire-format Result; property names match the API JSON. */
+export interface Result {
+    "resultCode": string;
+    "resultMessage"?: string;
+    "resultStatus"?: ResultStatusType;
 }
 
 /* Generated from the Antom OpenAPI schema. */

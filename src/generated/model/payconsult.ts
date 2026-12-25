@@ -1,5 +1,5 @@
 /* Generated operation-scoped models for payconsult. */
-import type { Amount, Discount, PaymentMethod, PromotionType } from '../share.js';
+import type { Amount, Discount, PaymentMethod, PromotionType, ResultStatusType } from '../share.js';
 
 /** Wire-format AmountLimit; property names match the API JSON. */
 export interface AmountLimit {
@@ -107,6 +107,13 @@ export interface PromotionInfo {
     "discount"?: Discount;
     "interestFree"?: InterestFree;
     "promotionType": PromotionType;
+}
+
+/** Wire-format Result; property names match the API JSON. */
+export interface Result {
+    "resultCode": string;
+    "resultMessage"?: string;
+    "resultStatus"?: ResultStatusType;
 }
 
 /** Wire-format SupportBank; property names match the API JSON. */

@@ -2,8 +2,9 @@
 import { defineOperation } from '../../types.js';
 import type { OperationExecutor } from '../../types.js';
 import { bindOperation } from '../../resources.js';
-import type { Result } from '../share.js';
+import type * as AcceptDisputeModels from '../model/acceptdispute.js';
 import type * as DownloadDisputeEvidenceModels from '../model/downloaddisputeevidence.js';
+import type * as SupplyDefenseDocumentModels from '../model/supplydefensedocument.js';
 import type * as SupplyEvidenceModels from '../model/supplyevidence.js';
 
 /* Generated from the Antom OpenAPI schema. */
@@ -38,28 +39,28 @@ export interface AlipaySupplyEvidenceRequest {
 export interface AlipayAcceptDisputeResponse {
     "disputeId"?: string;
     "disputeResolutionTime"?: string;
-    "result": Result;
+    "result": AcceptDisputeModels.Result;
 }
 
 /** Wire-format AlipayDownloadDisputeEvidenceResponse; property names match the API JSON. */
 export interface AlipayDownloadDisputeEvidenceResponse {
     "disputeEvidence"?: string;
     "disputeEvidenceFormat"?: DownloadDisputeEvidenceModels.DisputeEvidenceFormatType;
-    "result": Result;
+    "result": DownloadDisputeEvidenceModels.Result;
 }
 
 /** Wire-format AlipaySupplyDefenseDocumentResponse; property names match the API JSON. */
 export interface AlipaySupplyDefenseDocumentResponse {
     "disputeId"?: string;
     "disputeResolutionTime"?: string;
-    "result": Result;
+    "result": SupplyDefenseDocumentModels.Result;
 }
 
 /** Wire-format AlipaySupplyEvidenceResponse; property names match the API JSON. */
 export interface AlipaySupplyEvidenceResponse {
     "disputeId"?: string;
     "evidenceResults"?: Array<SupplyEvidenceModels.DisputeEvidenceResult>;
-    "result": Result;
+    "result": SupplyEvidenceModels.Result;
 }
 
 /** Typed AcceptDispute operation for the signed Antom client. */

@@ -2,15 +2,29 @@
 import { defineOperation } from '../../types.js';
 import type { OperationExecutor } from '../../types.js';
 import { bindOperation } from '../../resources.js';
-import type { AccountBalance, Amount, AuthorizationControl, CardTransactionEvent, CardholderInfo, Order, PaymentMethod, Quote, RefundFromMethod, Result, Statement, TransactionStatusType } from '../share.js';
+import type { AccountBalance, Amount, AuthorizationControl, CardTransactionEvent, CardholderInfo, Order, PaymentMethod, Quote, RefundFromMethod, Statement, TransactionStatusType } from '../share.js';
+import type * as ApplyCardModels from '../model/applycard.js';
+import type * as CreateDirectPaymentModels from '../model/createdirectpayment.js';
+import type * as CreateDirectRefundModels from '../model/createdirectrefund.js';
+import type * as CreateExchangeModels from '../model/createexchange.js';
+import type * as CreateQuoteModels from '../model/createquote.js';
+import type * as InquireAvailableQuotaModels from '../model/inquireavailablequota.js';
 import type * as InquireCardModels from '../model/inquirecard.js';
+import type * as InquireCardDetailModels from '../model/inquirecarddetail.js';
 import type * as InquireCardSensitiveInfoModels from '../model/inquirecardsensitiveinfo.js';
 import type * as InquireCardTransactionEventModels from '../model/inquirecardtransactionevent.js';
 import type * as InquireCardTransactionLifecycleModels from '../model/inquirecardtransactionlifecycle.js';
 import type * as InquireCardTransactionLifecycleDetailModels from '../model/inquirecardtransactionlifecycledetail.js';
+import type * as InquireDirectPaymentModels from '../model/inquiredirectpayment.js';
+import type * as InquireDirectRefundModels from '../model/inquiredirectrefund.js';
+import type * as InquireExchangeModels from '../model/inquireexchange.js';
+import type * as InquiryBalanceModels from '../model/inquirybalance.js';
 import type * as InquiryRateModels from '../model/inquiryrate.js';
 import type * as InquiryStatementModels from '../model/inquirystatement.js';
+import type * as InquiryStatementDetailModels from '../model/inquirystatementdetail.js';
 import type * as InquiryStatementListModels from '../model/inquirystatementlist.js';
+import type * as UpdateCardModels from '../model/updatecard.js';
+import type * as UpdateCardStatusModels from '../model/updatecardstatus.js';
 
 /** Wire-format AlipayApplyCardRequest; property names match the API JSON. */
 export interface AlipayApplyCardRequest {
@@ -227,7 +241,7 @@ export interface AlipayApplyCardResponse {
     "expiredMonth"?: string;
     "expiredYear"?: string;
     "requestId"?: string;
-    "result": Result;
+    "result": ApplyCardModels.Result;
     "status"?: string;
 }
 
@@ -239,7 +253,7 @@ export interface AlipayCreateDirectPaymentResponse {
     "paymentId": string;
     "paymentRequestId": string;
     "paymentTime": string;
-    "result": Result;
+    "result": CreateDirectPaymentModels.Result;
 }
 
 /** Wire-format AlipayCreateDirectRefundResponse; property names match the API JSON. */
@@ -251,7 +265,7 @@ export interface AlipayCreateDirectRefundResponse {
     "refundRequestId": string;
     "refundTime": string;
     "refundToAmount": Amount;
-    "result": Result;
+    "result": CreateDirectRefundModels.Result;
 }
 
 /** Wire-format AlipayCreateExchangeResponse; property names match the API JSON. */
@@ -263,7 +277,7 @@ export interface AlipayCreateExchangeResponse {
     "exchangeStartTime"?: string;
     "exchangeTradeType"?: string;
     "quote"?: Quote;
-    "result": Result;
+    "result": CreateExchangeModels.Result;
     "sellAmount"?: Amount;
 }
 
@@ -272,14 +286,14 @@ export interface AlipayCreateQuoteResponse {
     "buyAmount"?: Amount;
     "exchangeTradeType"?: string;
     "quote"?: Quote;
-    "result": Result;
+    "result": CreateQuoteModels.Result;
     "sellAmount"?: Amount;
 }
 
 /** Wire-format AlipayInquireAvailableQuotaResponse; property names match the API JSON. */
 export interface AlipayInquireAvailableQuotaResponse {
     "availableQuota": Amount;
-    "result": Result;
+    "result": InquireAvailableQuotaModels.Result;
 }
 
 /** Wire-format AlipayInquireCardDetailResponse; property names match the API JSON. */
@@ -297,7 +311,7 @@ export interface AlipayInquireCardDetailResponse {
     };
     "note"?: string;
     "purpose": string;
-    "result": Result;
+    "result": InquireCardDetailModels.Result;
     "updatedTime": string;
 }
 
@@ -305,7 +319,7 @@ export interface AlipayInquireCardDetailResponse {
 export interface AlipayInquireCardResponse {
     "cardList": Array<InquireCardModels.AbaCard>;
     "currentPageNumber"?: number;
-    "result": Result;
+    "result": InquireCardModels.Result;
     "totalCount": number;
     "totalPageNumber": number;
 }
@@ -319,14 +333,14 @@ export interface AlipayInquireCardSensitiveInfoResponse {
     "cvv"?: string;
     "expiredMonth"?: string;
     "expiredYear"?: string;
-    "result": Result;
+    "result": InquireCardSensitiveInfoModels.Result;
 }
 
 /** Wire-format AlipayInquireCardTransactionEventResponse; property names match the API JSON. */
 export interface AlipayInquireCardTransactionEventResponse {
     "currentPageNumber"?: number;
     "events"?: Array<CardTransactionEvent>;
-    "result": Result;
+    "result": InquireCardTransactionEventModels.Result;
     "totalCount"?: number;
     "totalPageNumber"?: number;
 }
@@ -334,14 +348,14 @@ export interface AlipayInquireCardTransactionEventResponse {
 /** Wire-format AlipayInquireCardTransactionLifecycleDetailResponse; property names match the API JSON. */
 export interface AlipayInquireCardTransactionLifecycleDetailResponse {
     "lifecycle"?: InquireCardTransactionLifecycleDetailModels.CardTransactionLifecycleDetail;
-    "result": Result;
+    "result": InquireCardTransactionLifecycleDetailModels.Result;
 }
 
 /** Wire-format AlipayInquireCardTransactionLifecycleResponse; property names match the API JSON. */
 export interface AlipayInquireCardTransactionLifecycleResponse {
     "currentPageNumber"?: number;
     "lifecycles"?: Array<InquireCardTransactionLifecycleModels.CardTransactionLifecycle>;
-    "result": Result;
+    "result": InquireCardTransactionLifecycleModels.Result;
     "totalCount"?: number;
     "totalPageNumber"?: number;
 }
@@ -357,7 +371,7 @@ export interface AlipayInquireDirectPaymentResponse {
     "paymentResultMessage"?: string;
     "paymentStatus": TransactionStatusType;
     "paymentTime": string;
-    "result": Result;
+    "result": InquireDirectPaymentModels.Result;
 }
 
 /** Wire-format AlipayInquireDirectRefundResponse; property names match the API JSON. */
@@ -372,7 +386,7 @@ export interface AlipayInquireDirectRefundResponse {
     "refundStatus": TransactionStatusType;
     "refundTime": string;
     "refundToAmount": Amount;
-    "result": Result;
+    "result": InquireDirectRefundModels.Result;
 }
 
 /** Wire-format AlipayInquireExchangeResponse; property names match the API JSON. */
@@ -382,24 +396,24 @@ export interface AlipayInquireExchangeResponse {
     "exchangeId"?: string;
     "exchangeMode"?: string;
     "exchangeRequestId"?: string;
-    "exchangeResult"?: Result;
+    "exchangeResult"?: InquireExchangeModels.Result;
     "exchangeStartTime"?: string;
     "exchangeTradeType"?: string;
     "quote"?: Quote;
-    "result"?: Result;
+    "result"?: InquireExchangeModels.Result;
     "sellAmount"?: Amount;
 }
 
 /** Wire-format AlipayInquiryBalanceResponse; property names match the API JSON. */
 export interface AlipayInquiryBalanceResponse {
     "accountBalances": Array<AccountBalance>;
-    "result": Result;
+    "result": InquiryBalanceModels.Result;
 }
 
 /** Wire-format AlipayInquiryRateResponse; property names match the API JSON. */
 export interface AlipayInquiryRateResponse {
     "rateResultList": Array<InquiryRateModels.RateResult>;
-    "result": Result;
+    "result": InquiryRateModels.Result;
 }
 
 /** Wire-format AlipayInquiryStatementDetailResponse; property names match the API JSON. */
@@ -407,13 +421,13 @@ export interface AlipayInquiryStatementDetailResponse {
     "metadata": {
         [key: string]: string;
     };
-    "result": Result;
+    "result": InquiryStatementDetailModels.Result;
     "statement"?: Statement;
 }
 
 /** Wire-format AlipayInquiryStatementListResponse; property names match the API JSON. */
 export interface AlipayInquiryStatementListResponse {
-    "result": Result;
+    "result": InquiryStatementListModels.Result;
     "statementList": Array<Statement>;
     "totalCount"?: InquiryStatementListModels.TotalCount;
 }
@@ -430,14 +444,14 @@ export interface AlipayInquiryStatementResponse {
 /** Wire-format AlipayUpdateCardResponse; property names match the API JSON. */
 export interface AlipayUpdateCardResponse {
     "requestId": string;
-    "result": Result;
+    "result": UpdateCardModels.Result;
     "status": string;
 }
 
 /** Wire-format AlipayUpdateCardStatusResponse; property names match the API JSON. */
 export interface AlipayUpdateCardStatusResponse {
     "requestId": string;
-    "result": Result;
+    "result": UpdateCardStatusModels.Result;
     "status": string;
 }
 
