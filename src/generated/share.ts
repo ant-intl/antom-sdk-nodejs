@@ -1010,13 +1010,6 @@ export interface RefundPreference {
 /** Wire values accepted by the API. */
 export type ReleaseType = 'FIXED_TIME' | 'INTERVAL_TIME';
 
-/** Wire-format Result; property names match the API JSON. */
-export interface Result {
-    "resultCode": string;
-    "resultMessage"?: string;
-    "resultStatus"?: ResultStatusType;
-}
-
 /* Generated from the Antom OpenAPI schema. */
 /** Wire-format ResultInfo; property names match the API JSON. */
 export interface ResultInfo {

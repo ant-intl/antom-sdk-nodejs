@@ -1,4 +1,5 @@
-import type { Amount, Result, SubscriptionInfo } from '../generated/share.js';
+import type { Result } from '../result.js';
+import type { Amount, SubscriptionInfo } from '../generated/share.js';
 import type { AlipayNotify } from './base.js';
 
 /** Invoice payment attempt details. */

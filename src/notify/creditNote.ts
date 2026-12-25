@@ -1,4 +1,5 @@
-import type { Amount, Result } from '../generated/share.js';
+import type { Result } from '../result.js';
+import type { Amount } from '../generated/share.js';
 
 /** Java-compatible public name for the Credit Note v1.8 notification contract. */
 export type AlipayCreditNoteNotify = AlipayCreditNoteResultNotify;

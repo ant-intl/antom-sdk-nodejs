@@ -1,4 +1,4 @@
-import type { Result } from '../generated/share.js';
+import type { Result } from '../result.js';
 
 /** Common fields for business notifications that inherit AlipayNotify. */
 export interface AlipayNotify {
