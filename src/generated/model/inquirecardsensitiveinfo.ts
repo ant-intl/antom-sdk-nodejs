@@ -1,5 +1,5 @@
 /* Generated operation-scoped models for inquirecardsensitiveinfo. */
-import type { AuthorizationControl, CardholderInfo } from '../share.js';
+import type { AuthorizationControl, CardholderInfo, ResultStatusType } from '../share.js';
 
 /** Wire-format CardDetail; property names match the API JSON. */
 export interface CardDetail {
@@ -17,4 +17,11 @@ export interface CardDetail {
     "note"?: string;
     "purpose": string;
     "updatedTime": string;
+}
+
+/** Wire-format Result; property names match the API JSON. */
+export interface Result {
+    "resultCode": string;
+    "resultMessage"?: string;
+    "resultStatus"?: ResultStatusType;
 }

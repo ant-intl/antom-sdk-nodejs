@@ -1,5 +1,5 @@
 /* Generated operation-scoped models for subscriptioncreate. */
-import type { Amount } from '../share.js';
+import type { Amount, ResultStatusType } from '../share.js';
 
 /** Wire-format CreateSubscriptionInfo; property names match the API JSON. */
 export interface CreateSubscriptionInfo {
@@ -7,4 +7,11 @@ export interface CreateSubscriptionInfo {
     "fixedAmount"?: Amount;
     "maxAmountFloor"?: Amount;
     "retryMode"?: string;
+}
+
+/** Wire-format Result; property names match the API JSON. */
+export interface Result {
+    "resultCode": string;
+    "resultMessage"?: string;
+    "resultStatus"?: ResultStatusType;
 }

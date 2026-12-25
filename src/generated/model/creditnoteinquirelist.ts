@@ -1,5 +1,5 @@
 /* Generated operation-scoped models for creditnoteinquirelist. */
-import type { Amount } from '../share.js';
+import type { Amount, ResultStatusType } from '../share.js';
 
 /** Wire-format CreditNoteSummary; property names match the API JSON. */
 export interface CreditNoteSummary {
@@ -16,4 +16,11 @@ export interface CreditNoteSummary {
     "totalAmount": Amount;
     "type": string;
     "voidedAt"?: string;
+}
+
+/** Wire-format Result; property names match the API JSON. */
+export interface Result {
+    "resultCode": string;
+    "resultMessage"?: string;
+    "resultStatus"?: ResultStatusType;
 }

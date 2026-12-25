@@ -2,7 +2,7 @@
 import { defineOperation } from '../../types.js';
 import type { OperationExecutor } from '../../types.js';
 import { bindOperation } from '../../resources.js';
-import type { Amount, Applicability, AutomaticTax, BillingDiscount, BillingSubscriptionPriceItem, BillingTrialSettings, CreditGrant, CreditNoteItem, InvoicePayment, InvoiceShipping, Meter, Paginator, PaymentMethod, Price, RecurringSettings, Result, ResultInfo, SubscriptionItem, SubscriptionRetryConfig, TaxBreakdown, TaxCalculatedCustomerDetails, TaxCalculatedLineItem, TaxCalculatedShipFromDetails, TaxCalculatedShippingCost, TaxHeadOffice, TaxJurisdiction, Tier } from '../share.js';
+import type { Amount, Applicability, AutomaticTax, BillingDiscount, BillingSubscriptionPriceItem, BillingTrialSettings, CreditGrant, CreditNoteItem, InvoicePayment, InvoiceShipping, Meter, MeterAlert, Paginator, PaymentMethod, Price, RecurringSettings, ResultInfo, SubscriptionItem, SubscriptionRetryConfig, TaxBreakdown, TaxCalculatedCustomerDetails, TaxCalculatedLineItem, TaxCalculatedShipFromDetails, TaxCalculatedShippingCost, TaxHeadOffice, TaxJurisdiction, Tier } from '../share.js';
 import type * as BillingSubscriptionCancelModels from '../model/billingsubscriptioncancel.js';
 import type * as BillingSubscriptionCreateModels from '../model/billingsubscriptioncreate.js';
 import type * as BillingSubscriptionInquireDetailsModels from '../model/billingsubscriptioninquiredetails.js';
@@ -11,22 +11,77 @@ import type * as BillingSubscriptionUpdateModels from '../model/billingsubscript
 import type * as CouponCreateModels from '../model/couponcreate.js';
 import type * as CouponInquireDetailsModels from '../model/couponinquiredetails.js';
 import type * as CouponInquireListModels from '../model/couponinquirelist.js';
+import type * as CreditGrantCreateModels from '../model/creditgrantcreate.js';
+import type * as CreditGrantInquireDetailsModels from '../model/creditgrantinquiredetails.js';
+import type * as CreditGrantInquireListModels from '../model/creditgrantinquirelist.js';
+import type * as CreditGrantUpdateExpiryModels from '../model/creditgrantupdateexpiry.js';
+import type * as CreditGrantVoidModels from '../model/creditgrantvoid.js';
 import type * as CreditNoteCreateModels from '../model/creditnotecreate.js';
+import type * as CreditNoteInquireDetailsModels from '../model/creditnoteinquiredetails.js';
 import type * as CreditNoteInquireListModels from '../model/creditnoteinquirelist.js';
+import type * as CreditNoteVoidModels from '../model/creditnotevoid.js';
+import type * as CustomerCreateModels from '../model/customercreate.js';
+import type * as CustomerCreatePortalLinkModels from '../model/customercreateportallink.js';
+import type * as CustomerDeleteModels from '../model/customerdelete.js';
+import type * as CustomerInquireDetailsModels from '../model/customerinquiredetails.js';
 import type * as CustomerInquireListModels from '../model/customerinquirelist.js';
+import type * as CustomerUpdateModels from '../model/customerupdate.js';
+import type * as InvoiceConfirmPaymentModels from '../model/invoiceconfirmpayment.js';
 import type * as InvoiceCreateModels from '../model/invoicecreate.js';
+import type * as InvoiceCreateViewLinkModels from '../model/invoicecreateviewlink.js';
+import type * as InvoiceExportModels from '../model/invoiceexport.js';
+import type * as InvoiceFinalizeModels from '../model/invoicefinalize.js';
 import type * as InvoiceInquireDetailsModels from '../model/invoiceinquiredetails.js';
 import type * as InvoiceInquireListModels from '../model/invoiceinquirelist.js';
+import type * as InvoiceMarkUncollectibleModels from '../model/invoicemarkuncollectible.js';
+import type * as InvoiceReviseModels from '../model/invoicerevise.js';
+import type * as InvoiceSendModels from '../model/invoicesend.js';
 import type * as InvoiceUpdateModels from '../model/invoiceupdate.js';
+import type * as InvoiceVoidModels from '../model/invoicevoid.js';
+import type * as MeterActivateAlertModels from '../model/meteractivatealert.js';
+import type * as MeterArchiveAlertModels from '../model/meterarchivealert.js';
+import type * as MeterCreateModels from '../model/metercreate.js';
+import type * as MeterCreateAlertModels from '../model/metercreatealert.js';
+import type * as MeterCreateSessionModels from '../model/metercreatesession.js';
+import type * as MeterDeactivateAlertModels from '../model/meterdeactivatealert.js';
+import type * as MeterEventAdjustmentCreateModels from '../model/metereventadjustmentcreate.js';
+import type * as MeterEventCreateModels from '../model/metereventcreate.js';
+import type * as MeterEventSummaryInquireListModels from '../model/metereventsummaryinquirelist.js';
+import type * as MeterInquireAlertDetailModels from '../model/meterinquirealertdetail.js';
+import type * as MeterInquireAlertListModels from '../model/meterinquirealertlist.js';
+import type * as MeterInquireDetailsModels from '../model/meterinquiredetails.js';
+import type * as MeterInquireListModels from '../model/meterinquirelist.js';
+import type * as MeterUpdateModels from '../model/meterupdate.js';
+import type * as PriceCreateModels from '../model/pricecreate.js';
+import type * as PriceInquireDetailsModels from '../model/priceinquiredetails.js';
+import type * as PriceInquireListModels from '../model/priceinquirelist.js';
+import type * as PriceUpdateModels from '../model/priceupdate.js';
+import type * as ProductCreateModels from '../model/productcreate.js';
+import type * as ProductInquireDetailsModels from '../model/productinquiredetails.js';
 import type * as ProductInquireListModels from '../model/productinquirelist.js';
+import type * as ProductUpdateModels from '../model/productupdate.js';
 import type * as PromotionCodeCreateModels from '../model/promotioncodecreate.js';
 import type * as PromotionCodeInquireDetailsModels from '../model/promotioncodeinquiredetails.js';
 import type * as PromotionCodeInquireListModels from '../model/promotioncodeinquirelist.js';
+import type * as PromotionCodeUpdateModels from '../model/promotioncodeupdate.js';
+import type * as ReceiptExportModels from '../model/receiptexport.js';
 import type * as ReceiptInquireDetailsModels from '../model/receiptinquiredetails.js';
 import type * as ReceiptInquireListModels from '../model/receiptinquirelist.js';
+import type * as ReceiptSendModels from '../model/receiptsend.js';
+import type * as SubscriptionSettingsInquireRetrySettingModels from '../model/subscriptionsettingsinquireretrysetting.js';
+import type * as SubscriptionSettingsUpdateRetrySettingModels from '../model/subscriptionsettingsupdateretrysetting.js';
 import type * as TaxCalculateModels from '../model/taxcalculate.js';
+import type * as TaxCancelRegistrationModels from '../model/taxcancelregistration.js';
+import type * as TaxCreateTransactionModels from '../model/taxcreatetransaction.js';
+import type * as TaxInitializeSettingsModels from '../model/taxinitializesettings.js';
+import type * as TaxInquireCalculationModels from '../model/taxinquirecalculation.js';
 import type * as TaxInquireRegistrationListModels from '../model/taxinquireregistrationlist.js';
+import type * as TaxInquireSettingsModels from '../model/taxinquiresettings.js';
 import type * as TaxInquireTransactionListModels from '../model/taxinquiretransactionlist.js';
+import type * as TaxRegisterModels from '../model/taxregister.js';
+import type * as TaxReverseTransactionModels from '../model/taxreversetransaction.js';
+import type * as TaxUpdateRegistrationPeriodModels from '../model/taxupdateregistrationperiod.js';
+import type * as TaxUpdateSettingsModels from '../model/taxupdatesettings.js';
 
 /** Wire-format AlipayBillingSubscriptionCancelRequest; property names match the API JSON. */
 export interface AlipayBillingSubscriptionCancelRequest {
@@ -477,6 +532,30 @@ export interface AlipayInvoiceVoidRequest {
 }
 
 /* Generated from the Antom OpenAPI schema. */
+/** Wire-format AlipayMeterActivateAlertRequest; property names match the API JSON. */
+export interface AlipayMeterActivateAlertRequest {
+    "alertId"?: string;
+}
+
+/* Generated from the Antom OpenAPI schema. */
+/** Wire-format AlipayMeterArchiveAlertRequest; property names match the API JSON. */
+export interface AlipayMeterArchiveAlertRequest {
+    "alertId"?: string;
+}
+
+/* Generated from the Antom OpenAPI schema. */
+/** Wire-format AlipayMeterCreateAlertRequest; property names match the API JSON. */
+export interface AlipayMeterCreateAlertRequest {
+    "alertName"?: string;
+    "alertRequestId"?: string;
+    "customerId"?: string;
+    "customerScope"?: string;
+    "meterId"?: string;
+    "recurrence"?: string;
+    "threshold"?: number;
+}
+
+/* Generated from the Antom OpenAPI schema. */
 /** Wire-format AlipayMeterCreateRequest; property names match the API JSON. */
 export interface AlipayMeterCreateRequest {
     "aggregationMethod": string;
@@ -490,6 +569,64 @@ export interface AlipayMeterCreateRequest {
 /** Wire-format AlipayMeterCreateSessionRequest; property names match the API JSON. */
 export interface AlipayMeterCreateSessionRequest {
     "requestId": string;
+}
+
+/* Generated from the Antom OpenAPI schema. */
+/** Wire-format AlipayMeterDeactivateAlertRequest; property names match the API JSON. */
+export interface AlipayMeterDeactivateAlertRequest {
+    "alertId"?: string;
+}
+
+/** Wire-format AlipayMeterEventAdjustmentCreateRequest; property names match the API JSON. */
+export interface AlipayMeterEventAdjustmentCreateRequest {
+    "cancel"?: MeterEventAdjustmentCreateModels.MeterEventCancel;
+    "customerId"?: string;
+    "eventName"?: string;
+    "requestId"?: string;
+    "type"?: string;
+}
+
+/* Generated from the Antom OpenAPI schema. */
+/** Wire-format AlipayMeterEventCreateRequest; property names match the API JSON. */
+export interface AlipayMeterEventCreateRequest {
+    "eventName"?: string;
+    "eventTimestamp"?: number;
+    "idempotencyKey"?: string;
+    "payload"?: {
+        [key: string]: string;
+    };
+    "usageScenario"?: string;
+}
+
+/* Generated from the Antom OpenAPI schema. */
+/** Wire-format AlipayMeterEventSummaryInquireListRequest; property names match the API JSON. */
+export interface AlipayMeterEventSummaryInquireListRequest {
+    "customerId"?: string;
+    "endDateTime"?: string;
+    "endingBefore"?: string;
+    "limit"?: number;
+    "meterId"?: string;
+    "startDateTime"?: string;
+    "startingAfter"?: string;
+    "valueGroupingWindow"?: string;
+}
+
+/* Generated from the Antom OpenAPI schema. */
+/** Wire-format AlipayMeterInquireAlertDetailRequest; property names match the API JSON. */
+export interface AlipayMeterInquireAlertDetailRequest {
+    "alertId"?: string;
+}
+
+/* Generated from the Antom OpenAPI schema. */
+/** Wire-format AlipayMeterInquireAlertListRequest; property names match the API JSON. */
+export interface AlipayMeterInquireAlertListRequest {
+    "alertType"?: string;
+    "currentPage"?: number;
+    "lastTriggeredEndTime"?: string;
+    "lastTriggeredStartTime"?: string;
+    "meterId"?: string;
+    "pageSize"?: number;
+    "status"?: string;
 }
 
 /* Generated from the Antom OpenAPI schema. */
@@ -827,7 +964,7 @@ export interface AlipayBillingSubscriptionCreateResponse {
     "description"?: string;
     "discounts"?: Array<BillingDiscount>;
     "invoiceId"?: string;
-    "result": Result;
+    "result": BillingSubscriptionCreateModels.Result;
     "status"?: string;
     "subscriptionId"?: string;
     "subscriptionItems"?: Array<SubscriptionItem>;
@@ -952,13 +1089,13 @@ export interface AlipayCouponUpdateResponse {
 /** Wire-format AlipayCreditGrantCreateResponse; property names match the API JSON. */
 export interface AlipayCreditGrantCreateResponse {
     "creditGrant"?: CreditGrant;
-    "result": Result;
+    "result": CreditGrantCreateModels.Result;
 }
 
 /** Wire-format AlipayCreditGrantInquireDetailsResponse; property names match the API JSON. */
 export interface AlipayCreditGrantInquireDetailsResponse {
     "creditGrant"?: CreditGrant;
-    "result": Result;
+    "result": CreditGrantInquireDetailsModels.Result;
 }
 
 /** Wire-format AlipayCreditGrantInquireListResponse; property names match the API JSON. */
@@ -966,20 +1103,20 @@ export interface AlipayCreditGrantInquireListResponse {
     "creditGrants": Array<CreditGrant>;
     "pageNum": number;
     "pageSize": number;
-    "result": Result;
+    "result": CreditGrantInquireListModels.Result;
     "totalCount": number;
 }
 
 /** Wire-format AlipayCreditGrantUpdateExpiryResponse; property names match the API JSON. */
 export interface AlipayCreditGrantUpdateExpiryResponse {
     "creditGrant"?: CreditGrant;
-    "result": Result;
+    "result": CreditGrantUpdateExpiryModels.Result;
 }
 
 /** Wire-format AlipayCreditGrantVoidResponse; property names match the API JSON. */
 export interface AlipayCreditGrantVoidResponse {
     "creditGrant"?: CreditGrant;
-    "result": Result;
+    "result": CreditGrantVoidModels.Result;
 }
 
 /** Wire-format AlipayCreditNoteCreateResponse; property names match the API JSON. */
@@ -1000,7 +1137,7 @@ export interface AlipayCreditNoteCreateResponse {
     "refundId"?: string;
     "refundStatus"?: string;
     "refundedAt"?: string;
-    "result": Result;
+    "result": CreditNoteCreateModels.Result;
     "status"?: string;
     "totalAmount"?: Amount;
     "type"?: string;
@@ -1024,7 +1161,7 @@ export interface AlipayCreditNoteInquireDetailsResponse {
     "refundId"?: string;
     "refundStatus"?: string;
     "refundedAt"?: string;
-    "result": Result;
+    "result": CreditNoteInquireDetailsModels.Result;
     "status"?: string;
     "totalAmount"?: Amount;
     "type"?: string;
@@ -1035,14 +1172,14 @@ export interface AlipayCreditNoteInquireDetailsResponse {
 export interface AlipayCreditNoteInquireListResponse {
     "hasMore": boolean;
     "list"?: Array<CreditNoteInquireListModels.CreditNoteSummary>;
-    "result": Result;
+    "result": CreditNoteInquireListModels.Result;
     "totalCount"?: number;
 }
 
 /** Wire-format AlipayCreditNoteVoidResponse; property names match the API JSON. */
 export interface AlipayCreditNoteVoidResponse {
     "creditNoteId"?: string;
-    "result": Result;
+    "result": CreditNoteVoidModels.Result;
     "status"?: string;
     "voidedAt"?: string;
 }
@@ -1051,7 +1188,7 @@ export interface AlipayCreditNoteVoidResponse {
 export interface AlipayCustomerCreatePortalLinkResponse {
     "expiresAt"?: string;
     "portalUrl"?: string;
-    "result": Result;
+    "result": CustomerCreatePortalLinkModels.Result;
     "sendStatus"?: string;
     "token"?: string;
 }
@@ -1061,14 +1198,14 @@ export interface AlipayCustomerCreateResponse {
     "customerId"?: string;
     "customerRequestId"?: string;
     "email"?: string;
-    "result": Result;
+    "result": CustomerCreateModels.Result;
     "status"?: string;
 }
 
 /** Wire-format AlipayCustomerDeleteResponse; property names match the API JSON. */
 export interface AlipayCustomerDeleteResponse {
     "customerId"?: string;
-    "result": Result;
+    "result": CustomerDeleteModels.Result;
     "status"?: string;
 }
 
@@ -1092,7 +1229,7 @@ export interface AlipayCustomerInquireDetailsResponse {
     "metadata"?: string;
     "preferredLocales"?: Array<string>;
     "referenceCustomerId"?: string;
-    "result": Result;
+    "result": CustomerInquireDetailsModels.Result;
     "shippingAddress"?: string;
     "shippingAddressDetail"?: string;
     "shippingCity"?: string;
@@ -1112,14 +1249,14 @@ export interface AlipayCustomerInquireListResponse {
     "hasMore"?: boolean;
     "nextCursor"?: string;
     "previousCursor"?: string;
-    "result": Result;
+    "result": CustomerInquireListModels.Result;
     "total"?: number;
 }
 
 /** Wire-format AlipayCustomerUpdateResponse; property names match the API JSON. */
 export interface AlipayCustomerUpdateResponse {
     "customerId"?: string;
-    "result": Result;
+    "result": CustomerUpdateModels.Result;
     "status"?: string;
 }
 
@@ -1129,7 +1266,7 @@ export interface AlipayInvoiceConfirmPaymentResponse {
     "invoiceNote"?: string;
     "paidAt"?: string;
     "receiptId"?: string;
-    "result": Result;
+    "result": InvoiceConfirmPaymentModels.Result;
     "sendStatus"?: string;
     "status"?: string;
 }
@@ -1139,7 +1276,7 @@ export interface AlipayInvoiceCreateResponse {
     "hostedInvoiceUrl"?: string;
     "invoiceId"?: string;
     "invoiceRequestId"?: string;
-    "result": Result;
+    "result": InvoiceCreateModels.Result;
     "sendStatus"?: string;
     "status"?: string;
 }
@@ -1147,7 +1284,7 @@ export interface AlipayInvoiceCreateResponse {
 /** Wire-format AlipayInvoiceCreateViewLinkResponse; property names match the API JSON. */
 export interface AlipayInvoiceCreateViewLinkResponse {
     "expiresAt"?: string;
-    "result": Result;
+    "result": InvoiceCreateViewLinkModels.Result;
     "token"?: string;
     "viewUrl"?: string;
 }
@@ -1160,7 +1297,7 @@ export interface AlipayInvoiceExportResponse {
     "fileSize"?: number;
     "fileUrl"?: string;
     "mode"?: string;
-    "result": Result;
+    "result": InvoiceExportModels.Result;
 }
 
 /** Wire-format AlipayInvoiceFinalizeResponse; property names match the API JSON. */
@@ -1169,7 +1306,7 @@ export interface AlipayInvoiceFinalizeResponse {
     "hostedInvoiceUrl"?: string;
     "invoiceId"?: string;
     "invoiceNote"?: string;
-    "result": Result;
+    "result": InvoiceFinalizeModels.Result;
     "sendStatus"?: string;
     "status"?: string;
 }
@@ -1206,7 +1343,7 @@ export interface AlipayInvoiceInquireDetailsResponse {
     "prePaymentCreditNotesAmount"?: Amount;
     "reason"?: string;
     "remainAmount"?: Amount;
-    "result": Result;
+    "result": InvoiceInquireDetailsModels.Result;
     "shipping"?: InvoiceShipping;
     "status"?: string;
     "subscriptionId"?: string;
@@ -1222,7 +1359,7 @@ export interface AlipayInvoiceInquireListResponse {
     "invoices"?: Array<InvoiceInquireListModels.Invoice>;
     "nextCursor"?: string;
     "previousCursor"?: string;
-    "result": Result;
+    "result": InvoiceInquireListModels.Result;
     "total"?: string;
 }
 
@@ -1231,14 +1368,14 @@ export interface AlipayInvoiceMarkUncollectibleResponse {
     "invoiceId"?: string;
     "invoiceNote"?: string;
     "markedUncollectibleAt"?: string;
-    "result": Result;
+    "result": InvoiceMarkUncollectibleModels.Result;
     "status"?: string;
 }
 
 /** Wire-format AlipayInvoiceReviseResponse; property names match the API JSON. */
 export interface AlipayInvoiceReviseResponse {
     "newInvoiceId"?: string;
-    "result": Result;
+    "result": InvoiceReviseModels.Result;
     "voidedInvoiceId"?: string;
 }
 
@@ -1246,7 +1383,7 @@ export interface AlipayInvoiceReviseResponse {
 export interface AlipayInvoiceSendResponse {
     "hostedInvoiceUrl"?: string;
     "invoiceId"?: string;
-    "result": Result;
+    "result": InvoiceSendModels.Result;
     "sendStatus"?: string;
 }
 
@@ -1254,7 +1391,7 @@ export interface AlipayInvoiceSendResponse {
 export interface AlipayInvoiceUpdateResponse {
     "invoiceId"?: string;
     "previousInvoiceId"?: string;
-    "result": Result;
+    "result": InvoiceUpdateModels.Result;
     "status"?: string;
 }
 
@@ -1262,28 +1399,97 @@ export interface AlipayInvoiceUpdateResponse {
 export interface AlipayInvoiceVoidResponse {
     "invoiceId"?: string;
     "invoiceNote"?: string;
-    "result": Result;
+    "result": InvoiceVoidModels.Result;
     "status"?: string;
     "voidedAt"?: string;
+}
+
+/** Wire-format AlipayMeterActivateAlertResponse; property names match the API JSON. */
+export interface AlipayMeterActivateAlertResponse {
+    "alertId"?: string;
+    "result"?: MeterActivateAlertModels.Result;
+    "status"?: string;
+}
+
+/** Wire-format AlipayMeterArchiveAlertResponse; property names match the API JSON. */
+export interface AlipayMeterArchiveAlertResponse {
+    "alertId"?: string;
+    "result"?: MeterArchiveAlertModels.Result;
+    "status"?: string;
+}
+
+/** Wire-format AlipayMeterCreateAlertResponse; property names match the API JSON. */
+export interface AlipayMeterCreateAlertResponse {
+    "alert"?: MeterAlert;
+    "alertId"?: string;
+    "result"?: MeterCreateAlertModels.Result;
 }
 
 /** Wire-format AlipayMeterCreateResponse; property names match the API JSON. */
 export interface AlipayMeterCreateResponse {
     "meter"?: Meter;
-    "result": Result;
+    "result": MeterCreateModels.Result;
 }
 
 /** Wire-format AlipayMeterCreateSessionResponse; property names match the API JSON. */
 export interface AlipayMeterCreateSessionResponse {
-    "result": Result;
+    "result": MeterCreateSessionModels.Result;
     "sessionExpiryTime"?: string;
     "sessionId"?: string;
+}
+
+/** Wire-format AlipayMeterDeactivateAlertResponse; property names match the API JSON. */
+export interface AlipayMeterDeactivateAlertResponse {
+    "alertId"?: string;
+    "result"?: MeterDeactivateAlertModels.Result;
+    "status"?: string;
+}
+
+/** Wire-format AlipayMeterEventAdjustmentCreateResponse; property names match the API JSON. */
+export interface AlipayMeterEventAdjustmentCreateResponse {
+    "adjustmentId"?: string;
+    "cancel"?: MeterEventAdjustmentCreateModels.MeterEventCancel;
+    "createdTime"?: string;
+    "customerId"?: string;
+    "eventName"?: string;
+    "invoiceIds"?: Array<string>;
+    "invoiceItems"?: Array<MeterEventAdjustmentCreateModels.MeterAdjustmentInvoiceItem>;
+    "result"?: MeterEventAdjustmentCreateModels.Result;
+    "status"?: string;
+    "type"?: string;
+}
+
+/** Wire-format AlipayMeterEventCreateResponse; property names match the API JSON. */
+export interface AlipayMeterEventCreateResponse {
+    "meterEvent"?: MeterEventCreateModels.MeterEventReceipt;
+    "result"?: MeterEventCreateModels.Result;
+    "retryAfter"?: number;
+}
+
+/** Wire-format AlipayMeterEventSummaryInquireListResponse; property names match the API JSON. */
+export interface AlipayMeterEventSummaryInquireListResponse {
+    "hasMore"?: boolean;
+    "meterEventSummaries"?: Array<MeterEventSummaryInquireListModels.MeterEventSummary>;
+    "result"?: MeterEventSummaryInquireListModels.Result;
+}
+
+/** Wire-format AlipayMeterInquireAlertDetailResponse; property names match the API JSON. */
+export interface AlipayMeterInquireAlertDetailResponse {
+    "alert"?: MeterAlert;
+    "result"?: MeterInquireAlertDetailModels.Result;
+}
+
+/** Wire-format AlipayMeterInquireAlertListResponse; property names match the API JSON. */
+export interface AlipayMeterInquireAlertListResponse {
+    "alerts"?: Array<MeterAlert>;
+    "paginator"?: MeterInquireAlertListModels.MeterAlertPaginator;
+    "result"?: MeterInquireAlertListModels.Result;
 }
 
 /** Wire-format AlipayMeterInquireDetailsResponse; property names match the API JSON. */
 export interface AlipayMeterInquireDetailsResponse {
     "meter"?: Meter;
-    "result": Result;
+    "result": MeterInquireDetailsModels.Result;
 }
 
 /** Wire-format AlipayMeterInquireListResponse; property names match the API JSON. */
@@ -1291,14 +1497,14 @@ export interface AlipayMeterInquireListResponse {
     "meters": Array<Meter>;
     "pageNum": number;
     "pageSize": number;
-    "result": Result;
+    "result": MeterInquireListModels.Result;
     "totalCount": number;
 }
 
 /** Wire-format AlipayMeterUpdateResponse; property names match the API JSON. */
 export interface AlipayMeterUpdateResponse {
     "meter"?: Meter;
-    "result": Result;
+    "result": MeterUpdateModels.Result;
 }
 
 /** Wire-format AlipayPriceCreateResponse; property names match the API JSON. */
@@ -1317,7 +1523,7 @@ export interface AlipayPriceCreateResponse {
     "pricingModel"?: string;
     "productId"?: string;
     "recurring"?: RecurringSettings;
-    "result": Result;
+    "result": PriceCreateModels.Result;
     "tiers"?: Array<Tier>;
     "tiersMode"?: string;
     "unitAmount"?: Amount;
@@ -1342,7 +1548,7 @@ export interface AlipayPriceInquireDetailsResponse {
     "pricingModel"?: string;
     "productId"?: string;
     "recurring"?: RecurringSettings;
-    "result": Result;
+    "result": PriceInquireDetailsModels.Result;
     "tiers"?: Array<Tier>;
     "tiersMode"?: string;
     "unitAmount"?: Amount;
@@ -1355,7 +1561,7 @@ export interface AlipayPriceInquireDetailsResponse {
 export interface AlipayPriceInquireListResponse {
     "hasMore"?: boolean;
     "prices"?: Array<Price>;
-    "result": Result;
+    "result": PriceInquireListModels.Result;
     "total"?: number;
 }
 
@@ -1375,7 +1581,7 @@ export interface AlipayPriceUpdateResponse {
     "pricingModel"?: string;
     "productId"?: string;
     "recurring"?: RecurringSettings;
-    "result": Result;
+    "result": PriceUpdateModels.Result;
     "tiers"?: Array<Tier>;
     "tiersMode"?: string;
     "unitAmount"?: Amount;
@@ -1397,7 +1603,7 @@ export interface AlipayProductCreateResponse {
     "name"?: string;
     "productId"?: string;
     "productRequestId"?: string;
-    "result": Result;
+    "result": ProductCreateModels.Result;
     "type"?: string;
     "unitLabel"?: string;
     "updatedAt"?: string;
@@ -1417,7 +1623,7 @@ export interface AlipayProductInquireDetailsResponse {
     "prices"?: Array<Price>;
     "productId"?: string;
     "productRequestId"?: string;
-    "result": Result;
+    "result": ProductInquireDetailsModels.Result;
     "type"?: string;
     "unitLabel"?: string;
     "updatedAt"?: string;
@@ -1427,7 +1633,7 @@ export interface AlipayProductInquireDetailsResponse {
 export interface AlipayProductInquireListResponse {
     "hasMore"?: boolean;
     "products"?: Array<ProductInquireListModels.Product>;
-    "result": Result;
+    "result": ProductInquireListModels.Result;
     "total"?: number;
 }
 
@@ -1442,7 +1648,7 @@ export interface AlipayProductUpdateResponse {
     "name"?: string;
     "productId"?: string;
     "productRequestId"?: string;
-    "result": Result;
+    "result": ProductUpdateModels.Result;
     "type"?: string;
     "unitLabel"?: string;
     "updatedAt"?: string;
@@ -1452,7 +1658,7 @@ export interface AlipayProductUpdateResponse {
 export interface AlipayPromotionCodeCreateResponse {
     "code"?: string;
     "promotionCodeId"?: string;
-    "result": Result;
+    "result": PromotionCodeCreateModels.Result;
     "status"?: string;
 }
 
@@ -1470,7 +1676,7 @@ export interface AlipayPromotionCodeInquireDetailsResponse {
     "promotionCodeId"?: string;
     "promotionCodeRequestId"?: string;
     "redeemedCount"?: number;
-    "result": Result;
+    "result": PromotionCodeInquireDetailsModels.Result;
     "status"?: string;
 }
 
@@ -1480,14 +1686,14 @@ export interface AlipayPromotionCodeInquireListResponse {
     "nextCursor"?: string;
     "previousCursor"?: string;
     "promotionCodes"?: Array<PromotionCodeInquireListModels.PromotionCodeInfo>;
-    "result": Result;
+    "result": PromotionCodeInquireListModels.Result;
     "total"?: number;
 }
 
 /** Wire-format AlipayPromotionCodeUpdateResponse; property names match the API JSON. */
 export interface AlipayPromotionCodeUpdateResponse {
     "promotionCodeId"?: string;
-    "result": Result;
+    "result": PromotionCodeUpdateModels.Result;
     "status"?: string;
 }
 
@@ -1499,7 +1705,7 @@ export interface AlipayReceiptExportResponse {
     "fileSize"?: number;
     "fileUrl"?: string;
     "mode"?: string;
-    "result": Result;
+    "result": ReceiptExportModels.Result;
 }
 
 /** Wire-format AlipayReceiptInquireDetailsResponse; property names match the API JSON. */
@@ -1539,7 +1745,7 @@ export interface AlipayReceiptInquireDetailsResponse {
     "refundId"?: string;
     "refundedAmount"?: Amount;
     "remainingAmount"?: Amount;
-    "result": Result;
+    "result": ReceiptInquireDetailsModels.Result;
     "settlementAmount"?: Amount;
     "shippingFeeAmount"?: Amount;
     "status"?: string;
@@ -1555,7 +1761,7 @@ export interface AlipayReceiptInquireListResponse {
     "nextCursor"?: string;
     "previousCursor"?: string;
     "receipts"?: Array<ReceiptInquireListModels.Receipt>;
-    "result": Result;
+    "result": ReceiptInquireListModels.Result;
     "total"?: number;
 }
 
@@ -1563,20 +1769,20 @@ export interface AlipayReceiptInquireListResponse {
 export interface AlipayReceiptSendResponse {
     "hostedReceiptUrl"?: string;
     "receiptId"?: string;
-    "result": Result;
+    "result": ReceiptSendModels.Result;
     "sendStatus"?: string;
 }
 
 /** Wire-format AlipaySubscriptionSettingsInquireRetrySettingResponse; property names match the API JSON. */
 export interface AlipaySubscriptionSettingsInquireRetrySettingResponse {
-    "result"?: Result;
+    "result"?: SubscriptionSettingsInquireRetrySettingModels.Result;
     "settings"?: SubscriptionRetryConfig;
     "updateTime"?: string;
 }
 
 /** Wire-format AlipaySubscriptionSettingsUpdateRetrySettingResponse; property names match the API JSON. */
 export interface AlipaySubscriptionSettingsUpdateRetrySettingResponse {
-    "result"?: Result;
+    "result"?: SubscriptionSettingsUpdateRetrySettingModels.Result;
     "settings"?: SubscriptionRetryConfig;
     "updateTime"?: string;
 }
@@ -1588,7 +1794,7 @@ export interface AlipayTaxCalculateResponse {
     "expireAt"?: string;
     "inclusiveTaxAmount"?: Amount;
     "lineItems"?: Array<TaxCalculatedLineItem>;
-    "result": Result;
+    "result": TaxCalculateModels.Result;
     "shipFromDetails"?: TaxCalculatedShipFromDetails;
     "shippingCost"?: TaxCalculatedShippingCost;
     "taxBreakdown"?: Array<TaxBreakdown>;
@@ -1603,7 +1809,7 @@ export interface AlipayTaxCancelRegistrationResponse {
     "expireAt"?: string;
     "jurisdiction"?: TaxJurisdiction;
     "registrationType"?: string;
-    "result": Result;
+    "result": TaxCancelRegistrationModels.Result;
     "status"?: string;
     "taxId"?: string;
     "taxRegistrationId"?: string;
@@ -1614,7 +1820,7 @@ export interface AlipayTaxCancelRegistrationResponse {
 export interface AlipayTaxCreateTransactionResponse {
     "collectionId"?: string;
     "confirmedTime"?: string;
-    "result"?: Result;
+    "result"?: TaxCreateTransactionModels.Result;
     "taxCalculationId"?: string;
 }
 
@@ -1623,7 +1829,7 @@ export interface AlipayTaxInitializeSettingsResponse {
     "defaultTaxBehavior"?: string;
     "defaultTaxCode"?: string;
     "headOffice"?: TaxHeadOffice;
-    "result": Result;
+    "result": TaxInitializeSettingsModels.Result;
     "status"?: string;
 }
 
@@ -1634,7 +1840,7 @@ export interface AlipayTaxInquireCalculationResponse {
     "expireAt"?: string;
     "inclusiveTaxAmount"?: Amount;
     "lineItems"?: Array<TaxCalculatedLineItem>;
-    "result": Result;
+    "result": TaxInquireCalculationModels.Result;
     "shipFromDetails"?: TaxCalculatedShipFromDetails;
     "shippingCost"?: TaxCalculatedShippingCost;
     "taxBreakdown"?: Array<TaxBreakdown>;
@@ -1647,7 +1853,7 @@ export interface AlipayTaxInquireCalculationResponse {
 export interface AlipayTaxInquireRegistrationListResponse {
     "paginator"?: Paginator;
     "registrations"?: Array<TaxInquireRegistrationListModels.TaxRegistration>;
-    "result": Result;
+    "result": TaxInquireRegistrationListModels.Result;
 }
 
 /** Wire-format AlipayTaxInquireSettingsResponse; property names match the API JSON. */
@@ -1655,14 +1861,14 @@ export interface AlipayTaxInquireSettingsResponse {
     "defaultTaxBehavior"?: string;
     "defaultTaxCode"?: string;
     "headOffice"?: TaxHeadOffice;
-    "result": Result;
+    "result": TaxInquireSettingsModels.Result;
     "status"?: string;
 }
 
 /** Wire-format AlipayTaxInquireTransactionListResponse; property names match the API JSON. */
 export interface AlipayTaxInquireTransactionListResponse {
     "paginator"?: Paginator;
-    "result": Result;
+    "result": TaxInquireTransactionListModels.Result;
     "transactions"?: Array<TaxInquireTransactionListModels.TaxTransaction>;
 }
 
@@ -1672,7 +1878,7 @@ export interface AlipayTaxRegisterResponse {
     "expireAt"?: string;
     "jurisdiction"?: TaxJurisdiction;
     "registrationType"?: string;
-    "result": Result;
+    "result": TaxRegisterModels.Result;
     "status"?: string;
     "taxId"?: string;
     "taxRegistrationId"?: string;
@@ -1686,7 +1892,7 @@ export interface AlipayTaxReverseTransactionResponse {
     "refundRequestId"?: string;
     "refundedAmount"?: Amount;
     "refundedTaxAmount"?: Amount;
-    "result"?: Result;
+    "result"?: TaxReverseTransactionModels.Result;
     "taxCalculationId"?: string;
 }
 
@@ -1696,7 +1902,7 @@ export interface AlipayTaxUpdateRegistrationPeriodResponse {
     "expireAt"?: string;
     "jurisdiction"?: TaxJurisdiction;
     "registrationType"?: string;
-    "result": Result;
+    "result": TaxUpdateRegistrationPeriodModels.Result;
     "status"?: string;
     "taxId"?: string;
     "taxRegistrationId"?: string;
@@ -1708,7 +1914,7 @@ export interface AlipayTaxUpdateSettingsResponse {
     "defaultTaxBehavior"?: string;
     "defaultTaxCode"?: string;
     "headOffice"?: TaxHeadOffice;
-    "result": Result;
+    "result": TaxUpdateSettingsModels.Result;
     "status"?: string;
 }
 
@@ -1823,11 +2029,38 @@ export const invoiceUpdate = /*#__PURE__*/ defineOperation<AlipayInvoiceUpdateRe
 /** Typed InvoiceVoid operation for the signed Antom client. */
 export const invoiceVoid = /*#__PURE__*/ defineOperation<AlipayInvoiceVoidRequest, AlipayInvoiceVoidResponse>("/ams/api/v1/billing/invoice/void");
 
+/** Typed MeterActivateAlert operation for the signed Antom client. */
+export const meterActivateAlert = /*#__PURE__*/ defineOperation<AlipayMeterActivateAlertRequest, AlipayMeterActivateAlertResponse>("/ams/api/v1/meter/activateAlert");
+
+/** Typed MeterArchiveAlert operation for the signed Antom client. */
+export const meterArchiveAlert = /*#__PURE__*/ defineOperation<AlipayMeterArchiveAlertRequest, AlipayMeterArchiveAlertResponse>("/ams/api/v1/meter/archiveAlert");
+
 /** Typed MeterCreate operation for the signed Antom client. */
 export const meterCreate = /*#__PURE__*/ defineOperation<AlipayMeterCreateRequest, AlipayMeterCreateResponse>("/ams/api/v1/meter/create");
 
+/** Typed MeterCreateAlert operation for the signed Antom client. */
+export const meterCreateAlert = /*#__PURE__*/ defineOperation<AlipayMeterCreateAlertRequest, AlipayMeterCreateAlertResponse>("/ams/api/v1/meter/createAlert");
+
 /** Typed MeterCreateSession operation for the signed Antom client. */
 export const meterCreateSession = /*#__PURE__*/ defineOperation<AlipayMeterCreateSessionRequest, AlipayMeterCreateSessionResponse>("/ams/api/v1/meter/createSession");
+
+/** Typed MeterDeactivateAlert operation for the signed Antom client. */
+export const meterDeactivateAlert = /*#__PURE__*/ defineOperation<AlipayMeterDeactivateAlertRequest, AlipayMeterDeactivateAlertResponse>("/ams/api/v1/meter/deactivateAlert");
+
+/** Typed MeterEventAdjustmentCreate operation for the signed Antom client. */
+export const meterEventAdjustmentCreate = /*#__PURE__*/ defineOperation<AlipayMeterEventAdjustmentCreateRequest, AlipayMeterEventAdjustmentCreateResponse>("/ams/api/v1/meter/eventAdjustment/create");
+
+/** Typed MeterEventCreate operation for the signed Antom client. */
+export const meterEventCreate = /*#__PURE__*/ defineOperation<AlipayMeterEventCreateRequest, AlipayMeterEventCreateResponse>("/ams/api/v1/meter/event/create");
+
+/** Typed MeterEventSummaryInquireList operation for the signed Antom client. */
+export const meterEventSummaryInquireList = /*#__PURE__*/ defineOperation<AlipayMeterEventSummaryInquireListRequest, AlipayMeterEventSummaryInquireListResponse>("/ams/api/v1/meter/eventSummary/inquireList");
+
+/** Typed MeterInquireAlertDetail operation for the signed Antom client. */
+export const meterInquireAlertDetail = /*#__PURE__*/ defineOperation<AlipayMeterInquireAlertDetailRequest, AlipayMeterInquireAlertDetailResponse>("/ams/api/v1/meter/inquireAlertDetail");
+
+/** Typed MeterInquireAlertList operation for the signed Antom client. */
+export const meterInquireAlertList = /*#__PURE__*/ defineOperation<AlipayMeterInquireAlertListRequest, AlipayMeterInquireAlertListResponse>("/ams/api/v1/meter/inquireAlertList");
 
 /** Typed MeterInquireDetails operation for the signed Antom client. */
 export const meterInquireDetails = /*#__PURE__*/ defineOperation<AlipayMeterInquireDetailsRequest, AlipayMeterInquireDetailsResponse>("/ams/api/v1/meter/inquireDetails");
@@ -1957,13 +2190,22 @@ export function createBillingResource(execute: OperationExecutor) {
         invoiceSend: bindOperation(execute, invoiceSend),
         invoiceUpdate: bindOperation(execute, invoiceUpdate),
         invoiceVoid: bindOperation(execute, invoiceVoid),
+        meterActivateAlert: bindOperation(execute, meterActivateAlert),
+        meterArchiveAlert: bindOperation(execute, meterArchiveAlert),
         meterCreate: bindOperation(execute, meterCreate),
+        meterCreateAlert: bindOperation(execute, meterCreateAlert),
         meterCreateSession: bindOperation(execute, meterCreateSession),
         meterCreditGrantCreate: bindOperation(execute, creditGrantCreate),
         meterCreditGrantInquireDetails: bindOperation(execute, creditGrantInquireDetails),
         meterCreditGrantInquireList: bindOperation(execute, creditGrantInquireList),
         meterCreditGrantUpdateExpiry: bindOperation(execute, creditGrantUpdateExpiry),
         meterCreditGrantVoid: bindOperation(execute, creditGrantVoid),
+        meterDeactivateAlert: bindOperation(execute, meterDeactivateAlert),
+        meterEventAdjustmentCreate: bindOperation(execute, meterEventAdjustmentCreate),
+        meterEventCreate: bindOperation(execute, meterEventCreate),
+        meterEventSummaryInquireList: bindOperation(execute, meterEventSummaryInquireList),
+        meterInquireAlertDetail: bindOperation(execute, meterInquireAlertDetail),
+        meterInquireAlertList: bindOperation(execute, meterInquireAlertList),
         meterInquireDetails: bindOperation(execute, meterInquireDetails),
         meterInquireList: bindOperation(execute, meterInquireList),
         meterUpdate: bindOperation(execute, meterUpdate),

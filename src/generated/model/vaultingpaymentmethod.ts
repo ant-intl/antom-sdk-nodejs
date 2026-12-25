@@ -1,5 +1,12 @@
 /* Generated operation-scoped models for vaultingpaymentmethod. */
-import type { CardPaymentMethodDetail, CouponPaymentMethodDetail, DiscountPaymentMethodDetail, ExternalPaymentMethodDetail, PaymentMethodDetailType, Wallet } from '../share.js';
+import type { CardPaymentMethodDetail, CouponPaymentMethodDetail, DiscountPaymentMethodDetail, ExternalPaymentMethodDetail, PaymentMethodDetailType, ResultStatusType, Wallet } from '../share.js';
+
+/** Wire-format Result; property names match the API JSON. */
+export interface Result {
+    "resultCode": string;
+    "resultMessage"?: string;
+    "resultStatus"?: ResultStatusType;
+}
 
 /** Wire-format VaultingRequestPaymentMethodDetail; property names match the API JSON. */
 export interface VaultingRequestPaymentMethodDetail {

@@ -1,5 +1,5 @@
 /* Generated operation-scoped models for authconsult. */
-import type { CodeDetail } from '../share.js';
+import type { CodeDetail, ResultStatusType } from '../share.js';
 
 /** Wire-format AuthCodeForm; property names match the API JSON. */
 export interface AuthCodeForm {
@@ -69,6 +69,13 @@ export interface PeriodRuleParams {
     "period"?: string;
     "periodType"?: string;
     "singleAmount"?: string;
+}
+
+/** Wire-format Result; property names match the API JSON. */
+export interface Result {
+    "resultCode": string;
+    "resultMessage"?: string;
+    "resultStatus"?: ResultStatusType;
 }
 
 /* Generated from the Antom OpenAPI schema. */

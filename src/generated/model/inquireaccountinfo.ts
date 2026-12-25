@@ -1,4 +1,6 @@
 /* Generated operation-scoped models for inquireaccountinfo. */
+import type { ResultStatusType } from '../share.js';
+
 /** Wire-format AgenticBoundPaymentMethod; property names match the API JSON. */
 export interface AgenticBoundPaymentMethod {
     "paymentMethodDetail": AgenticBoundPaymentMethodDetail;
@@ -11,4 +13,11 @@ export interface AgenticBoundPaymentMethod {
 export interface AgenticBoundPaymentMethodDetail {
     "cardBrand"?: string;
     "lastFour"?: string;
+}
+
+/** Wire-format Result; property names match the API JSON. */
+export interface Result {
+    "resultCode": string;
+    "resultMessage"?: string;
+    "resultStatus"?: ResultStatusType;
 }

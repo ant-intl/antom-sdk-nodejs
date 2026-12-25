@@ -1,5 +1,5 @@
 /* Generated operation-scoped models for pay. */
-import type { Amount, AutomaticTax, BillingDiscount, CodeDetail } from '../share.js';
+import type { Amount, AutomaticTax, BillingDiscount, CodeDetail, ResultStatusType } from '../share.js';
 
 /** Wire-format ChallengeActionForm; property names match the API JSON. */
 export interface ChallengeActionForm {
@@ -112,4 +112,11 @@ export interface PayInvoiceCreation {
 export interface PaymentVerificationData {
     "authenticationCode"?: string;
     "verifyRequestId"?: string;
+}
+
+/** Wire-format Result; property names match the API JSON. */
+export interface Result {
+    "resultCode": string;
+    "resultMessage"?: string;
+    "resultStatus"?: ResultStatusType;
 }

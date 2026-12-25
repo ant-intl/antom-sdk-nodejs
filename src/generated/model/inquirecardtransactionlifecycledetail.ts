@@ -1,5 +1,5 @@
 /* Generated operation-scoped models for inquirecardtransactionlifecycledetail. */
-import type { Amount, CardTransactionEvent } from '../share.js';
+import type { Amount, CardTransactionEvent, ResultStatusType } from '../share.js';
 
 /** Wire-format CardTransactionLifecycleDetail; property names match the API JSON. */
 export interface CardTransactionLifecycleDetail {
@@ -17,4 +17,11 @@ export interface CardTransactionLifecycleDetail {
     "totalChargebackAmount"?: Amount;
     "totalRefundAmount"?: Amount;
     "transactionTime": string;
+}
+
+/** Wire-format Result; property names match the API JSON. */
+export interface Result {
+    "resultCode": string;
+    "resultMessage"?: string;
+    "resultStatus"?: ResultStatusType;
 }

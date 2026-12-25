@@ -83,13 +83,22 @@ import { invoiceRevise } from './billing.js';
 import { invoiceSend } from './billing.js';
 import { invoiceUpdate } from './billing.js';
 import { invoiceVoid } from './billing.js';
+import { meterActivateAlert } from './billing.js';
+import { meterArchiveAlert } from './billing.js';
 import { meterCreate } from './billing.js';
+import { meterCreateAlert } from './billing.js';
 import { meterCreateSession } from './billing.js';
 import { creditGrantCreate } from './billing.js';
 import { creditGrantInquireDetails } from './billing.js';
 import { creditGrantInquireList } from './billing.js';
 import { creditGrantUpdateExpiry } from './billing.js';
 import { creditGrantVoid } from './billing.js';
+import { meterDeactivateAlert } from './billing.js';
+import { meterEventAdjustmentCreate } from './billing.js';
+import { meterEventCreate } from './billing.js';
+import { meterEventSummaryInquireList } from './billing.js';
+import { meterInquireAlertDetail } from './billing.js';
+import { meterInquireAlertList } from './billing.js';
 import { meterInquireDetails } from './billing.js';
 import { meterInquireList } from './billing.js';
 import { meterUpdate } from './billing.js';
@@ -234,13 +243,22 @@ export const resourceOperations = /*#__PURE__*/ Object.freeze({
     "billing.invoiceSend": invoiceSend,
     "billing.invoiceUpdate": invoiceUpdate,
     "billing.invoiceVoid": invoiceVoid,
+    "billing.meterActivateAlert": meterActivateAlert,
+    "billing.meterArchiveAlert": meterArchiveAlert,
     "billing.meterCreate": meterCreate,
+    "billing.meterCreateAlert": meterCreateAlert,
     "billing.meterCreateSession": meterCreateSession,
     "billing.meterCreditGrantCreate": creditGrantCreate,
     "billing.meterCreditGrantInquireDetails": creditGrantInquireDetails,
     "billing.meterCreditGrantInquireList": creditGrantInquireList,
     "billing.meterCreditGrantUpdateExpiry": creditGrantUpdateExpiry,
     "billing.meterCreditGrantVoid": creditGrantVoid,
+    "billing.meterDeactivateAlert": meterDeactivateAlert,
+    "billing.meterEventAdjustmentCreate": meterEventAdjustmentCreate,
+    "billing.meterEventCreate": meterEventCreate,
+    "billing.meterEventSummaryInquireList": meterEventSummaryInquireList,
+    "billing.meterInquireAlertDetail": meterInquireAlertDetail,
+    "billing.meterInquireAlertList": meterInquireAlertList,
     "billing.meterInquireDetails": meterInquireDetails,
     "billing.meterInquireList": meterInquireList,
     "billing.meterUpdate": meterUpdate,

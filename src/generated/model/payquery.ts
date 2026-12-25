@@ -1,5 +1,5 @@
 /* Generated operation-scoped models for payquery. */
-import type { AcquirerInfo, Amount, Quote, Result, ThreeDSResult, TransactionStatusType } from '../share.js';
+import type { AcquirerInfo, Amount, Quote, ResultStatusType, ThreeDSResult, TransactionStatusType } from '../share.js';
 
 /** Wire-format CardInfo; property names match the API JSON. */
 export interface CardInfo {
@@ -25,6 +25,13 @@ export interface PopRiskDecisionResultInfo {
     "postRiskDecision"?: string;
     "riskAuthDecision"?: string;
     "riskDecision"?: string;
+}
+
+/** Wire-format Result; property names match the API JSON. */
+export interface Result {
+    "resultCode": string;
+    "resultMessage"?: string;
+    "resultStatus"?: ResultStatusType;
 }
 
 /** Wire-format RetryInfo; property names match the API JSON. */

@@ -1,5 +1,5 @@
 /* Generated operation-scoped models for invoiceinquiredetails. */
-import type { Amount } from '../share.js';
+import type { Amount, ResultStatusType } from '../share.js';
 
 /** Wire-format InvoiceItem; property names match the API JSON. */
 export interface InvoiceItem {
@@ -27,4 +27,11 @@ export interface InvoiceNote {
     "note": string;
     "noteId": string;
     "noteTime": string;
+}
+
+/** Wire-format Result; property names match the API JSON. */
+export interface Result {
+    "resultCode": string;
+    "resultMessage"?: string;
+    "resultStatus"?: ResultStatusType;
 }

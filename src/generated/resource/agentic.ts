@@ -2,8 +2,10 @@
 import { defineOperation } from '../../types.js';
 import type { OperationExecutor } from '../../types.js';
 import { bindOperation } from '../../resources.js';
-import type { AgenticAgentInfo, AgenticMandate, AgenticMandateIntent, AgenticPaymentMethod, Env, Goods, Merchant, Order, Result } from '../share.js';
+import type { AgenticAgentInfo, AgenticMandate, AgenticMandateIntent, AgenticPaymentMethod, Env, Goods, Merchant, Order } from '../share.js';
 import type * as BindPaymentMethodModels from '../model/bindpaymentmethod.js';
+import type * as CreateAuthenticationSessionModels from '../model/createauthenticationsession.js';
+import type * as CreateBindingSessionModels from '../model/createbindingsession.js';
 import type * as InquireAccountInfoModels from '../model/inquireaccountinfo.js';
 import type * as InquirePaymentTokenModels from '../model/inquirepaymenttoken.js';
 
@@ -165,14 +167,14 @@ export interface AlipayBindPaymentMethodResponse {
     "bindingSessionData"?: string;
     "bindingSessionExpiryTime"?: string;
     "normalUrl"?: string;
-    "result"?: Result;
+    "result"?: BindPaymentMethodModels.Result;
 }
 
 /** Wire-format AlipayCreateAuthenticationSessionResponse; property names match the API JSON. */
 export interface AlipayCreateAuthenticationSessionResponse {
     "authenticationSessionExpiryTime"?: string;
     "normalUrl"?: string;
-    "result": Result;
+    "result": CreateAuthenticationSessionModels.Result;
     "sdHash"?: string;
 }
 
@@ -181,19 +183,19 @@ export interface AlipayCreateBindingSessionResponse {
     "bindingSessionData"?: string;
     "bindingSessionExpiryTime"?: string;
     "normalUrl"?: string;
-    "result": Result;
+    "result": CreateBindingSessionModels.Result;
 }
 
 /** Wire-format AlipayInquireAccountInfoResponse; property names match the API JSON. */
 export interface AlipayInquireAccountInfoResponse {
     "paymentMethods"?: Array<InquireAccountInfoModels.AgenticBoundPaymentMethod>;
-    "result": Result;
+    "result": InquireAccountInfoModels.Result;
 }
 
 /** Wire-format AlipayInquirePaymentTokenResponse; property names match the API JSON. */
 export interface AlipayInquirePaymentTokenResponse {
     "paymentToken"?: InquirePaymentTokenModels.AgenticPaymentToken;
-    "result": Result;
+    "result": InquirePaymentTokenModels.Result;
 }
 
 /** Typed BindPaymentMethod operation for the signed Antom client. */
