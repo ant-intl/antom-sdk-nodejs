@@ -28,6 +28,8 @@ export interface MeterUploadEventBody {
   meters: ReadonlyArray<{
     eventName?: string;
     events?: ReadonlyArray<{
+      /** Required by the service for every event. Send SUBSCRIPTION. */
+      usageScenario?: string;
       idempotencyKey?: string;
       eventTimestamp?: number;
       payload?: { value?: string; customerId?: string };
