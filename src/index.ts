@@ -260,4 +260,4 @@ export type {
 } from './generated/index.js';
 // END GENERATED API EXPORTS
 
-export type { Result } from './generated/share.js';
+export type { Result } from './result.js';
