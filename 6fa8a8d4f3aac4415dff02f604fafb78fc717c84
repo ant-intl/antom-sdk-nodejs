@@ -1,0 +1,37 @@
+src/generated/index.ts
+  s_8c49cd90af0d19::t_464deaac11f583 316-319,372
+src/generated/model/pay.ts
+  s_8c49cd90af0d19::t_5231ae5b6216ff 2,20-95
+src/generated/resource/billing.ts
+  s_8c49cd90af0d19::t_69d0605378f87b 5,695-702,1560-1573,1879-1884,1981-1982
+src/generated/resource/index.ts
+  s_8c49cd90af0d19::t_f65e01ac99380e 116-117,266-267
+src/generated/resource/pay.ts
+  s_8c49cd90af0d19::t_5112eedf1ae7b4 233,557,567
+src/generated/share.ts
+  s_8c49cd90af0d19::t_39645756323d90 1155-1170
+src/index.ts
+  s_8c49cd90af0d19::t_d11da0d7d05857 4,67-73,178-185
+src/pay-input.ts
+  s_8c49cd90af0d19::t_5a3332ae42b9de 1-25
+src/types.ts
+  s_8c49cd90af0d19::t_88c04975f031fc 3-9,82-86
+test/snapshots/type-exports.json
+  s_8c49cd90af0d19::t_7053da488e5083 669-673,1169-1173,1474-1493,2649-2658,3221-3255
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6fa8a8d4f3aac4415dff02f604fafb78fc717c84",
+  "prompts": {},
+  "sessions": {
+    "s_8c49cd90af0d19": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2730c-9800-7542-8a72-4bee1e644127",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "什宜 <youhang.you@antgroup.com>"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+src/generated/index.ts
+  s_d3d3450b07fecf::t_92394daf246e1e 124-125,426-429
+src/generated/model/riskaccountdecide.ts
+  s_d3d3450b07fecf::t_d43ff0dda646b2 1-34
+src/generated/model/risksendaccountresult.ts
+  s_d3d3450b07fecf::t_996ebe63a235d4 1-8
+src/generated/resource/index.ts
+  s_d3d3450b07fecf::t_4a3b3aa8639ea6 12,25,182-183,344-345
+src/generated/resource/risk.ts
+  s_d3d3450b07fecf::t_1db995a2036a72 1-50
+src/generated/share.ts
+  s_d3d3450b07fecf::t_99e45aa56017cd 278,715,717-719,740-758
+src/index.ts
+  s_d3d3450b07fecf::t_525a76daf58a92 184-190,249-252
+test/snapshots/type-exports.json
+  s_d3d3450b07fecf::t_5bede4bbc072c2 1504-1523,3099-3108,4766-4790
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "1ac18228121f3b48512de554689c36841496c913",
+  "prompts": {},
+  "sessions": {
+    "s_d3d3450b07fecf": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ba67-fdc1-7882-aad0-9c4228c22378",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "什宜 <youhang.you@antgroup.com>"
+    }
+  }
+}
