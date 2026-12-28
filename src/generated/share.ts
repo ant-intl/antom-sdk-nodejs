@@ -270,14 +270,12 @@ export interface CardPaymentMethodDetail {
     "bin"?: string;
     "brand"?: CardBrand;
     "businessNo"?: string;
-    /** Card BIN: the first six or eight digits, up to eight characters. */
     "cardBin"?: string;
     "cardIssuer"?: string;
     "cardNo"?: string;
     "cardPasswordDigest"?: string;
     "cardToken"?: string;
-    /** Cardholder name. First and last names can be null when only a full name is provided. */
-    "cardholderName"?: Omit<UserName, 'firstName' | 'lastName'> & { firstName?: string | null; lastName?: string | null };
+    "cardholderName"?: UserName;
     "countryIssue"?: string;
     "cpf"?: string;
     "cvv"?: string;
@@ -714,7 +712,11 @@ export interface Merchant {
 
 /** Wire-format MerchantSubscriptionInfo; property names match the API JSON. */
 export interface MerchantSubscriptionInfo {
+    "isAuthorizationAndPay"?: boolean;
     "periodRule"?: PeriodRule;
+    "singleAmount"?: Amount;
+    "totalAmount"?: Amount;
+    "totalPaymentTime"?: number;
 }
 
 /* Generated from the Antom OpenAPI schema. */
@@ -733,6 +735,25 @@ export interface Meter {
     "status": string;
     "updatedDateTime": string;
     "valueKeyOverride": string;
+}
+
+/* Generated from the Antom OpenAPI schema. */
+/** Wire-format MeterAlert; property names match the API JSON. */
+export interface MeterAlert {
+    "alertId"?: string;
+    "alertName"?: string;
+    "alertType"?: string;
+    "createTime"?: string;
+    "customerId"?: string;
+    "customerName"?: string;
+    "customerScope"?: string;
+    "lastTriggerTime"?: string;
+    "meterId"?: string;
+    "meterName"?: string;
+    "recurrence"?: string;
+    "status"?: string;
+    "threshold"?: number;
+    "updateTime"?: string;
 }
 
 /* Generated from the Antom OpenAPI schema. */
@@ -1391,21 +1412,4 @@ export interface Wallet {
     "phoneNo"?: string;
     "token"?: string;
     "tokenExpiryTime"?: string;
-}
-
-export interface MeterAlert {
-    "alertId"?: string;
-    "alertName"?: string;
-    "alertType"?: string;
-    "createTime"?: string;
-    "customerId"?: string;
-    "customerName"?: string;
-    "customerScope"?: string;
-    "lastTriggerTime"?: string;
-    "meterId"?: string;
-    "meterName"?: string;
-    "recurrence"?: string;
-    "status"?: string;
-    "threshold"?: number;
-    "updateTime"?: string;
 }
