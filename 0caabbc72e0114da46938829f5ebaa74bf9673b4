@@ -1,0 +1,19 @@
+src/pay-input.ts
+  s_8c49cd90af0d19::t_1c5164441dfa59 25-29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0caabbc72e0114da46938829f5ebaa74bf9673b4",
+  "prompts": {},
+  "sessions": {
+    "s_8c49cd90af0d19": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2730c-9800-7542-8a72-4bee1e644127",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "什宜 <youhang.you@antgroup.com>"
+    }
+  }
+}
