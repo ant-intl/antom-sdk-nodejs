@@ -714,7 +714,11 @@ export interface Merchant {
 
 /** Wire-format MerchantSubscriptionInfo; property names match the API JSON. */
 export interface MerchantSubscriptionInfo {
+    "isAuthorizationAndPay"?: boolean;
     "periodRule"?: PeriodRule;
+    "singleAmount"?: Amount;
+    "totalAmount"?: Amount;
+    "totalPaymentTime"?: number;
 }
 
 /* Generated from the Antom OpenAPI schema. */

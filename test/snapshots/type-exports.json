@@ -1502,6 +1502,26 @@
       "namespace": false
     },
     {
+      "name": "AlipayRiskAccountDecideRequest",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "AlipayRiskAccountDecideResponse",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "AlipayRiskSendAccountResultRequest",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "AlipayRiskSendAccountResultResponse",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
       "name": "AlipaySdkError",
       "kind": "class",
       "namespace": false
@@ -3075,6 +3095,16 @@
       "name": "ResultStatusType",
       "kind": "type-alias",
       "namespace": false
+    },
+    {
+      "name": "RiskAccountDecideModels",
+      "kind": "namespace",
+      "namespace": true
+    },
+    {
+      "name": "RiskSendAccountResultModels",
+      "kind": "namespace",
+      "namespace": true
     },
     {
       "name": "RuleStatus",
@@ -4730,6 +4760,31 @@
     },
     {
       "path": "RegisterModels.WebSite",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "path": "RiskAccountDecideModels.AccountRiskCustomer",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "path": "RiskAccountDecideModels.AccountRiskEnv",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "path": "RiskAccountDecideModels.AccountRiskSignal",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "path": "RiskAccountDecideModels.Result",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "path": "RiskSendAccountResultModels.Result",
       "kind": "interface",
       "namespace": false
     },

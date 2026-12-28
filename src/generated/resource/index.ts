@@ -9,6 +9,7 @@ import { createDisputeResource } from './dispute.js';
 import { createMarketplaceResource } from './marketplace.js';
 import { createNotificationResource } from './notification.js';
 import { createPayResource } from './pay.js';
+import { createRiskResource } from './risk.js';
 import { createSubscriptionResource } from './subscription.js';
 /** Bind every generated resource to one signed operation executor. */
 export function createResources(execute: OperationExecutor) {
@@ -21,6 +22,7 @@ export function createResources(execute: OperationExecutor) {
         marketplace: createMarketplaceResource(execute),
         notification: createNotificationResource(execute),
         pay: createPayResource(execute),
+        risk: createRiskResource(execute),
         subscription: createSubscriptionResource(execute),
     });
 }
@@ -177,6 +179,8 @@ import { vaultingSession } from './pay.js';
 import { vaultsFetchNonce } from './pay.js';
 import { vaultingQuery } from './pay.js';
 import { vaultingPaymentMethod } from './pay.js';
+import { riskAccountDecide } from './risk.js';
+import { riskSendAccountResult } from './risk.js';
 import { subscriptionCancel } from './subscription.js';
 import { subscriptionChange } from './subscription.js';
 import { subscriptionCreate } from './subscription.js';
@@ -337,6 +341,8 @@ export const resourceOperations = /*#__PURE__*/ Object.freeze({
     "pay.vaultsFetchNonce": vaultsFetchNonce,
     "pay.vaultsInquireVaulting": vaultingQuery,
     "pay.vaultsVaultPaymentMethod": vaultingPaymentMethod,
+    "risk.accountsDecide": riskAccountDecide,
+    "risk.accountsSendAccountResult": riskSendAccountResult,
     "subscription.cancel": subscriptionCancel,
     "subscription.change": subscriptionChange,
     "subscription.create": subscriptionCreate,
