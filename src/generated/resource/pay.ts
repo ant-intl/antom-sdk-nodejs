@@ -3,12 +3,14 @@ import { defineOperation } from '../../types.js';
 import type { OperationExecutor } from '../../types.js';
 import { bindOperation } from '../../resources.js';
 import type { AcquirerInfo, AgreementInfo, Amount, AutomaticTax, Buyer, CreditPayPlan, CustomizedInfo, Env, FundTransferInfo, FundsType, Goods, Merchant, MerchantSubscriptionInfo, Order, PaymentFactor, PaymentMethod, PaymentMethodDetail, PaymentMethodScope, PaymentResultInfo, ProductCodeType, PromotionResult, PspCustomerInfo, Quote, RedirectActionForm, ReleaseType, RuleStatus, SettlementStrategy, Shipping, SplitDetail, SubscriptionInfo, TakeType, TransactionStatusType, Transit } from '../share.js';
+import type * as BatchCreatePaymentSessionModels from '../model/batchcreatepaymentsession.js';
 import type * as CancelRuleModels from '../model/cancelrule.js';
 import type * as CaptureModels from '../model/capture.js';
 import type * as CreateHoldModels from '../model/createhold.js';
 import type * as CreateMandateModels from '../model/createmandate.js';
 import type * as CreateReleaseModels from '../model/createrelease.js';
 import type * as CreateRuleModels from '../model/createrule.js';
+import type * as InquireBatchPaymentModels from '../model/inquirebatchpayment.js';
 import type * as InquireExchangeRateModels from '../model/inquireexchangerate.js';
 import type * as InquireHoldListModels from '../model/inquireholdlist.js';
 import type * as InquirePaymentMethodModels from '../model/inquirepaymentmethod.js';
@@ -29,6 +31,19 @@ import type * as VaultingQueryModels from '../model/vaultingquery.js';
 import type * as VaultingSessionModels from '../model/vaultingsession.js';
 import type * as VaultsFetchNonceModels from '../model/vaultsfetchnonce.js';
 import type * as VerifyAndCompletePaymentModels from '../model/verifyandcompletepayment.js';
+
+/** Wire-format AlipayBatchCreatePaymentSessionRequest; property names match the API JSON. */
+export interface AlipayBatchCreatePaymentSessionRequest {
+    "batchPaymentRequestId"?: string;
+    "env"?: Env;
+    "merchantAccountId"?: string;
+    "orderList"?: Array<BatchCreatePaymentSessionModels.BatchPaymentOrder>;
+    "paymentAmount"?: Amount;
+    "paymentMethod"?: PaymentMethod;
+    "paymentNotifyUrl"?: string;
+    "paymentRedirectUrl"?: string;
+    "productCode"?: string;
+}
 
 /* Generated from the Antom OpenAPI schema. */
 /** Wire-format AlipayCancelRuleRequest; property names match the API JSON. */
@@ -78,6 +93,12 @@ export interface AlipayCreateRuleRequest {
     "releaseType": ReleaseType;
     "retentionTime"?: number;
     "takeType"?: TakeType;
+}
+
+/* Generated from the Antom OpenAPI schema. */
+/** Wire-format AlipayInquireBatchPaymentRequest; property names match the API JSON. */
+export interface AlipayInquireBatchPaymentRequest {
+    "batchPaymentRequestId": string;
 }
 
 /** Wire-format AlipayInquireExchangeRateRequest; property names match the API JSON. */
@@ -344,6 +365,15 @@ export interface AlipayVerifyAndCompletePaymentRequest {
     "verifyRequestId"?: string;
 }
 
+/** Wire-format AlipayBatchCreatePaymentSessionResponse; property names match the API JSON. */
+export interface AlipayBatchCreatePaymentSessionResponse {
+    "normalUrl"?: string;
+    "paymentSessionData"?: string;
+    "paymentSessionExpiryTime"?: string;
+    "paymentSessionId"?: string;
+    "result"?: BatchCreatePaymentSessionModels.Result;
+}
+
 /** Wire-format AlipayCancelRuleResponse; property names match the API JSON. */
 export interface AlipayCancelRuleResponse {
     "createTime"?: string;
@@ -417,6 +447,21 @@ export interface AlipayCreateRuleResponse {
     "ruleStatus"?: RuleStatus;
     "takeType"?: TakeType;
     "updateTime"?: string;
+}
+
+/** Wire-format AlipayInquireBatchPaymentResponse; property names match the API JSON. */
+export interface AlipayInquireBatchPaymentResponse {
+    "authExpirytime"?: string;
+    "batchPaymentRequestId"?: string;
+    "customsDeclarationAmount"?: Amount;
+    "paymentAmount"?: Amount;
+    "paymentCreateTime"?: string;
+    "paymentMethodType"?: string;
+    "paymentResults"?: Array<InquireBatchPaymentModels.AmsInquiryPaymentResult>;
+    "paymentTime"?: string;
+    "pspCustomerInfo"?: PspCustomerInfo;
+    "redirectActionForm"?: RedirectActionForm;
+    "result": InquireBatchPaymentModels.Result;
 }
 
 /** Wire-format AlipayInquireExchangeRateResponse; property names match the API JSON. */
@@ -684,6 +729,9 @@ export interface AlipayVerifyAndCompletePaymentResponse {
     "verifyRequestId"?: string;
 }
 
+/** Typed BatchCreatePaymentSession operation for the signed Antom client. */
+export const batchCreatePaymentSession = /*#__PURE__*/ defineOperation<AlipayBatchCreatePaymentSessionRequest, AlipayBatchCreatePaymentSessionResponse>("/ams/api/v1/payments/batchCreatePaymentSession");
+
 /** Typed CancelRule operation for the signed Antom client. */
 export const cancelRule = /*#__PURE__*/ defineOperation<AlipayCancelRuleRequest, AlipayCancelRuleResponse>("/ams/api/v1/payments/reserve/cancelRule");
 
@@ -701,6 +749,9 @@ export const createRelease = /*#__PURE__*/ defineOperation<AlipayCreateReleaseRe
 
 /** Typed CreateRule operation for the signed Antom client. */
 export const createRule = /*#__PURE__*/ defineOperation<AlipayCreateRuleRequest, AlipayCreateRuleResponse>("/ams/api/v1/payments/reserve/createRule");
+
+/** Typed InquireBatchPayment operation for the signed Antom client. */
+export const inquireBatchPayment = /*#__PURE__*/ defineOperation<AlipayInquireBatchPaymentRequest, AlipayInquireBatchPaymentResponse>("/ams/api/v1/payments/inquireBatchPayment");
 
 /** Typed InquireExchangeRate operation for the signed Antom client. */
 export const inquireExchangeRate = /*#__PURE__*/ defineOperation<AlipayInquireExchangeRateRequest, AlipayInquireExchangeRateResponse>("/ams/api/v1/payments/inquireExchangeRate");
@@ -766,11 +817,13 @@ export const verifyAndCompletePayment = /*#__PURE__*/ defineOperation<AlipayVeri
 export function createPayResource(execute: OperationExecutor) {
     return Object.freeze({
         paymentMethodsInquirePaymentMethod: bindOperation(execute, inquirePaymentMethod),
+        paymentsBatchCreatePaymentSession: bindOperation(execute, batchCreatePaymentSession),
         paymentsCancel: bindOperation(execute, payCancel),
         paymentsCapture: bindOperation(execute, capture),
         paymentsConsult: bindOperation(execute, payConsult),
         paymentsCreateMandate: bindOperation(execute, createMandate),
         paymentsCreatePaymentSession: bindOperation(execute, paymentSession),
+        paymentsInquireBatchPayment: bindOperation(execute, inquireBatchPayment),
         paymentsInquireExchangeRate: bindOperation(execute, inquireExchangeRate),
         paymentsInquiryPayment: bindOperation(execute, payQuery),
         paymentsInquiryRefund: bindOperation(execute, inquiryRefund),

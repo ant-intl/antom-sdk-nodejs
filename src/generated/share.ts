@@ -839,7 +839,7 @@ export interface PaymentMethod {
     "paymentMethodMetaData"?: {
         [key: string]: object;
     };
-    "paymentMethodType": string;
+    "paymentMethodType"?: string;
     "requireIssuerAuthentication"?: boolean;
 }
 

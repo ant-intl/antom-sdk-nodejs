@@ -217,6 +217,16 @@
       "namespace": false
     },
     {
+      "name": "AlipayBatchCreatePaymentSessionRequest",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "AlipayBatchCreatePaymentSessionResponse",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
       "name": "AlipayBillingSubscriptionCancelRequest",
       "kind": "interface",
       "namespace": false
@@ -713,6 +723,16 @@
     },
     {
       "name": "AlipayInquireBalanceResponse",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "AlipayInquireBatchPaymentRequest",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "name": "AlipayInquireBatchPaymentResponse",
       "kind": "interface",
       "namespace": false
     },
@@ -1952,6 +1972,11 @@
       "namespace": false
     },
     {
+      "name": "BatchCreatePaymentSessionModels",
+      "kind": "namespace",
+      "namespace": true
+    },
+    {
       "name": "BillingDiscount",
       "kind": "interface",
       "namespace": false
@@ -2423,6 +2448,11 @@
     },
     {
       "name": "InquireBalanceModels",
+      "kind": "namespace",
+      "namespace": true
+    },
+    {
+      "name": "InquireBatchPaymentModels",
       "kind": "namespace",
       "namespace": true
     },
@@ -3564,6 +3594,16 @@
       "namespace": false
     },
     {
+      "path": "BatchCreatePaymentSessionModels.BatchPaymentOrder",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "path": "BatchCreatePaymentSessionModels.Result",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
       "path": "BillingSubscriptionCancelModels.BillingSubscriptionCancelCancellationDetails",
       "kind": "interface",
       "namespace": false
@@ -3855,6 +3895,21 @@
     },
     {
       "path": "InquireBalanceModels.Result",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "path": "InquireBatchPaymentModels.AmsInquiryPaymentResult",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "path": "InquireBatchPaymentModels.BatchPaymentTransaction",
+      "kind": "interface",
+      "namespace": false
+    },
+    {
+      "path": "InquireBatchPaymentModels.Result",
       "kind": "interface",
       "namespace": false
     },
