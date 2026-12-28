@@ -154,11 +154,13 @@ import { settle } from './marketplace.js';
 import { inquireNotification } from './notification.js';
 import { inquireNotificationList } from './notification.js';
 import { inquirePaymentMethod } from './pay.js';
+import { batchCreatePaymentSession } from './pay.js';
 import { payCancel } from './pay.js';
 import { capture } from './pay.js';
 import { payConsult } from './pay.js';
 import { createMandate } from './pay.js';
 import { paymentSession } from './pay.js';
+import { inquireBatchPayment } from './pay.js';
 import { inquireExchangeRate } from './pay.js';
 import { payQuery } from './pay.js';
 import { inquiryRefund } from './pay.js';
@@ -316,11 +318,13 @@ export const resourceOperations = /*#__PURE__*/ Object.freeze({
     "notification.inquireNotification": inquireNotification,
     "notification.inquireNotificationList": inquireNotificationList,
     "pay.paymentMethodsInquirePaymentMethod": inquirePaymentMethod,
+    "pay.paymentsBatchCreatePaymentSession": batchCreatePaymentSession,
     "pay.paymentsCancel": payCancel,
     "pay.paymentsCapture": capture,
     "pay.paymentsConsult": payConsult,
     "pay.paymentsCreateMandate": createMandate,
     "pay.paymentsCreatePaymentSession": paymentSession,
+    "pay.paymentsInquireBatchPayment": inquireBatchPayment,
     "pay.paymentsInquireExchangeRate": inquireExchangeRate,
     "pay.paymentsInquiryPayment": payQuery,
     "pay.paymentsInquiryRefund": inquiryRefund,
