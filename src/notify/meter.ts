@@ -11,8 +11,11 @@ export interface EventPayload {
 export interface ErrorEvent {
   errorCode?: string;
   idempotencyKey?: string;
-  /** Original event time as a 13-digit millisecond timestamp. */
-  eventTimestamp?: number;
+  /**
+   * The optional original event time in ISO 8601 UTC format with second precision,
+   * for example 2026-12-30T06:00:00Z. Omitted if the time is missing or cannot be parsed.
+   */
+  eventTimestamp?: string;
   payload?: EventPayload;
 }
 
