@@ -118,7 +118,7 @@ const payloads = `
   };
   const vaulting: AlipayVaultingNotify = { ...base, paymentMethodDetail: { paymentMethodType: 'CARD', extendInfo: '{}' }, metadata: '{}', vaultingCreateTime: time };
   const meter: AlipayMeterEventNotify = {
-    ...base, eventName: 'usage', errorEvents: [{ errorCode: 'REJECTED', idempotencyKey: 'event', eventTimestamp: 1795996800000, payload: { value: '100', customerId: 'customer' } }],
+    ...base, eventName: 'usage', errorEvents: [{ errorCode: 'REJECTED', idempotencyKey: 'event', eventTimestamp: '2026-12-30T06:00:00Z', payload: { value: '100', customerId: 'customer' } }, { errorCode: 'REJECTED' }],
   };
   const credit: AlipayCreditNoteNotify = {
     ...base, notifyId: 'delivery', creditNoteRequestId: 'credit-request', creditNoteNotificationType: 'FUTURE_EVENT',
@@ -152,8 +152,8 @@ const payloads = `
   const stringCardMetadata: AlipayCardBillNotify = { metadata: '{}' };
   // @ts-expect-error Map values must be strings.
   const numericMapValue: AlipayCardTransactionEventNotify = { metadata: { count: 1 } };
-  // @ts-expect-error Millisecond timestamps are numbers.
-  const stringTimestamp: AlipayMeterEventNotify = { errorEvents: [{ eventTimestamp: '1795996800000' }] };
+  // @ts-expect-error Event timestamps must be strings when present.
+  const numericTimestamp: AlipayMeterEventNotify = { errorEvents: [{ eventTimestamp: 1795996800000 }] };
   // @ts-expect-error Meter payload has known fields, not an arbitrary dictionary.
   const unknownMeterPayload: AlipayMeterEventNotify = { errorEvents: [{ payload: { unexpected: 'value' } }] };
   // @ts-expect-error Accumulation flags are native booleans.

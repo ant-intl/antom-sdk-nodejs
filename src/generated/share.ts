@@ -740,6 +740,25 @@ export interface Meter {
 }
 
 /* Generated from the Antom OpenAPI schema. */
+/** Wire-format MeterAlert; property names match the API JSON. */
+export interface MeterAlert {
+    "alertId"?: string;
+    "alertName"?: string;
+    "alertType"?: string;
+    "createTime"?: string;
+    "customerId"?: string;
+    "customerName"?: string;
+    "customerScope"?: string;
+    "lastTriggerTime"?: string;
+    "meterId"?: string;
+    "meterName"?: string;
+    "recurrence"?: string;
+    "status"?: string;
+    "threshold"?: number;
+    "updateTime"?: string;
+}
+
+/* Generated from the Antom OpenAPI schema. */
 /** Wire-format MpiData; property names match the API JSON. */
 export interface MpiData {
     "cavv"?: string;
@@ -1395,21 +1414,4 @@ export interface Wallet {
     "phoneNo"?: string;
     "token"?: string;
     "tokenExpiryTime"?: string;
-}
-
-export interface MeterAlert {
-    "alertId"?: string;
-    "alertName"?: string;
-    "alertType"?: string;
-    "createTime"?: string;
-    "customerId"?: string;
-    "customerName"?: string;
-    "customerScope"?: string;
-    "lastTriggerTime"?: string;
-    "meterId"?: string;
-    "meterName"?: string;
-    "recurrence"?: string;
-    "status"?: string;
-    "threshold"?: number;
-    "updateTime"?: string;
 }

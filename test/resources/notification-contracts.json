@@ -188,7 +188,7 @@
     },
     "DisputeDefenseFile": { "fields": { "fileName": "string", "fileFormat": "string", "fileMd5": "string" } },
     "DisputeEvidenceRecommendation": { "fields": { "evidenceTag": "string", "obtained": "boolean", "winRateContribution": "string" } },
-    "ErrorEvent": { "fields": { "errorCode": "string", "idempotencyKey": "string", "eventTimestamp": "number", "payload": "EventPayload" } },
+    "ErrorEvent": { "fields": { "errorCode": "string", "idempotencyKey": "string", "eventTimestamp": "string", "payload": "EventPayload" } },
     "EventPayload": { "fields": { "value": "string", "customerId": "string" } },
     "CreditNoteNotificationInfo": {
       "fields": {
